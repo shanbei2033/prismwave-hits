@@ -2,144 +2,144 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-11-30T04:27:10Z",
+  "generated_at": "2026-12-01T12:04:26Z",
   "generator_version": "prismwave-hits/0.2.0",
-  "active_edition_date": "2026-12-01",
-  "schedule_path": "schedules/2026-12-01.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-01.json",
+  "active_edition_date": "2026-12-02",
+  "schedule_path": "schedules/2026-12-02.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-02.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-01T00:00:00Z",
-      "end_at": "2026-12-01T20:00:00Z"
+      "start_at": "2026-12-02T00:00:00Z",
+      "end_at": "2026-12-02T20:00:00Z"
     }
   ],
   "off_air_windows": [
     {
       "label": "overnight_maintenance",
-      "start_at": "2026-12-01T20:00:00Z",
-      "end_at": "2026-12-02T00:00:00Z"
+      "start_at": "2026-12-02T20:00:00Z",
+      "end_at": "2026-12-03T00:00:00Z"
     }
   ],
   "source_snapshot": [
     {
       "source": "lastfm_global",
-      "status": "ok",
-      "candidate_count": 200
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "United States",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "United Kingdom",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "Japan",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "Germany",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "France",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "Brazil",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "Mexico",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "Canada",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "Australia",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_geo",
       "scope": "Spain",
-      "status": "ok",
-      "candidate_count": 120
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "electronic",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "hip-hop",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "pop",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "rock",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "indie",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "ambient",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "rnb",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "jazz",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "lastfm_tag",
       "scope": "folk",
-      "status": "ok",
-      "candidate_count": 80
+      "status": "error:HTTPError",
+      "candidate_count": 0
     },
     {
       "source": "audius_trending",
@@ -267,7 +267,7 @@
     {
       "source": "itunes_rss",
       "status": "ok",
-      "candidate_count": 93,
+      "candidate_count": 92,
       "playable_count": 0
     },
     {
@@ -320,24 +320,24 @@
       "source": "itunes_multi_country",
       "scope": "br",
       "status": "ok",
-      "candidate_count": 97,
+      "candidate_count": 94,
       "playable_count": 0
     },
     {
       "source": "audius_match",
       "status": "ok",
       "scanned_count": 400,
-      "resolved_count": 2,
-      "playable_count": 458
+      "resolved_count": 3,
+      "playable_count": 455
     },
     {
       "source": "schedule_pool",
       "status": "playable_only",
-      "candidate_count": 458,
-      "playable_count": 458
+      "candidate_count": 455,
+      "playable_count": 455
     }
   ],
-  "track_count": 325,
-  "playable_track_count": 325,
+  "track_count": 332,
+  "playable_track_count": 332,
   "reserve_track_count": 12
 }
