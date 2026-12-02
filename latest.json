@@ -2,23 +2,23 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-12-01T12:04:26Z",
+  "generated_at": "2026-12-02T18:24:48Z",
   "generator_version": "prismwave-hits/0.2.0",
-  "active_edition_date": "2026-12-02",
-  "schedule_path": "schedules/2026-12-02.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-02.json",
+  "active_edition_date": "2026-12-03",
+  "schedule_path": "schedules/2026-12-03.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-03.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-02T00:00:00Z",
-      "end_at": "2026-12-02T20:00:00Z"
+      "start_at": "2026-12-03T00:00:00Z",
+      "end_at": "2026-12-03T20:00:00Z"
     }
   ],
   "off_air_windows": [
     {
       "label": "overnight_maintenance",
-      "start_at": "2026-12-02T20:00:00Z",
-      "end_at": "2026-12-03T00:00:00Z"
+      "start_at": "2026-12-03T20:00:00Z",
+      "end_at": "2026-12-04T00:00:00Z"
     }
   ],
   "source_snapshot": [
@@ -200,7 +200,7 @@
       "scope": "Ambient",
       "status": "ok",
       "candidate_count": 30,
-      "playable_count": 29
+      "playable_count": 30
     },
     {
       "source": "audius_genre",
@@ -267,7 +267,7 @@
     {
       "source": "itunes_rss",
       "status": "ok",
-      "candidate_count": 92,
+      "candidate_count": 91,
       "playable_count": 0
     },
     {
@@ -292,14 +292,14 @@
       "source": "itunes_multi_country",
       "scope": "gb",
       "status": "ok",
-      "candidate_count": 93,
+      "candidate_count": 91,
       "playable_count": 0
     },
     {
       "source": "itunes_multi_country",
       "scope": "jp",
       "status": "ok",
-      "candidate_count": 98,
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
@@ -313,14 +313,14 @@
       "source": "itunes_multi_country",
       "scope": "de",
       "status": "ok",
-      "candidate_count": 97,
+      "candidate_count": 95,
       "playable_count": 0
     },
     {
       "source": "itunes_multi_country",
       "scope": "br",
       "status": "ok",
-      "candidate_count": 94,
+      "candidate_count": 89,
       "playable_count": 0
     },
     {
@@ -328,16 +328,16 @@
       "status": "ok",
       "scanned_count": 400,
       "resolved_count": 3,
-      "playable_count": 455
+      "playable_count": 456
     },
     {
       "source": "schedule_pool",
       "status": "playable_only",
-      "candidate_count": 455,
-      "playable_count": 455
+      "candidate_count": 456,
+      "playable_count": 456
     }
   ],
-  "track_count": 332,
-  "playable_track_count": 332,
+  "track_count": 322,
+  "playable_track_count": 322,
   "reserve_track_count": 12
 }
