@@ -2,23 +2,23 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-12-11T12:14:54Z",
+  "generated_at": "2026-12-12T12:25:29Z",
   "generator_version": "prismwave-hits/0.2.0",
-  "active_edition_date": "2026-12-12",
-  "schedule_path": "schedules/2026-12-12.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-12.json",
+  "active_edition_date": "2026-12-13",
+  "schedule_path": "schedules/2026-12-13.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-13.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-12T00:00:00Z",
-      "end_at": "2026-12-12T20:00:00Z"
+      "start_at": "2026-12-13T00:00:00Z",
+      "end_at": "2026-12-13T20:00:00Z"
     }
   ],
   "off_air_windows": [
     {
       "label": "overnight_maintenance",
-      "start_at": "2026-12-12T20:00:00Z",
-      "end_at": "2026-12-13T00:00:00Z"
+      "start_at": "2026-12-13T20:00:00Z",
+      "end_at": "2026-12-14T00:00:00Z"
     }
   ],
   "source_snapshot": [
@@ -211,63 +211,63 @@
     },
     {
       "source": "deezer_chart",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "Pop",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "Rock",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "Hip-Hop",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "Electronic",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "R&B",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "Alternative",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "Jazz",
-      "status": "error:HTTPError",
-      "candidate_count": 0,
+      "status": "ok",
+      "candidate_count": 100,
       "playable_count": 0
     },
     {
       "source": "itunes_rss",
       "status": "ok",
-      "candidate_count": 90,
+      "candidate_count": 85,
       "playable_count": 0
     },
     {
@@ -292,7 +292,7 @@
       "source": "itunes_multi_country",
       "scope": "gb",
       "status": "ok",
-      "candidate_count": 90,
+      "candidate_count": 89,
       "playable_count": 0
     },
     {
@@ -320,24 +320,24 @@
       "source": "itunes_multi_country",
       "scope": "br",
       "status": "ok",
-      "candidate_count": 94,
+      "candidate_count": 93,
       "playable_count": 0
     },
     {
       "source": "audius_match",
-      "status": "ok",
-      "scanned_count": 366,
+      "status": "partial:1_errors",
+      "scanned_count": 400,
       "resolved_count": 3,
-      "playable_count": 470
+      "playable_count": 471
     },
     {
       "source": "schedule_pool",
       "status": "playable_only",
-      "candidate_count": 470,
-      "playable_count": 470
+      "candidate_count": 471,
+      "playable_count": 471
     }
   ],
-  "track_count": 349,
-  "playable_track_count": 349,
+  "track_count": 348,
+  "playable_track_count": 348,
   "reserve_track_count": 12
 }
