@@ -11,6 +11,7 @@ Output:
 
 from __future__ import annotations
 
+import argparse
 import os
 import random
 from dataclasses import dataclass
@@ -57,6 +58,19 @@ SECTION_LOOKAHEAD = 12
 SECTION_MIN_ARTIST_GAP = 4
 MIN_SECTION_TRACKS = 4
 ROTATION_HISTORY_DAYS = 30
+MIN_CURRENT_CHART_PROVIDERS = 2
+MIN_CURRENT_CHART_CANDIDATES = 20
+CURRENT_CHART_PROVIDERS = {
+    "lastfm_global": "Last.fm",
+    "lastfm_geo": "Last.fm",
+    "audius_trending": "Audius",
+    "deezer_chart": "Deezer",
+    "itunes_rss": "iTunes",
+    "itunes_multi_country": "iTunes",
+    "spotify_trending": "Spotify",
+    "youtube_trending_music": "YouTube",
+    "soundcloud_rising": "SoundCloud",
+}
 ROTATION_AGE_PENALTIES = {
     2: 0.25,   # Yesterday → Strong avoidance
     3: 0.22,   # Day before yesterday → Strong avoidance
@@ -273,12 +287,72 @@ STYLE_SECTION_DEFINITIONS = [
 ]
 
 
-def main() -> None:
-    station = load_json(CONFIG_PATH)
+def current_chart_provider_counts(snapshot: Any) -> dict[str, int]:
+    # Count a service once, independent of its number of regions.
+    counts: dict[str, int] = {}
+    if not isinstance(snapshot, list):
+        return counts
+    for row in snapshot:
+        if not isinstance(row, dict):
+            continue
+        source = row.get("source")
+        provider = CURRENT_CHART_PROVIDERS.get(source) if isinstance(source, str) else None
+        if not provider or row.get("status") != "ok":
+            continue
+        if source == "deezer_chart" and row.get("scope"):
+            continue
+        count = safe_int(row.get("candidate_count"))
+        counts[provider] = max(count, counts.get(provider, 0))
+    return counts
+
+
+def qualified_chart_provider_count(counts: dict[str, int]) -> int:
+    return sum(count >= MIN_CURRENT_CHART_CANDIDATES for count in counts.values())
+
+
+def published_edition(path: Path) -> date | None:
+    try:
+        payload = load_json(path)
+    except (OSError, TypeError, ValueError):
+        return None
+    if not isinstance(payload, dict) or safe_int(payload.get("schemaVersion")) < SCHEMA_VERSION:
+        return None
+    raw_edition = payload.get("editionDate")
+    playlist = payload.get("topPlaylist")
+    if not isinstance(raw_edition, str) or not isinstance(playlist, dict):
+        return None
+    try:
+        edition = date.fromisoformat(raw_edition)
+    except ValueError:
+        return None
+    tracks = playlist.get("tracks")
+    if edition.isoformat() != raw_edition or not isinstance(tracks, list) or len(tracks) != TOP_PLAYLIST_LIMIT:
+        return None
+    return edition
+
+
+def main(*, overwrite_today: bool = False) -> None:
     generated_at = now_utc()
     edition_date = generated_at.astimezone(BEIJING).date()
+    archive_path = HOME_DIR / f"home_recommendations-{edition_date.isoformat()}.json"
+    latest_edition = published_edition(LATEST_HOME_PATH)
+    if not overwrite_today:
+        if latest_edition == edition_date:
+            print(f"[home] Beijing edition {edition_date.isoformat()} already published; no changes")
+            return
+        if published_edition(archive_path) == edition_date:
+            if latest_edition is None or latest_edition < edition_date:
+                archived = load_json(archive_path)
+                counts = current_chart_provider_counts(archived.get("sourceSnapshot"))
+                if qualified_chart_provider_count(counts) >= MIN_CURRENT_CHART_PROVIDERS:
+                    # Repair an incomplete local publication without asking upstream for new data.
+                    write_json(LATEST_HOME_PATH, archived)
+                    print(f"[home] restored latest from existing Beijing archive {edition_date.isoformat()}")
+                    return
+            print(f"[home] Beijing edition {edition_date.isoformat()} already archived; no changes")
+            return
 
-    HOME_DIR.mkdir(parents=True, exist_ok=True)
+    station = load_json(CONFIG_PATH)
     print(f"[home] building Beijing edition {edition_date.isoformat()}")
     rotation_history = load_rotation_history(HOME_DIR, edition_date)
     print(
@@ -289,6 +363,15 @@ def main() -> None:
     )
 
     merged_candidates, source_snapshot = load_candidate_pool(station)
+    provider_counts = current_chart_provider_counts(source_snapshot)
+    qualified_providers = qualified_chart_provider_count(provider_counts)
+    counts_summary = ", ".join(f"{name}={count}" for name, count in sorted(provider_counts.items())) or "none"
+    print(f"[home] current chart providers qualified={qualified_providers}/{MIN_CURRENT_CHART_PROVIDERS}; {counts_summary}")
+    if qualified_providers < MIN_CURRENT_CHART_PROVIDERS:
+        raise SystemExit(
+            f"Need {MIN_CURRENT_CHART_PROVIDERS} independent current chart providers "
+            f"with at least {MIN_CURRENT_CHART_CANDIDATES} candidates each. Published files left unchanged."
+        )
     if should_resolve_audio():
         try:
             source_snapshot.extend(resolve_playable_sources(station, merged_candidates))
@@ -340,8 +423,7 @@ def main() -> None:
         lookahead=TOP_PLAYLIST_LOOKAHEAD,
         min_artist_gap=TOP_PLAYLIST_MIN_ARTIST_GAP,
         rng=random,
-        yesterday_track_keys=rotation_history.yesterday_keys,
-        recent_age_by_key=rotation_history.recent_age_by_key,
+        # Persistently popular tracks may chart again; history only rotates discovery sections.
     )
     if len(top_candidates) < TOP_PLAYLIST_LIMIT:
         raise SystemExit(
@@ -374,13 +456,15 @@ def main() -> None:
         "rotationSnapshot": rotation_snapshot,
     }
 
-    archive_path = HOME_DIR / f"home_recommendations-{edition_date.isoformat()}.json"
     write_json(archive_path, payload)
-    write_json(LATEST_HOME_PATH, payload)
-    print(
-        "[home] wrote "
-        f"{archive_path.relative_to(ROOT)} and {LATEST_HOME_PATH.relative_to(ROOT)}"
-    )
+    print(f"[home] wrote archive {archive_path}")
+    # An older build must never roll back the current public feed.
+    latest_edition = published_edition(LATEST_HOME_PATH)
+    if latest_edition is None or edition_date >= latest_edition:
+        write_json(LATEST_HOME_PATH, payload)
+        print(f"[home] wrote latest {LATEST_HOME_PATH}")
+    else:
+        print(f"[home] kept newer latest edition {latest_edition.isoformat()}")
     print(
         "[home] top100 "
         f"tracks={len(top_playlist['tracks'])} "
@@ -801,9 +885,9 @@ def build_top_playlist(
     return {
         "id": "daily-top-100",
         "title": {
-            "zh-Hans": "今日趋势",
-            "zh-Hant": "今日趨勢",
-            "en-US": "Today's Trending",
+            "zh-Hans": "趋势",
+            "zh-Hant": "趨勢",
+            "en-US": "Trending",
         },
         "subtitle": format_beijing_generated_time(generated_at),
         "tracks": [serialize_candidate(c) for c in candidates[:TOP_PLAYLIST_LIMIT]],
@@ -971,7 +1055,8 @@ def build_rotation_snapshot(
         "yesterdayTrackCount": len(rotation_history.yesterday_keys),
         "previousDayOverlapCount": len(previous_day_overlap),
         "recentReuseCount": len(recent_reuse),
-        "fallbackReuseCount": len(previous_day_overlap),
+        # Chart recurrence is ordinary ranking. Discovery has no yesterday fallback.
+        "fallbackReuseCount": 0,
     }
 
 
@@ -1065,4 +1150,6 @@ def should_resolve_audio() -> bool:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--overwrite-today", action="store_true", help="Explicitly rebuild today's Beijing edition.")
+    main(overwrite_today=parser.parse_args().overwrite_today)
