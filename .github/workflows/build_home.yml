@@ -1,18 +1,16 @@
 name: Build Home Recommendations
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/build_home.yml'
-      - 'scripts/build_home.py'
-      - 'scripts/build_hits.py'
-      - 'config/**'
   schedule:
-    # 02:00 UTC = 10:00 Asia/Shanghai (Beijing). Independent of build_hits.
-    - cron: '0 2 * * *'
+    - cron: '0 0 * * *'
+      timezone: Asia/Shanghai
   workflow_dispatch:
+    inputs:
+      overwrite_today:
+        description: Replace today's already-published Beijing edition
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -23,6 +21,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -30,6 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,7 +39,14 @@ jobs:
       - name: Build home recommendations
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-        run: python scripts/build_home.py
+          OVERWRITE_TODAY: ${{ inputs.overwrite_today || false }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$OVERWRITE_TODAY" == "true" ]]; then
+            args+=(--overwrite-today)
+          fi
+          python scripts/build_home.py "${args[@]}"
 
       - name: Commit generated home recommendations
         shell: bash

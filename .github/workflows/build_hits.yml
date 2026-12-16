@@ -5,11 +5,12 @@ on:
     branches:
       - main
     paths:
-      - '.github/workflows/build_hits.yml'
+      # Publish on radio input changes, not when the workflow itself is edited.
       - 'config/**'
       - 'data/**'
       - 'schema/**'
       - 'scripts/**'
+      - '!scripts/build_home.py' # Chart-only edits must not publish radio.
   schedule:
     - cron: '30 23 * * *'
   workflow_dispatch:
