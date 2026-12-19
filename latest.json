@@ -2,23 +2,23 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-12-18T02:38:02Z",
+  "generated_at": "2026-12-19T02:30:35Z",
   "generator_version": "prismwave-hits/0.2.0",
-  "active_edition_date": "2026-12-19",
-  "schedule_path": "schedules/2026-12-19.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-19.json",
+  "active_edition_date": "2026-12-20",
+  "schedule_path": "schedules/2026-12-20.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-20.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-19T00:00:00Z",
-      "end_at": "2026-12-19T20:00:00Z"
+      "start_at": "2026-12-20T00:00:00Z",
+      "end_at": "2026-12-20T20:00:00Z"
     }
   ],
   "off_air_windows": [
     {
       "label": "overnight_maintenance",
-      "start_at": "2026-12-19T20:00:00Z",
-      "end_at": "2026-12-20T00:00:00Z"
+      "start_at": "2026-12-20T20:00:00Z",
+      "end_at": "2026-12-21T00:00:00Z"
     }
   ],
   "source_snapshot": [
@@ -267,7 +267,7 @@
     {
       "source": "itunes_rss",
       "status": "ok",
-      "candidate_count": 91,
+      "candidate_count": 93,
       "playable_count": 0
     },
     {
@@ -299,7 +299,7 @@
       "source": "itunes_multi_country",
       "scope": "jp",
       "status": "ok",
-      "candidate_count": 100,
+      "candidate_count": 96,
       "playable_count": 0
     },
     {
@@ -313,28 +313,28 @@
       "source": "itunes_multi_country",
       "scope": "de",
       "status": "ok",
-      "candidate_count": 95,
+      "candidate_count": 89,
       "playable_count": 0
     },
     {
       "source": "itunes_multi_country",
       "scope": "br",
       "status": "ok",
-      "candidate_count": 93,
+      "candidate_count": 89,
       "playable_count": 0
     },
     {
       "source": "audius_match",
-      "status": "partial:2_errors",
+      "status": "ok",
       "scanned_count": 400,
       "resolved_count": 4,
-      "playable_count": 468
+      "playable_count": 466
     },
     {
       "source": "schedule_pool",
       "status": "playable_only",
-      "candidate_count": 468,
-      "playable_count": 468
+      "candidate_count": 466,
+      "playable_count": 466
     }
   ],
   "track_count": 330,
