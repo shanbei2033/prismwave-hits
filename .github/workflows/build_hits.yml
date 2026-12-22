@@ -7,10 +7,12 @@ on:
     paths:
       # Publish on radio input changes, not when the workflow itself is edited.
       - 'config/**'
+      - '!config/home_sources.json'
       - 'data/**'
       - 'schema/**'
       - 'scripts/**'
       - '!scripts/build_home.py' # Chart-only edits must not publish radio.
+      - '!scripts/_home_chart_sources.py'
   schedule:
     - cron: '30 23 * * *'
   workflow_dispatch:
@@ -45,13 +47,15 @@ jobs:
       - name: Build manifests
         env:
           TARGET_DATE: ${{ inputs.target_date }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
         run: python scripts/build_hits.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
 
       - name: Commit generated manifests
         shell: bash
         run: |
-          git add latest.json schedules
+          git add latest.json schedules radio
 
           if git diff --cached --quiet --exit-code; then
             echo "No manifest changes detected."

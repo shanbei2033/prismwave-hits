@@ -1,54 +1,101 @@
+"""Generate PrismWave HITS 4-channel curated FM catalog and daily 24/7 schedule.
+
+Outputs published atomically:
+- radio/radio-catalog-v1.json   (prism-radio-v1 4-channel catalog for Windows/iOS/Android)
+- schedules/YYYY-MM-DD.json     (24-hour continuous schedule using prism-radio-v1)
+- latest.json                   (entry manifest pointing to schedule + radio catalog)
+"""
+
 from __future__ import annotations
 
+import hashlib
 import json
 import os
-import random
 import re
-from http.client import RemoteDisconnected
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta, timezone
+from http.client import RemoteDisconnected
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 UTC = timezone.utc
-GENERATOR_VERSION = "prismwave-hits/0.2.0"
-LASTFM_ENDPOINT = "https://ws.audioscrobbler.com/2.0/"
-AUDIUS_API_BASE = "https://api.audius.co/v1"
+BEIJING = timezone(timedelta(hours=8), name="Asia/Shanghai")
+
+GENERATOR_VERSION = "prismwave-hits/1.0.0"
+GENERATION_MODE = "curated_fm_hybrid"
+SCHEDULE_ALGORITHM = "prism-radio-v1"
+CATALOG_TIMEZONE = "Asia/Shanghai"
+DEFAULT_CHANNEL_ID = "curated-fm"
+AUDIO_PROVIDER_ID = "prism-fm"
+
+DAY_MS = 86_400_000
+MIN_SLOT_DURATION_MS = 180_000
+ARTIST_SPACING_WINDOW = 3
+DEFAULT_DURATION_MS = 210_000
+MIN_DURATION_MS = 120_000
+MAX_DURATION_MS = 420_000
+DEFAULT_REQUEST_TIMEOUT_SECONDS = 8.0
+
+MASK64 = (1 << 64) - 1
+FNV1A_64_OFFSET_BASIS = 0xCBF29CE484222325
+FNV1A_64_PRIME = 0x00000100000001B3
+SPLITMIX64_INCREMENT = 0x9E3779B97F4A7C15
+SPLITMIX64_MUL1 = 0xBF58476D1CE4E5B9
+SPLITMIX64_MUL2 = 0x94D049BB133111EB
+
+EXPECTED_CHANNEL_IDS = ("curated-fm", "cpop-fm", "western-fm", "night-citypop-fm")
+VALID_DAYPARTS = ("morning", "afternoon", "evening", "latenight")
+VALID_TRACK_ID_RE = re.compile(r"^[a-z0-9-]+$")
+
 DEEZER_API_BASE = "https://api.deezer.com"
-ITUNES_RSS_URL = "https://itunes.apple.com/us/rss/topsongs/limit={limit}/json"
+ITUNES_RSS_TEMPLATE = "https://itunes.apple.com/{country}/rss/topsongs/limit={limit}/json"
+NETEASE_PLAYLIST_DETAIL_URL = "https://music.163.com/api/v6/playlist/detail"
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "station.json"
-REGIONS_PATH = ROOT / "config" / "lastfm_regions.json"
-DEMO_TRACKS_PATH = ROOT / "data" / "demo_tracks.json"
+CURATED_SEED_PATH = ROOT / "data" / "radio_curated_seed.json"
+RADIO_CATALOG_PATH = ROOT / "radio" / "radio-catalog-v1.json"
 LATEST_PATH = ROOT / "latest.json"
 SCHEDULES_DIR = ROOT / "schedules"
 
-AUDIO_VARIANT_KEYWORDS = {
-    "remix",
-    "cover",
-    "edit",
-    "live",
-    "mashup",
-    "bootleg",
-    "version",
-    "vip",
-    "flip",
-    "instrumental",
-    "karaoke",
-    "nightcore",
-    "rework",
-}
+REJECTED_TITLE_RE = re.compile(
+    r"(?<![a-z0-9])(?:"
+    r"remix|nightcore|sped[\s-]+up|speed[\s-]+up|slowed|karaoke|instrumental|"
+    r"demo|voicemail|mashup|bootleg|dj[\s-]+mix|live[\s-]+at|a[\s-]*cap+ella|"
+    r"8d[\s-]+audio|ringtone|untitled|interlude|intro|outro|skit"
+    r")(?![a-z0-9])",
+    re.IGNORECASE,
+)
+
+REJECTED_LIVE_TAG_RE = re.compile(
+    r"(?:[\(\[\-]\s*live(?:\s+version)?\s*[\)\]]|\s+-\s+live$)",
+    re.IGNORECASE,
+)
+
+REJECTED_CJK_TOKENS = (
+    "伴奏",
+    "纯音乐",
+    "翻唱",
+    "现场版",
+    "dj版",
+    "dj 版",
+    "remix版",
+    "铃声",
+    "人声版",
+)
 
 
 @dataclass
 class CandidateTrack:
+    """Shared candidate track structure used across scripts and unit tests."""
+
     title: str
     artist: str
     album: str = ""
-    duration_ms: int = 210000
+    duration_ms: int = DEFAULT_DURATION_MS
     score: float = 0.0
     audio_url: str | None = None
     audio_provider: str | None = None
@@ -61,53 +108,124 @@ class CandidateTrack:
     artist_variants: set[str] = field(default_factory=set)
 
 
+@dataclass(frozen=True)
+class LiveChartCandidate:
+    """Raw candidate fetched from a public chart source before radio filtering."""
+
+    title: str
+    artist: str
+    album: str
+    duration_ms: int | None
+    region: str
+    bucket: str
+    source_tag: str
+    rank: int
+    channels: tuple[str, ...]
+    dayparts: tuple[str, ...]
+    cover_url: str | None = None
+
+
+class SplitMix64:
+    """Bit-exact unsigned 64-bit SplitMix64 PRNG for prism-radio-v1."""
+
+    def __init__(self, seed: int) -> None:
+        self.state = seed & MASK64
+
+    def next_u64(self) -> int:
+        self.state = (self.state + SPLITMIX64_INCREMENT) & MASK64
+        z = self.state
+        z = ((z ^ (z >> 30)) * SPLITMIX64_MUL1) & MASK64
+        z = ((z ^ (z >> 27)) * SPLITMIX64_MUL2) & MASK64
+        return (z ^ (z >> 31)) & MASK64
+
+
+def fnv1a_64(text: str) -> int:
+    """Standard FNV-1a 64-bit hash over UTF-8 bytes matching Swift/Kotlin/C#."""
+    digest = FNV1A_64_OFFSET_BASIS
+    for byte in text.encode("utf-8"):
+        digest ^= byte
+        digest = (digest * FNV1A_64_PRIME) & MASK64
+    return digest
+
+
+def fisher_yates(items: list[dict[str, Any]], rng: SplitMix64) -> list[dict[str, Any]]:
+    """Seeded Fisher-Yates shuffle matching prism-radio-v1 exactly."""
+    result = list(items)
+    for idx in range(len(result) - 1, 0, -1):
+        swap_idx = rng.next_u64() % (idx + 1)
+        result[idx], result[swap_idx] = result[swap_idx], result[idx]
+    return result
+
+
+def daypart_for_beijing_minute(minute_of_day: int) -> str:
+    """Map Beijing local minute of day (0..1439) to a prism-radio-v1 daypart."""
+    normalized = ((minute_of_day % 1440) + 1440) % 1440
+    if normalized < 360:
+        return "latenight"
+    if normalized < 690:
+        return "morning"
+    if normalized < 1080:
+        return "afternoon"
+    if normalized < 1350:
+        return "evening"
+    return "latenight"
+
+
+def normalize_radio_artist(artist: str) -> str:
+    return artist.strip().lower()
+
+
 def main() -> None:
     station = load_json(CONFIG_PATH)
     edition_date = resolve_target_date(station)
     generated_at = now_utc()
 
-    merged_candidates, source_snapshot = load_candidate_pool(station)
-    source_snapshot.extend(resolve_playable_sources(station, merged_candidates))
-
-    random.seed(edition_date.isoformat())
-    ranked_candidates = rank_candidates(merged_candidates.values())
-    if not ranked_candidates:
-        raise SystemExit("No candidates available for schedule generation.")
-
-    schedule_candidates, schedule_pool_snapshot = select_schedule_candidates(
-        station=station,
-        ranked_candidates=ranked_candidates,
+    catalog_rel_path = str(
+        station.get("radio_catalog", {}).get("output_path", "radio/radio-catalog-v1.json")
+    ).replace("\\", "/")
+    seed_path = resolve_repo_path(
+        station.get("radio_catalog", {}).get("seed_path"),
+        CURATED_SEED_PATH,
     )
-    source_snapshot.append(schedule_pool_snapshot)
-    if not schedule_candidates:
-        raise SystemExit("No schedule candidates available after playback filtering.")
+    catalog_output_path = (
+        RADIO_CATALOG_PATH
+        if catalog_rel_path == "radio/radio-catalog-v1.json"
+        else resolve_repo_path(catalog_rel_path, RADIO_CATALOG_PATH)
+    )
+
+    catalog, track_meta, source_snapshot = build_radio_catalog(
+        station=station,
+        seed_path=seed_path,
+    )
+    validate_radio_catalog(catalog)
 
     service_windows, off_air_windows = build_daily_windows(
         edition_date=edition_date,
-        off_air_specs=station["off_air_windows"],
+        off_air_specs=station.get("off_air_windows", []),
     )
 
     schedule = build_schedule(
         station=station,
+        catalog=catalog,
+        track_meta=track_meta,
         edition_date=edition_date,
         generated_at=generated_at,
         service_windows=service_windows,
         off_air_windows=off_air_windows,
-        ranked_candidates=schedule_candidates,
         source_snapshot=source_snapshot,
     )
 
+    schedule_rel_path = f"schedules/{edition_date.isoformat()}.json"
     schedule_path = SCHEDULES_DIR / f"{edition_date.isoformat()}.json"
-    write_json(schedule_path, schedule)
 
     repo = station["repository"]
-    schedule_rel_path = f"schedules/{edition_date.isoformat()}.json"
     latest = {
-        "schema_version": station["schema_version"],
-        "station_id": station["station_id"],
-        "timezone": station["timezone"],
+        "schema_version": int(station["schema_version"]),
+        "station_id": str(station["station_id"]),
+        "timezone": str(station["timezone"]),
         "generated_at": iso_z(generated_at),
         "generator_version": GENERATOR_VERSION,
+        "generation_mode": GENERATION_MODE,
         "active_edition_date": edition_date.isoformat(),
         "schedule_path": schedule_rel_path,
         "schedule_url": raw_url(
@@ -116,1431 +234,829 @@ def main() -> None:
             branch=repo["branch"],
             path=schedule_rel_path,
         ),
+        "radio_catalog_path": catalog_rel_path,
+        "radio_catalog_url": raw_url(
+            owner=repo["owner"],
+            repo=repo["name"],
+            branch=repo["branch"],
+            path=catalog_rel_path,
+        ),
         "service_windows": format_windows(service_windows),
         "off_air_windows": format_windows(off_air_windows),
         "source_snapshot": source_snapshot,
         "track_count": len(schedule["tracks"]),
+        "catalog_track_count": len(catalog["tracks"]),
         "playable_track_count": count_playable_tracks(schedule["tracks"]),
         "reserve_track_count": len(schedule["reserve_tracks"]),
     }
+
+    # Publish all three manifests atomically via temp file + os.replace.
+    write_json(catalog_output_path, catalog)
+    write_json(schedule_path, schedule)
     write_json(LATEST_PATH, latest)
 
+    print(
+        f"[hits] edition={edition_date.isoformat()} "
+        f"catalog_tracks={len(catalog['tracks'])} "
+        f"schedule_slots={len(schedule['tracks'])} "
+        f"reserve_tracks={len(schedule['reserve_tracks'])}"
+    )
 
-def load_candidate_pool(
+
+def build_radio_catalog(
     station: dict[str, Any],
-) -> tuple[dict[str, CandidateTrack], list[dict[str, Any]]]:
-    merged: dict[str, CandidateTrack] = {}
-    source_snapshot: list[dict[str, Any]] = []
+    seed_path: Path = CURATED_SEED_PATH,
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    """Build the 4-channel prism-radio-v1 catalog from curated seed + live charts."""
+    seed = load_json(seed_path)
+    seed_channels = seed.get("channels", [])
+    seed_tracks_raw = seed.get("tracks", [])
+    if not isinstance(seed_channels, list) or not isinstance(seed_tracks_raw, list):
+        raise ValueError("Curated seed catalog must define 'channels' and 'tracks' arrays.")
 
-    lastfm_api_key = os.environ.get("LASTFM_API_KEY", "").strip()
-    lastfm_cfg = station["lastfm"]
+    catalog_cfg = station.get("radio_catalog", {})
+    timeout_s = float(catalog_cfg.get("request_timeout_seconds", DEFAULT_REQUEST_TIMEOUT_SECONDS))
+    default_duration_ms = int(catalog_cfg.get("default_duration_ms", DEFAULT_DURATION_MS))
+    min_duration_ms = int(catalog_cfg.get("min_duration_ms", MIN_DURATION_MS))
+    max_duration_ms = int(catalog_cfg.get("max_duration_ms", MAX_DURATION_MS))
+    max_live_per_artist = int(catalog_cfg.get("max_live_tracks_per_artist", 2))
+    live_caps = catalog_cfg.get("live_caps", {"cpop": 24, "western": 24, "night": 18})
 
-    if lastfm_api_key:
-        try:
-            global_tracks = fetch_lastfm_global(
-                api_key=lastfm_api_key,
-                limit=int(lastfm_cfg["global_limit"]),
-                weight=float(station["source_weights"]["lastfm_global"]),
-            )
-            merge_candidates(merged, global_tracks)
-            source_snapshot.append(
-                {
-                    "source": "lastfm_global",
-                    "status": "ok",
-                    "candidate_count": len(global_tracks),
-                }
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-            source_snapshot.append(
-                {
-                    "source": "lastfm_global",
-                    "status": f"error:{type(error).__name__}",
-                    "candidate_count": 0,
-                }
-            )
+    tracks: list[dict[str, Any]] = []
+    track_meta: dict[str, dict[str, Any]] = {}
+    seen_identities: set[str] = set()
+    seen_ids: set[str] = set()
 
-        for region in load_json(REGIONS_PATH):
-            country = region["country"]
-            try:
-                region_tracks = fetch_lastfm_region(
-                    api_key=lastfm_api_key,
-                    country=country,
-                    limit=int(lastfm_cfg["region_limit"]),
-                    weight=float(region["weight"]),
-                )
-                merge_candidates(merged, region_tracks)
-                source_snapshot.append(
-                    {
-                        "source": "lastfm_geo",
-                        "scope": country,
-                        "status": "ok",
-                        "candidate_count": len(region_tracks),
-                    }
-                )
-            except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-                source_snapshot.append(
-                    {
-                        "source": "lastfm_geo",
-                        "scope": country,
-                        "status": f"error:{type(error).__name__}",
-                        "candidate_count": 0,
-                    }
-                )
+    for row in seed_tracks_raw:
+        track = normalize_catalog_track(row)
+        identity = title_artist_identity(track["title"], track["artist"])
+        if track["id"] in seen_ids or identity in seen_identities:
+            continue
+        seen_ids.add(track["id"])
+        seen_identities.add(identity)
+        tracks.append(track)
+        track_meta[track["id"]] = {
+            "cover_url": None,
+            "score": 1.0,
+            "source_tags": ["radio_curated_seed"],
+            "rank_signals": {},
+        }
 
-        # Last.fm tag-based charts (genre diversity)
-        tag_weight = float(station["source_weights"].get("lastfm_tag", 0.12))
-        tag_limit = int(lastfm_cfg.get("tag_limit", 80))
-        tags = lastfm_cfg.get("tags", [])
-        per_tag_weight = tag_weight / max(len(tags), 1)
-        for tag in tags:
-            try:
-                tag_tracks = fetch_lastfm_tag(
-                    api_key=lastfm_api_key,
-                    tag=tag,
-                    limit=tag_limit,
-                    weight=per_tag_weight,
-                )
-                merge_candidates(merged, tag_tracks)
-                source_snapshot.append(
-                    {
-                        "source": "lastfm_tag",
-                        "scope": tag,
-                        "status": "ok",
-                        "candidate_count": len(tag_tracks),
-                    }
-                )
-            except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-                source_snapshot.append(
-                    {
-                        "source": "lastfm_tag",
-                        "scope": tag,
-                        "status": f"error:{type(error).__name__}",
-                        "candidate_count": 0,
-                    }
-                )
-    else:
-        source_snapshot.append(
-            {
-                "source": "lastfm_global",
-                "status": "missing_api_key",
-                "candidate_count": 0,
-            }
-        )
-
-    audius_cfg = station.get("audius", {})
-
-    # Audius weekly trending (existing)
-    try:
-        audius_tracks = fetch_audius_trending(
-            limit=int(audius_cfg.get("trending_limit", 180)),
-            weight=float(station["source_weights"].get("audius_trending", 0.20)),
-        )
-        merge_candidates(merged, audius_tracks)
-        source_snapshot.append(
-            {
-                "source": "audius_trending",
-                "status": "ok",
-                "candidate_count": len(audius_tracks),
-                "playable_count": count_candidate_audio(audius_tracks),
-            }
-        )
-    except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-        source_snapshot.append(
-            {
-                "source": "audius_trending",
-                "status": f"error:{type(error).__name__}",
-                "candidate_count": 0,
-                "playable_count": 0,
-            }
-        )
-
-    # Audius monthly trending (new — different time window for diversity)
-    try:
-        monthly_tracks = fetch_audius_trending_monthly(
-            limit=int(audius_cfg.get("trending_monthly_limit", 100)),
-            weight=float(station["source_weights"].get("audius_trending_monthly", 0.10)),
-        )
-        merge_candidates(merged, monthly_tracks)
-        source_snapshot.append(
-            {
-                "source": "audius_trending_monthly",
-                "status": "ok",
-                "candidate_count": len(monthly_tracks),
-                "playable_count": count_candidate_audio(monthly_tracks),
-            }
-        )
-    except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-        source_snapshot.append(
-            {
-                "source": "audius_trending_monthly",
-                "status": f"error:{type(error).__name__}",
-                "candidate_count": 0,
-                "playable_count": 0,
-            }
-        )
-
-    # Audius genre-specific trending (new — deepens pool per genre)
-    genre_limits = audius_cfg.get("genre_limits", {})
-    genre_weight = float(station["source_weights"].get("audius_genre", 0.10))
-    per_genre_weight = genre_weight / max(len(genre_limits), 1)
-    for genre, genre_limit in genre_limits.items():
-        try:
-            genre_tracks = fetch_audius_genre_trending(
-                genre=genre,
-                limit=int(genre_limit),
-                weight=per_genre_weight,
-            )
-            merge_candidates(merged, genre_tracks)
-            source_snapshot.append(
-                {
-                    "source": "audius_genre",
-                    "scope": genre,
-                    "status": "ok",
-                    "candidate_count": len(genre_tracks),
-                    "playable_count": count_candidate_audio(genre_tracks),
-                }
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-            source_snapshot.append(
-                {
-                    "source": "audius_genre",
-                    "scope": genre,
-                    "status": f"error:{type(error).__name__}",
-                    "candidate_count": 0,
-                    "playable_count": 0,
-                }
-            )
-
-    # Deezer charts (global + genre-specific)
-    deezer_cfg = station.get("deezer", {})
-    deezer_weight = float(station["source_weights"].get("deezer_chart", 0.0))
-    if deezer_weight > 0:
-        deezer_limit = int(deezer_cfg.get("chart_limit", 100))
-        try:
-            deezer_global = fetch_deezer_chart(
-                limit=deezer_limit,
-                weight=deezer_weight,
-                genre_id=0,
-            )
-            merge_candidates(merged, deezer_global)
-            source_snapshot.append(
-                {
-                    "source": "deezer_chart",
-                    "status": "ok",
-                    "candidate_count": len(deezer_global),
-                    "playable_count": count_candidate_audio(deezer_global),
-                }
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-            source_snapshot.append(
-                {
-                    "source": "deezer_chart",
-                    "status": f"error:{type(error).__name__}",
-                    "candidate_count": 0,
-                    "playable_count": 0,
-                }
-            )
-
-        deezer_genre_ids = deezer_cfg.get("genre_ids", {})
-        per_genre_weight = deezer_weight / max(len(deezer_genre_ids) + 1, 1)
-        for genre_name, genre_id in deezer_genre_ids.items():
-            try:
-                genre_tracks = fetch_deezer_chart(
-                    limit=deezer_limit,
-                    weight=per_genre_weight,
-                    genre_id=int(genre_id),
-                )
-                merge_candidates(merged, genre_tracks)
-                source_snapshot.append(
-                    {
-                        "source": "deezer_chart",
-                        "scope": genre_name,
-                        "status": "ok",
-                        "candidate_count": len(genre_tracks),
-                        "playable_count": count_candidate_audio(genre_tracks),
-                    }
-                )
-            except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-                source_snapshot.append(
-                    {
-                        "source": "deezer_chart",
-                        "scope": genre_name,
-                        "status": f"error:{type(error).__name__}",
-                        "candidate_count": 0,
-                        "playable_count": 0,
-                    }
-                )
-
-    # iTunes RSS top songs
-    itunes_cfg = station.get("itunes", {})
-    itunes_weight = float(station["source_weights"].get("itunes_rss", 0.0))
-    if itunes_weight > 0:
-        itunes_limit = int(itunes_cfg.get("rss_limit", 200))
-        try:
-            itunes_tracks = fetch_itunes_rss(
-                limit=itunes_limit,
-                weight=itunes_weight,
-            )
-            merge_candidates(merged, itunes_tracks)
-            source_snapshot.append(
-                {
-                    "source": "itunes_rss",
-                    "status": "ok",
-                    "candidate_count": len(itunes_tracks),
-                    "playable_count": count_candidate_audio(itunes_tracks),
-                }
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-            source_snapshot.append(
-                {
-                    "source": "itunes_rss",
-                    "status": f"error:{type(error).__name__}",
-                    "candidate_count": 0,
-                    "playable_count": 0,
-                }
-            )
-
-    # === NEW: Spotify Trending (optional, requires API key) ===
-    spotify_cfg = station.get("spotify", {})
-    spotify_weight = float(station["source_weights"].get("spotify_trending", 0.0))
-    spotify_api_key = os.environ.get("SPOTIFY_API_KEY", "").strip()
-    if spotify_weight > 0 and spotify_api_key:
-        try:
-            spotify_tracks = fetch_spotify_trending(
-                limit=int(spotify_cfg.get("trending_limit", 200)),
-                weight=spotify_weight,
-                api_key=spotify_api_key,
-            )
-            merge_candidates(merged, spotify_tracks)
-            source_snapshot.append(
-                {
-                    "source": "spotify_trending",
-                    "status": "ok",
-                    "candidate_count": len(spotify_tracks),
-                    "playable_count": count_candidate_audio(spotify_tracks),
-                }
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-            source_snapshot.append(
-                {
-                    "source": "spotify_trending",
-                    "status": f"error:{type(error).__name__}",
-                    "candidate_count": 0,
-                    "playable_count": 0,
-                }
-            )
-    else:
-        source_snapshot.append(
-            {
-                "source": "spotify_trending",
-                "status": "skipped:missing_api_key" if not spotify_api_key else "skipped:zero_weight",
-                "candidate_count": 0,
-                "playable_count": 0,
-            }
-        )
-
-    # === NEW: YouTube Trending Music (optional, uses public RSS) ===
-    youtube_cfg = station.get("youtube", {})
-    youtube_weight = float(station["source_weights"].get("youtube_trending", 0.0))
-    if youtube_weight > 0:
-        try:
-            youtube_tracks = fetch_youtube_trending_music(
-                limit=int(youtube_cfg.get("trending_limit", 150)),
-                weight=youtube_weight,
-            )
-            merge_candidates(merged, youtube_tracks)
-            source_snapshot.append(
-                {
-                    "source": "youtube_trending_music",
-                    "status": "ok",
-                    "candidate_count": len(youtube_tracks),
-                    "playable_count": count_candidate_audio(youtube_tracks),
-                }
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-            source_snapshot.append(
-                {
-                    "source": "youtube_trending_music",
-                    "status": f"error:{type(error).__name__}",
-                    "candidate_count": 0,
-                    "playable_count": 0,
-                }
-            )
-    else:
-        source_snapshot.append(
-            {
-                "source": "youtube_trending_music",
-                "status": "skipped:zero_weight",
-                "candidate_count": 0,
-                "playable_count": 0,
-            }
-        )
-
-    # === NEW: SoundCloud Rising (optional) ===
-    soundcloud_cfg = station.get("soundcloud", {})
-    soundcloud_weight = float(station["source_weights"].get("soundcloud_rising", 0.0))
-    if soundcloud_weight > 0:
-        try:
-            soundcloud_tracks = fetch_soundcloud_rising(
-                limit=int(soundcloud_cfg.get("rising_limit", 100)),
-                weight=soundcloud_weight,
-            )
-            merge_candidates(merged, soundcloud_tracks)
-            source_snapshot.append(
-                {
-                    "source": "soundcloud_rising",
-                    "status": "ok",
-                    "candidate_count": len(soundcloud_tracks),
-                    "playable_count": count_candidate_audio(soundcloud_tracks),
-                }
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-            source_snapshot.append(
-                {
-                    "source": "soundcloud_rising",
-                    "status": f"error:{type(error).__name__}",
-                    "candidate_count": 0,
-                    "playable_count": 0,
-                }
-            )
-    else:
-        source_snapshot.append(
-            {
-                "source": "soundcloud_rising",
-                "status": "skipped:zero_weight",
-                "candidate_count": 0,
-                "playable_count": 0,
-            }
-        )
-
-    # === NEW: iTunes RSS multi-country for broader diversity ===
-    itunes_multi_country_cfg = station.get("itunes_multi_country", {})
-    itunes_multi_weight = float(station["source_weights"].get("itunes_multi_country", 0.0))
-    if itunes_multi_weight > 0:
-        countries = itunes_multi_country_cfg.get("countries", [])
-        per_country_weight = itunes_multi_weight / max(len(countries), 1)
-        for country in countries:
-            try:
-                country_tracks = fetch_itunes_rss_country(
-                    limit=int(itunes_multi_country_cfg.get("country_limit", 100)),
-                    weight=per_country_weight,
-                    country=country,
-                )
-                merge_candidates(merged, country_tracks)
-                source_snapshot.append(
-                    {
-                        "source": "itunes_multi_country",
-                        "scope": country,
-                        "status": "ok",
-                        "candidate_count": len(country_tracks),
-                        "playable_count": count_candidate_audio(country_tracks),
-                    }
-                )
-            except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected) as error:
-                source_snapshot.append(
-                    {
-                        "source": "itunes_multi_country",
-                        "scope": country,
-                        "status": f"error:{type(error).__name__}",
-                        "candidate_count": 0,
-                        "playable_count": 0,
-                    }
-                )
-
-    if not merged:
-        bootstrap_tracks = load_bootstrap_tracks(
-            weight=float(station["source_weights"]["bootstrap_seed"])
-        )
-        merge_candidates(merged, bootstrap_tracks)
-        source_snapshot.append(
-            {
-                "source": "bootstrap_seed",
-                "status": "ok",
-                "candidate_count": len(bootstrap_tracks),
-                "playable_count": count_candidate_audio(bootstrap_tracks),
-            }
-        )
-
-    return merged, source_snapshot
-
-
-def load_bootstrap_tracks(weight: float) -> list[CandidateTrack]:
-    demo_rows = load_json(DEMO_TRACKS_PATH)
-    total = max(len(demo_rows), 1)
-    candidates: list[CandidateTrack] = []
-    for index, row in enumerate(demo_rows, start=1):
-        score = rank_score(index, total) * weight
-        candidates.append(
-            CandidateTrack(
-                title=row["title"].strip(),
-                artist=row["artist"].strip(),
-                album=row.get("album", "").strip(),
-                duration_ms=clamp_duration_ms(int(row.get("duration_ms", 210000))),
-                score=score,
-                audio_url=(row.get("audio_url") or "").strip() or None,
-                audio_provider=(row.get("audio_provider") or "").strip() or None,
-                provider_track_id=(row.get("provider_track_id") or "").strip() or None,
-                rank_signals={"bootstrap_seed": index},
-                source_tags={"bootstrap_seed"},
-                title_variants={row["title"].strip()},
-                artist_variants={row["artist"].strip()},
-            )
-        )
-    return candidates
-
-
-def fetch_lastfm_global(api_key: str, limit: int, weight: float) -> list[CandidateTrack]:
-    payload = fetch_json(
-        LASTFM_ENDPOINT,
+    source_snapshot: list[dict[str, Any]] = [
         {
-            "method": "chart.gettoptracks",
-            "api_key": api_key,
-            "format": "json",
-            "limit": str(limit),
-        },
-    )
-    return parse_lastfm_tracks(
-        rows=payload.get("tracks", {}).get("track", []),
-        source_label="lastfm_global",
-        weight=weight,
-        limit=limit,
-    )
-
-
-def fetch_lastfm_region(
-    api_key: str,
-    country: str,
-    limit: int,
-    weight: float,
-) -> list[CandidateTrack]:
-    payload = fetch_json(
-        LASTFM_ENDPOINT,
-        {
-            "method": "geo.gettoptracks",
-            "api_key": api_key,
-            "country": country,
-            "format": "json",
-            "limit": str(limit),
-        },
-    )
-    source_label = f"lastfm_geo:{country}"
-    return parse_lastfm_tracks(
-        rows=payload.get("tracks", {}).get("track", []),
-        source_label=source_label,
-        weight=weight,
-        limit=limit,
-    )
-
-
-def fetch_audius_trending(limit: int, weight: float) -> list[CandidateTrack]:
-    payload = fetch_json(
-        f"{AUDIUS_API_BASE}/tracks/trending",
-        {
-            "time": "week",
-            "limit": str(limit),
-        },
-    )
-    rows = payload.get("data", [])
-    if not isinstance(rows, list):
-        raise ValueError("Unexpected Audius trending payload.")
-    return parse_audius_tracks(
-        rows=rows,
-        source_label="audius_trending",
-        weight=weight,
-        limit=limit,
-    )
-
-
-def fetch_audius_trending_monthly(limit: int, weight: float) -> list[CandidateTrack]:
-    payload = fetch_json(
-        f"{AUDIUS_API_BASE}/tracks/trending",
-        {
-            "time": "month",
-            "limit": str(limit),
-        },
-    )
-    rows = payload.get("data", [])
-    if not isinstance(rows, list):
-        raise ValueError("Unexpected Audius monthly trending payload.")
-    return parse_audius_tracks(
-        rows=rows,
-        source_label="audius_trending_monthly",
-        weight=weight,
-        limit=limit,
-    )
-
-
-def fetch_audius_genre_trending(
-    genre: str,
-    limit: int,
-    weight: float,
-) -> list[CandidateTrack]:
-    payload = fetch_json(
-        f"{AUDIUS_API_BASE}/tracks/trending",
-        {
-            "genre": genre,
-            "time": "week",
-            "limit": str(limit),
-        },
-    )
-    rows = payload.get("data", [])
-    if not isinstance(rows, list):
-        raise ValueError(f"Unexpected Audius genre trending payload for {genre}.")
-    source_label = f"audius_genre:{genre}"
-    return parse_audius_tracks(
-        rows=rows,
-        source_label=source_label,
-        weight=weight,
-        limit=limit,
-    )
-
-
-def fetch_lastfm_tag(
-    api_key: str,
-    tag: str,
-    limit: int,
-    weight: float,
-) -> list[CandidateTrack]:
-    payload = fetch_json(
-        LASTFM_ENDPOINT,
-        {
-            "method": "tag.gettoptracks",
-            "tag": tag,
-            "api_key": api_key,
-            "format": "json",
-            "limit": str(limit),
-        },
-    )
-    tracks_data = payload.get("tracks", {})
-    rows = tracks_data.get("track", [])
-    source_label = f"lastfm_tag:{tag}"
-    return parse_lastfm_tracks(
-        rows=rows,
-        source_label=source_label,
-        weight=weight,
-        limit=limit,
-    )
-
-
-def fetch_deezer_chart(
-    limit: int,
-    weight: float,
-    genre_id: int = 0,
-) -> list[CandidateTrack]:
-    if genre_id > 0:
-        url = f"{DEEZER_API_BASE}/chart/{genre_id}/tracks"
-    else:
-        url = f"{DEEZER_API_BASE}/chart/0/tracks"
-    payload = fetch_json(url, {"limit": str(limit)})
-    rows = payload.get("data", [])
-    if not isinstance(rows, list):
-        raise ValueError(f"Unexpected Deezer chart payload for genre {genre_id}.")
-    source_label = f"deezer_chart:{genre_id}" if genre_id > 0 else "deezer_chart"
-    return parse_deezer_tracks(
-        rows=rows,
-        source_label=source_label,
-        weight=weight,
-        limit=limit,
-    )
-
-
-def parse_deezer_tracks(
-    rows: list[dict[str, Any]],
-    source_label: str,
-    weight: float,
-    limit: int,
-) -> list[CandidateTrack]:
-    parsed: list[CandidateTrack] = []
-    total = max(limit, len(rows), 1)
-    for index, row in enumerate(rows, start=1):
-        title = str(row.get("title", "")).strip()
-        artist_data = row.get("artist", {})
-        artist = str(artist_data.get("name", "")).strip() if isinstance(artist_data, dict) else ""
-        if not title or not artist:
-            continue
-
-        duration_seconds = safe_int(row.get("duration"))
-        preview_url = str(row.get("preview", "")).strip() or None
-        album_data = row.get("album", {})
-        cover_url = None
-        if isinstance(album_data, dict):
-            cover_url = str(album_data.get("cover", "")).strip() or None
-        track_id = str(row.get("id", "")).strip()
-
-        parsed.append(
-            CandidateTrack(
-                title=title,
-                artist=artist,
-                duration_ms=clamp_duration_ms(
-                    duration_seconds * 1000 if duration_seconds else 210000
-                ),
-                score=rank_score(index, total) * weight,
-                audio_url=None,
-                audio_provider=None,
-                provider_track_id=None,
-                cover_url=cover_url,
-                rank_signals={source_label: index},
-                source_tags={source_label, "deezer"},
-                title_variants={title},
-                artist_variants={artist},
-            )
-        )
-    return parsed
-
-
-def fetch_itunes_rss(limit: int, weight: float) -> list[CandidateTrack]:
-    url = ITUNES_RSS_URL.format(limit=min(limit, 200))
-    payload = fetch_json(url, {})
-    feed = payload.get("feed", {})
-    rows = feed.get("entry", [])
-    if not isinstance(rows, list):
-        raise ValueError("Unexpected iTunes RSS payload.")
-    return parse_itunes_rss_tracks(
-        rows=rows,
-        source_label="itunes_rss",
-        weight=weight,
-        limit=limit,
-    )
-
-
-def parse_itunes_rss_tracks(
-    rows: list[dict[str, Any]],
-    source_label: str,
-    weight: float,
-    limit: int,
-) -> list[CandidateTrack]:
-    parsed: list[CandidateTrack] = []
-    total = max(limit, len(rows), 1)
-    for index, row in enumerate(rows, start=1):
-        title = extract_itunes_label(row.get("im:name"))
-        artist = extract_itunes_label(row.get("im:artist"))
-        if not title or not artist:
-            continue
-
-        album_data = row.get("im:collection", {})
-        album = ""
-        if isinstance(album_data, dict):
-            album = extract_itunes_label(album_data.get("im:name"))
-
-        cover_url = None
-        images = row.get("im:image", [])
-        if isinstance(images, list) and images:
-            cover_url = extract_itunes_label(images[-1])
-
-        preview_url = None
-        links = row.get("link", [])
-        if isinstance(links, list):
-            for link in links:
-                if isinstance(link, dict):
-                    attrs = link.get("attributes", {})
-                    if attrs.get("rel") == "enclosure":
-                        preview_url = str(attrs.get("href", "")).strip() or None
-                        break
-
-        itunes_id = ""
-        id_data = row.get("id", {})
-        if isinstance(id_data, dict):
-            attrs = id_data.get("attributes", {})
-            itunes_id = str(attrs.get("im:id", "")).strip()
-
-        parsed.append(
-            CandidateTrack(
-                title=title,
-                artist=artist,
-                album=album,
-                duration_ms=210000,
-                score=rank_score(index, total) * weight,
-                audio_url=None,
-                audio_provider=None,
-                provider_track_id=None,
-                cover_url=cover_url,
-                rank_signals={source_label: index},
-                source_tags={source_label, "itunes"},
-                title_variants={title},
-                artist_variants={artist},
-            )
-        )
-    return parsed
-
-
-def extract_itunes_label(value: Any) -> str:
-    if isinstance(value, dict):
-        return str(value.get("label", "")).strip()
-    return str(value).strip() if value else ""
-
-
-# === NEW: Additional data source fetch functions for candidate pool diversity ===
-
-
-def fetch_spotify_trending(limit: int, weight: float, api_key: str) -> list[CandidateTrack]:
-    """
-    Fetch Spotify Today's Top Hits playlist via Spotify Web API.
-    Requires an OAuth access token (api_key) with scope: playlist-read-public.
-    Falls back gracefully if the API is unavailable.
-    """
-    # Use the well-known Spotify 'Today's Top Hits' playlist
-    playlist_id = "37i9dQZF1DXcBWIGoYBM5M"
-    url = f"https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
-    req = Request(
-        url,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "User-Agent": GENERATOR_VERSION,
-        },
-    )
-    response = urlopen(req, timeout=15)
-    payload = json.loads(response.read().decode("utf-8"))
-
-    rows = payload.get("items", [])
-    if not isinstance(rows, list):
-        raise ValueError("Unexpected Spotify playlist payload.")
-
-    parsed: list[CandidateTrack] = []
-    total = max(len(rows), 1)
-    for index, item in enumerate(rows, start=1):
-        track = item.get("track", {}) if isinstance(item, dict) else {}
-        if not isinstance(track, dict):
-            continue
-        title = str(track.get("name", "")).strip()
-        artists_data = track.get("artists", [])
-        if isinstance(artists_data, list) and artists_data:
-            artist = str(artists_data[0].get("name", "")).strip()
-        else:
-            artist = ""
-        if not title or not artist:
-            continue
-
-        album_data = track.get("album", {})
-        album = ""
-        cover_url = None
-        if isinstance(album_data, dict):
-            album = str(album_data.get("name", "")).strip()
-            images = album_data.get("images", [])
-            if isinstance(images, list) and images:
-                cover_url = str(images[0].get("url", "")).strip() or None
-
-        duration_ms = safe_int(track.get("duration_ms")) or 210000
-        spotify_id = str(track.get("id", "")).strip()
-
-        parsed.append(
-            CandidateTrack(
-                title=title,
-                artist=artist,
-                album=album,
-                duration_ms=duration_ms,
-                score=rank_score(index, total) * weight,
-                cover_url=cover_url,
-                provider_track_id=spotify_id,
-                rank_signals={"spotify_trending": index},
-                source_tags={"spotify_trending", "spotify"},
-                title_variants={title},
-                artist_variants={artist},
-            )
-        )
-    return parsed[:limit]
-
-
-def fetch_youtube_trending_music(limit: int, weight: float) -> list[CandidateTrack]:
-    """
-    Fetch trending music from YouTube via the YouTube Data API v3.
-    Uses the public search endpoint for music category.
-    Requires YOUTUBE_API_KEY environment variable.
-    Falls back gracefully if the API is unavailable.
-    """
-    youtube_api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
-    if not youtube_api_key:
-        raise ValueError("YOUTUBE_API_KEY not configured")
-
-    # Search for trending music videos
-    search_url = "https://www.googleapis.com/youtube/v3/search"
-    params = {
-        "part": "snippet",
-        "type": "video",
-        "videoCategoryId": "10",  # Music category
-        "order": "viewCount",
-        "maxResults": str(min(limit, 50)),
-        "key": youtube_api_key,
-        "q": "official music video 2026",
-    }
-    query_string = urlencode(params)
-    req = Request(
-        f"{search_url}?{query_string}",
-        headers={"User-Agent": GENERATOR_VERSION},
-    )
-    response = urlopen(req, timeout=15)
-    payload = json.loads(response.read().decode("utf-8"))
-
-    rows = payload.get("items", [])
-    if not isinstance(rows, list):
-        raise ValueError("Unexpected YouTube search payload.")
-
-    parsed: list[CandidateTrack] = []
-    total = max(len(rows), 1)
-    for index, item in enumerate(rows, start=1):
-        if not isinstance(item, dict):
-            continue
-        snippet = item.get("snippet", {})
-        if not isinstance(snippet, dict):
-            continue
-        title = str(snippet.get("title", "")).strip()
-        channel = str(snippet.get("channelTitle", "")).strip()
-        if not title or not channel:
-            continue
-
-        # Clean up title - remove common suffixes like "(Official Video)"
-        clean_title = re.sub(
-            r"\s*\(official\s*(music\s*)?video\s*(hd|4k)?\)",
-            "",
-            title,
-            flags=re.IGNORECASE,
-        ).strip()
-        clean_title = re.sub(
-            r"\s*\[official\s*(music\s*)?video\s*\]",
-            "",
-            clean_title,
-            flags=re.IGNORECASE,
-        ).strip()
-
-        video_id = ""
-        id_data = item.get("id", {})
-        if isinstance(id_data, dict):
-            video_id = str(id_data.get("videoId", "")).strip()
-
-        thumbnails = snippet.get("thumbnails", {})
-        cover_url = None
-        if isinstance(thumbnails, dict):
-            high_thumb = thumbnails.get("high", {})
-            if isinstance(high_thumb, dict):
-                cover_url = str(high_thumb.get("url", "")).strip() or None
-
-        parsed.append(
-            CandidateTrack(
-                title=clean_title or title,
-                artist=channel,
-                duration_ms=210000,
-                score=rank_score(index, total) * weight,
-                cover_url=cover_url,
-                provider_track_id=video_id,
-                rank_signals={"youtube_trending": index},
-                source_tags={"youtube_trending_music", "youtube"},
-                title_variants={title, clean_title} if clean_title != title else {title},
-                artist_variants={channel},
-            )
-        )
-    return parsed[:limit]
-
-
-def fetch_soundcloud_rising(limit: int, weight: float) -> list[CandidateTrack]:
-    """
-    Fetch rising tracks from SoundCloud via the SoundCloud API.
-    Requires SOUNDCLOUD_CLIENT_ID environment variable.
-    Falls back gracefully if the API is unavailable.
-    """
-    client_id = os.environ.get("SOUNDCLOUD_CLIENT_ID", "").strip()
-    if not client_id:
-        raise ValueError("SOUNDCLOUD_CLIENT_ID not configured")
-
-    # Use SoundCloud's track search endpoint, sorted by hotness
-    api_url = "https://api.soundcloud.com/tracks"
-    params = {
-        "client_id": client_id,
-        "limit": str(min(limit, 200)),
-        "order": "hotness",
-        "filter": "public",
-    }
-    query_string = urlencode(params)
-    req = Request(
-        f"{api_url}?{query_string}",
-        headers={"User-Agent": GENERATOR_VERSION},
-    )
-    response = urlopen(req, timeout=15)
-    payload = json.loads(response.read().decode("utf-8"))
-
-    if not isinstance(payload, list):
-        raise ValueError("Unexpected SoundCloud API payload.")
-
-    parsed: list[CandidateTrack] = []
-    total = max(len(payload), 1)
-    for index, track in enumerate(payload, start=1):
-        if not isinstance(track, dict):
-            continue
-        title = str(track.get("title", "")).strip()
-        user_data = track.get("user", {})
-        artist = ""
-        if isinstance(user_data, dict):
-            artist = str(user_data.get("username", "")).strip()
-        if not title or not artist:
-            continue
-
-        duration_ms = safe_int(track.get("duration")) or 210000
-        cover_url = str(track.get("artwork_url", "")).strip() or None
-        if cover_url:
-            # Upgrade to larger artwork
-            cover_url = cover_url.replace("-large", "-t500x500")
-        sc_id = str(track.get("id", "")).strip()
-        permalink = str(track.get("permalink_url", "")).strip()
-
-        parsed.append(
-            CandidateTrack(
-                title=title,
-                artist=artist,
-                duration_ms=duration_ms,
-                score=rank_score(index, total) * weight,
-                cover_url=cover_url,
-                audio_url=permalink or None,
-                audio_provider="soundcloud" if permalink else None,
-                provider_track_id=sc_id,
-                rank_signals={"soundcloud_rising": index},
-                source_tags={"soundcloud_rising", "soundcloud"},
-                title_variants={title},
-                artist_variants={artist},
-            )
-        )
-    return parsed[:limit]
-
-
-def fetch_itunes_rss_country(
-    limit: int,
-    weight: float,
-    country: str,
-) -> list[CandidateTrack]:
-    """
-    Fetch iTunes RSS top songs for a specific country store.
-    Uses the public iTunes RSS feed (no API key required).
-    Country codes follow ISO 3166-1 alpha-2 (e.g., 'us', 'gb', 'jp', 'kr').
-    """
-    rss_url = (
-        f"https://itunes.apple.com/{country}/rss/topsongs/"
-        f"limit={min(limit, 200)}/json"
-    )
-    payload = fetch_json(rss_url, {})
-    feed = payload.get("feed", {})
-    rows = feed.get("entry", [])
-    if not isinstance(rows, list):
-        raise ValueError(f"Unexpected iTunes RSS payload for country={country}.")
-    return parse_itunes_rss_tracks(
-        rows=rows,
-        source_label=f"itunes_rss_{country}",
-        weight=weight,
-        limit=limit,
-    )
-
-
-def parse_lastfm_tracks(
-    rows: list[dict[str, Any]],
-    source_label: str,
-    weight: float,
-    limit: int,
-) -> list[CandidateTrack]:
-    parsed: list[CandidateTrack] = []
-    for index, row in enumerate(rows, start=1):
-        title = str(row.get("name", "")).strip()
-        artist_data = row.get("artist", {})
-        if isinstance(artist_data, dict):
-            artist = str(artist_data.get("name", "")).strip()
-        else:
-            artist = str(artist_data).strip()
-        if not title or not artist:
-            continue
-
-        duration_seconds = safe_int(row.get("duration"))
-        cover_url = extract_lastfm_image(row.get("image", []))
-        parsed.append(
-            CandidateTrack(
-                title=title,
-                artist=artist,
-                duration_ms=clamp_duration_ms(
-                    duration_seconds * 1000 if duration_seconds else 210000
-                ),
-                score=rank_score(index, limit) * weight,
-                cover_url=cover_url,
-                rank_signals={source_label: index},
-                source_tags={source_label},
-                title_variants={title},
-                artist_variants={artist},
-            )
-        )
-    return parsed
-
-
-def parse_audius_tracks(
-    rows: list[dict[str, Any]],
-    source_label: str,
-    weight: float,
-    limit: int,
-) -> list[CandidateTrack]:
-    parsed: list[CandidateTrack] = []
-    total = max(limit, len(rows), 1)
-    for index, row in enumerate(rows, start=1):
-        candidate = candidate_from_audius_row(
-            row=row,
-            score=rank_score(index, total) * weight,
-            source_label=source_label,
-        )
-        if candidate is not None:
-            parsed.append(candidate)
-    return parsed
-
-
-def candidate_from_audius_row(
-    row: dict[str, Any],
-    score: float,
-    source_label: str,
-) -> CandidateTrack | None:
-    track_id = str(row.get("id", "")).strip()
-    raw_title = str(row.get("title", "")).strip()
-    uploader = extract_audius_uploader_name(row)
-    if not track_id or not raw_title:
-        return None
-
-    title, artist = infer_audius_title_artist(raw_title, uploader)
-    if not title or not artist:
-        return None
-
-    duration_seconds = safe_int(row.get("duration"))
-    cover_url = extract_audius_artwork_url(row.get("artwork"))
-    title_variants = {raw_title, title}
-    artist_variants = {artist}
-    if uploader:
-        artist_variants.add(uploader)
-    is_streamable = bool(row.get("is_streamable", True)) and bool(
-        row.get("is_available", True)
-    )
-
-    return CandidateTrack(
-        title=title,
-        artist=artist,
-        duration_ms=clamp_duration_ms(duration_seconds * 1000 if duration_seconds else 210000),
-        score=score,
-        audio_url=audius_stream_endpoint(track_id) if is_streamable else None,
-        audio_provider="audius" if is_streamable else None,
-        provider_track_id=track_id if is_streamable else None,
-        cover_url=cover_url,
-        rank_signals={source_label: safe_int(row.get("play_count")) or 0},
-        source_tags={source_label, "audius"},
-        title_variants={item for item in title_variants if item},
-        artist_variants={item for item in artist_variants if item},
-    )
-
-
-def resolve_playable_sources(
-    station: dict[str, Any],
-    merged_candidates: dict[str, CandidateTrack],
-) -> list[dict[str, Any]]:
-    audius_cfg = station.get("audius", {})
-    candidate_resolution_limit = int(audius_cfg.get("candidate_resolution_limit", 96))
-    search_limit = int(audius_cfg.get("search_limit", 8))
-    min_score = int(audius_cfg.get("resolution_min_score", 82))
-
-    if candidate_resolution_limit <= 0:
-        return [
-            {
-                "source": "audius_match",
-                "status": "disabled",
-                "scanned_count": 0,
-                "resolved_count": 0,
-                "playable_count": count_candidate_audio(merged_candidates.values()),
-            }
-        ]
-
-    unresolved = [
-        item
-        for item in rank_candidates(merged_candidates.values())
-        if not item.audio_url
-    ]
-    scanned = 0
-    resolved = 0
-    errors = 0
-
-    for candidate in unresolved:
-        if scanned >= candidate_resolution_limit:
-            break
-        scanned += 1
-        try:
-            match = resolve_candidate_with_audius(
-                candidate=candidate,
-                search_limit=search_limit,
-                min_score=min_score,
-            )
-        except (HTTPError, URLError, TimeoutError, ValueError, RemoteDisconnected):
-            errors += 1
-            continue
-
-        if match is None:
-            continue
-
-        candidate.audio_url = match.audio_url
-        candidate.audio_provider = match.audio_provider
-        candidate.provider_track_id = match.provider_track_id
-        candidate.cover_url = candidate.cover_url or match.cover_url
-        candidate.source_tags.update(match.source_tags)
-        candidate.title_variants.update(match.title_variants)
-        candidate.artist_variants.update(match.artist_variants)
-        resolved += 1
-
-    status = "ok"
-    if errors > 0 and resolved > 0:
-        status = f"partial:{errors}_errors"
-    elif errors > 0:
-        status = f"error:{errors}_errors"
-
-    return [
-        {
-            "source": "audius_match",
-            "status": status,
-            "scanned_count": scanned,
-            "resolved_count": resolved,
-            "playable_count": count_candidate_audio(merged_candidates.values()),
+            "source": "radio_curated_seed",
+            "status": "ok",
+            "candidate_count": len(tracks),
+            "accepted_count": len(tracks),
         }
     ]
 
-
-def resolve_candidate_with_audius(
-    candidate: CandidateTrack,
-    search_limit: int,
-    min_score: int,
-) -> CandidateTrack | None:
-    payload = fetch_json(
-        f"{AUDIUS_API_BASE}/tracks/search",
-        {
-            "query": f"{candidate.title} {candidate.artist}".strip(),
-            "limit": str(search_limit),
-        },
+    bucket_source_lists, live_snapshots = fetch_live_chart_candidates(
+        catalog_cfg=catalog_cfg,
+        timeout=timeout_s,
     )
-    rows = payload.get("data", [])
-    if not isinstance(rows, list):
-        raise ValueError("Unexpected Audius search payload.")
+    source_snapshot.extend(live_snapshots)
 
-    best_match: CandidateTrack | None = None
-    best_score = -9999
-    for row in rows:
+    live_artist_counts: dict[str, int] = {}
+    bucket_accepted_counts: dict[str, int] = {}
+
+    for bucket_name in ("cpop", "western", "night"):
+        cap = int(live_caps.get(bucket_name, 0))
+        source_lists = bucket_source_lists.get(bucket_name, [])
+        accepted_for_bucket = select_live_bucket_tracks(
+            source_lists=source_lists,
+            cap=cap,
+            seen_identities=seen_identities,
+            seen_ids=seen_ids,
+            live_artist_counts=live_artist_counts,
+            max_live_per_artist=max_live_per_artist,
+            default_duration_ms=default_duration_ms,
+            min_duration_ms=min_duration_ms,
+            max_duration_ms=max_duration_ms,
+        )
+        bucket_accepted_counts[bucket_name] = len(accepted_for_bucket)
+        for catalog_track, meta in accepted_for_bucket:
+            tracks.append(catalog_track)
+            track_meta[catalog_track["id"]] = meta
+
+    source_snapshot.append(
+        {
+            "source": "live_chart_merge",
+            "status": "ok",
+            "candidate_count": sum(len(lst) for lists in bucket_source_lists.values() for lst in lists),
+            "accepted_count": sum(bucket_accepted_counts.values()),
+            "bucket_counts": bucket_accepted_counts,
+        }
+    )
+
+    catalog = {
+        "schema_version": 1,
+        "schedule_algorithm": SCHEDULE_ALGORITHM,
+        "timezone": CATALOG_TIMEZONE,
+        "channels": [normalize_channel_entry(ch) for ch in seed_channels],
+        "tracks": tracks,
+    }
+    return catalog, track_meta, source_snapshot
+
+
+def fetch_live_chart_candidates(
+    catalog_cfg: dict[str, Any],
+    *,
+    timeout: float = DEFAULT_REQUEST_TIMEOUT_SECONDS,
+) -> tuple[dict[str, list[list[LiveChartCandidate]]], list[dict[str, Any]]]:
+    """Fetch best-effort live chart candidates from Apple iTunes RSS, Deezer, and NetEase."""
+    bucket_sources: dict[str, list[list[LiveChartCandidate]]] = {
+        "cpop": [],
+        "western": [],
+        "night": [],
+    }
+    snapshots: list[dict[str, Any]] = []
+
+    # 1. Apple Music / iTunes RSS Top Songs (free public JSON, no API key)
+    itunes_cfg = catalog_cfg.get("itunes_rss", {})
+    itunes_limit = int(itunes_cfg.get("limit", 40))
+    for bucket_name, spec in itunes_cfg.get("buckets", {}).items():
+        channels = tuple(spec.get("channels", []))
+        dayparts = tuple(spec.get("dayparts", []))
+        for country in spec.get("countries", []):
+            cc = str(country).strip().lower()
+            try:
+                rows = fetch_itunes_top_songs(
+                    country=cc,
+                    limit=itunes_limit,
+                    bucket=bucket_name,
+                    channels=channels,
+                    dayparts=dayparts,
+                    timeout=timeout,
+                )
+                bucket_sources.setdefault(bucket_name, []).append(rows)
+                snapshots.append(
+                    {
+                        "source": "itunes_rss",
+                        "scope": cc,
+                        "bucket": bucket_name,
+                        "status": "ok" if rows else "empty",
+                        "candidate_count": len(rows),
+                    }
+                )
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError, RemoteDisconnected) as error:
+                snapshots.append(
+                    {
+                        "source": "itunes_rss",
+                        "scope": cc,
+                        "bucket": bucket_name,
+                        "status": f"error:{type(error).__name__}",
+                        "candidate_count": 0,
+                    }
+                )
+
+    # 2. Deezer Public Charts (free public JSON, no API key)
+    deezer_cfg = catalog_cfg.get("deezer_charts", {})
+    deezer_limit = int(deezer_cfg.get("limit", 40))
+    for bucket_name, spec in deezer_cfg.get("buckets", {}).items():
+        channels = tuple(spec.get("channels", []))
+        dayparts = tuple(spec.get("dayparts", []))
+        for genre_name, genre_id in spec.get("genres", {}).items():
+            genre_slug = sanitize_slug(str(genre_name))
+            try:
+                rows = fetch_deezer_genre_chart(
+                    genre_id=int(genre_id),
+                    genre_slug=genre_slug,
+                    limit=deezer_limit,
+                    bucket=bucket_name,
+                    channels=channels,
+                    dayparts=dayparts,
+                    timeout=timeout,
+                )
+                bucket_sources.setdefault(bucket_name, []).append(rows)
+                snapshots.append(
+                    {
+                        "source": "deezer_chart",
+                        "scope": genre_slug,
+                        "bucket": bucket_name,
+                        "status": "ok" if rows else "empty",
+                        "candidate_count": len(rows),
+                    }
+                )
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError, RemoteDisconnected) as error:
+                snapshots.append(
+                    {
+                        "source": "deezer_chart",
+                        "scope": genre_slug,
+                        "bucket": bucket_name,
+                        "status": f"error:{type(error).__name__}",
+                        "candidate_count": 0,
+                    }
+                )
+
+    # 3. NetEase Cloud Music Public Playlist Detail (best-effort, non-fatal if geo-blocked)
+    netease_cfg = catalog_cfg.get("netease_playlists", {})
+    netease_limit = int(netease_cfg.get("limit", 40))
+    for bucket_name, spec in netease_cfg.get("buckets", {}).items():
+        channels = tuple(spec.get("channels", []))
+        dayparts = tuple(spec.get("dayparts", []))
+        for chart_name, playlist_id in spec.get("playlists", {}).items():
+            chart_slug = sanitize_slug(str(chart_name))
+            try:
+                rows = fetch_netease_playlist_tracks(
+                    playlist_id=int(playlist_id),
+                    chart_slug=chart_slug,
+                    limit=netease_limit,
+                    bucket=bucket_name,
+                    channels=channels,
+                    dayparts=dayparts,
+                    timeout=timeout,
+                )
+                bucket_sources.setdefault(bucket_name, []).append(rows)
+                snapshots.append(
+                    {
+                        "source": "netease_playlist",
+                        "scope": chart_slug,
+                        "bucket": bucket_name,
+                        "status": "ok" if rows else "empty",
+                        "candidate_count": len(rows),
+                    }
+                )
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError, RemoteDisconnected) as error:
+                snapshots.append(
+                    {
+                        "source": "netease_playlist",
+                        "scope": chart_slug,
+                        "bucket": bucket_name,
+                        "status": f"error:{type(error).__name__}",
+                        "candidate_count": 0,
+                    }
+                )
+
+    return bucket_sources, snapshots
+
+
+def fetch_itunes_top_songs(
+    *,
+    country: str,
+    limit: int,
+    bucket: str,
+    channels: tuple[str, ...],
+    dayparts: tuple[str, ...],
+    timeout: float = DEFAULT_REQUEST_TIMEOUT_SECONDS,
+) -> list[LiveChartCandidate]:
+    url = ITUNES_RSS_TEMPLATE.format(country=country, limit=min(max(limit, 1), 200))
+    payload = fetch_json(url, {}, timeout=timeout)
+    feed = payload.get("feed", {})
+    if not isinstance(feed, dict):
+        return []
+    raw_entries = feed.get("entry", [])
+    if isinstance(raw_entries, dict):
+        entries = [raw_entries]
+    elif isinstance(raw_entries, list):
+        entries = raw_entries
+    else:
+        return []
+
+    parsed: list[LiveChartCandidate] = []
+    for rank, row in enumerate(entries[:limit], start=1):
         if not isinstance(row, dict):
             continue
-        matched = candidate_from_audius_row(
-            row=row,
-            score=0.0,
-            source_label="audius_match",
+        title = extract_itunes_label(row.get("im:name"))
+        artist = extract_itunes_label(row.get("im:artist"))
+        album_obj = row.get("im:collection")
+        album = extract_itunes_label(album_obj.get("im:name")) if isinstance(album_obj, dict) else ""
+
+        cover_url = None
+        images = row.get("im:image")
+        if isinstance(images, list) and images:
+            raw_cover = extract_itunes_label(images[-1])
+            cover_url = upgrade_itunes_cover_url(raw_cover) if raw_cover else None
+
+        parsed.append(
+            LiveChartCandidate(
+                title=title,
+                artist=artist,
+                album=album,
+                duration_ms=None,  # iTunes RSS omits full song duration (only 30s preview).
+                region=sanitize_slug(country),
+                bucket=bucket,
+                source_tag=f"itunes_rss:{country}",
+                rank=rank,
+                channels=channels,
+                dayparts=dayparts,
+                cover_url=cover_url,
+            )
         )
-        if matched is None:
+    return parsed
+
+
+def fetch_deezer_genre_chart(
+    *,
+    genre_id: int,
+    genre_slug: str,
+    limit: int,
+    bucket: str,
+    channels: tuple[str, ...],
+    dayparts: tuple[str, ...],
+    timeout: float = DEFAULT_REQUEST_TIMEOUT_SECONDS,
+) -> list[LiveChartCandidate]:
+    url = f"{DEEZER_API_BASE}/chart/{genre_id}/tracks"
+    payload = fetch_json(url, {"limit": str(limit)}, timeout=timeout)
+    rows = payload.get("data", [])
+    if not isinstance(rows, list):
+        return []
+
+    parsed: list[LiveChartCandidate] = []
+    for rank, row in enumerate(rows[:limit], start=1):
+        if not isinstance(row, dict):
             continue
-        score = score_audius_candidate_match(
-            candidate=candidate,
-            matched=matched,
-            raw_row=row,
+        title = str(row.get("title", "")).strip()
+        artist_obj = row.get("artist")
+        artist = str(artist_obj.get("name", "")).strip() if isinstance(artist_obj, dict) else ""
+        album_obj = row.get("album")
+        album = str(album_obj.get("title", "")).strip() if isinstance(album_obj, dict) else ""
+
+        cover_url = None
+        if isinstance(album_obj, dict):
+            for key in ("cover_xl", "cover_big", "cover_medium", "cover"):
+                candidate_cover = str(album_obj.get(key, "")).strip()
+                if candidate_cover:
+                    cover_url = candidate_cover
+                    break
+
+        raw_duration_s = row.get("duration")
+        duration_ms: int | None
+        if raw_duration_s is None or str(raw_duration_s).strip() == "":
+            duration_ms = None
+        else:
+            parsed_s = safe_int(raw_duration_s)
+            duration_ms = parsed_s * 1000 if parsed_s != 0 else None
+
+        parsed.append(
+            LiveChartCandidate(
+                title=title,
+                artist=artist,
+                album=album,
+                duration_ms=duration_ms,
+                region=f"dz-{genre_slug}",
+                bucket=bucket,
+                source_tag=f"deezer_chart:{genre_id}",
+                rank=rank,
+                channels=channels,
+                dayparts=dayparts,
+                cover_url=cover_url,
+            )
         )
-        if score > best_score:
-            best_score = score
-            best_match = matched
+    return parsed
 
-    if best_match is None or best_score < min_score:
+
+def fetch_netease_playlist_tracks(
+    *,
+    playlist_id: int,
+    chart_slug: str,
+    limit: int,
+    bucket: str,
+    channels: tuple[str, ...],
+    dayparts: tuple[str, ...],
+    timeout: float = DEFAULT_REQUEST_TIMEOUT_SECONDS,
+) -> list[LiveChartCandidate]:
+    payload = fetch_json(
+        NETEASE_PLAYLIST_DETAIL_URL,
+        {"id": str(playlist_id), "n": str(limit)},
+        timeout=timeout,
+    )
+    playlist = payload.get("playlist") or payload.get("result") or {}
+    if not isinstance(playlist, dict):
+        return []
+    rows = playlist.get("tracks") or []
+    if not isinstance(rows, list):
+        return []
+
+    parsed: list[LiveChartCandidate] = []
+    for rank, row in enumerate(rows[:limit], start=1):
+        if not isinstance(row, dict):
+            continue
+        title = str(row.get("name", "")).strip()
+        artist_rows = row.get("ar") or row.get("artists") or []
+        artist_names = [
+            str(item.get("name", "")).strip()
+            for item in artist_rows
+            if isinstance(item, dict) and str(item.get("name", "")).strip()
+        ]
+        artist = " / ".join(artist_names[:2]) if artist_names else ""
+
+        album_obj = row.get("al") or row.get("album") or {}
+        album = str(album_obj.get("name", "")).strip() if isinstance(album_obj, dict) else ""
+        cover_url = None
+        if isinstance(album_obj, dict):
+            raw_pic = str(album_obj.get("picUrl", "")).strip()
+            if raw_pic:
+                cover_url = raw_pic.replace("http://", "https://", 1)
+
+        raw_dt = row.get("dt") if row.get("dt") is not None else row.get("duration")
+        duration_ms: int | None
+        if raw_dt is None or str(raw_dt).strip() == "":
+            duration_ms = None
+        else:
+            parsed_ms = safe_int(raw_dt)
+            duration_ms = parsed_ms if parsed_ms != 0 else None
+
+        parsed.append(
+            LiveChartCandidate(
+                title=title,
+                artist=artist,
+                album=album,
+                duration_ms=duration_ms,
+                region=f"ne-{chart_slug}",
+                bucket=bucket,
+                source_tag=f"netease_playlist:{playlist_id}",
+                rank=rank,
+                channels=channels,
+                dayparts=dayparts,
+                cover_url=cover_url,
+            )
+        )
+    return parsed
+
+
+def select_live_bucket_tracks(
+    *,
+    source_lists: list[list[LiveChartCandidate]],
+    cap: int,
+    seen_identities: set[str],
+    seen_ids: set[str],
+    live_artist_counts: dict[str, int],
+    max_live_per_artist: int = 2,
+    default_duration_ms: int = DEFAULT_DURATION_MS,
+    min_duration_ms: int = MIN_DURATION_MS,
+    max_duration_ms: int = MAX_DURATION_MS,
+) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    """Interleave sources in a bucket, filter to radio-grade quality, deduplicate, and cap."""
+    if cap <= 0 or not source_lists:
+        return []
+
+    accepted: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    max_len = max((len(rows) for rows in source_lists), default=0)
+
+    for idx in range(max_len):
+        if len(accepted) >= cap:
+            break
+        for rows in source_lists:
+            if len(accepted) >= cap:
+                break
+            if idx >= len(rows):
+                continue
+            candidate = rows[idx]
+            resolved_duration = filter_live_candidate(
+                candidate=candidate,
+                default_duration_ms=default_duration_ms,
+                min_duration_ms=min_duration_ms,
+                max_duration_ms=max_duration_ms,
+            )
+            if resolved_duration is None:
+                continue
+
+            identity = title_artist_identity(candidate.title, candidate.artist)
+            if identity in seen_identities:
+                continue
+
+            artist_key = normalize_radio_artist(candidate.artist)
+            if max_live_per_artist > 0 and live_artist_counts.get(artist_key, 0) >= max_live_per_artist:
+                continue
+
+            track_id = build_live_track_id(
+                region=candidate.region,
+                title=candidate.title,
+                artist=candidate.artist,
+            )
+            if track_id in seen_ids:
+                continue
+
+            seen_identities.add(identity)
+            seen_ids.add(track_id)
+            live_artist_counts[artist_key] = live_artist_counts.get(artist_key, 0) + 1
+
+            catalog_track = {
+                "id": track_id,
+                "title": candidate.title.strip(),
+                "artist": candidate.artist.strip(),
+                "album": candidate.album.strip(),
+                "duration_ms": resolved_duration,
+                "channels": list(candidate.channels),
+                "dayparts": list(candidate.dayparts),
+            }
+            meta = {
+                "cover_url": candidate.cover_url,
+                "score": round(max(0.1, 1.0 - (candidate.rank - 1) * 0.015), 6),
+                "source_tags": [candidate.source_tag, f"live_{candidate.bucket}"],
+                "rank_signals": {candidate.source_tag: candidate.rank},
+            }
+            accepted.append((catalog_track, meta))
+
+    return accepted
+
+
+def filter_live_candidate(
+    *,
+    candidate: LiveChartCandidate,
+    default_duration_ms: int = DEFAULT_DURATION_MS,
+    min_duration_ms: int = MIN_DURATION_MS,
+    max_duration_ms: int = MAX_DURATION_MS,
+) -> int | None:
+    """Validate radio quality of a live chart track; return resolved duration_ms or None."""
+    title = candidate.title.strip()
+    artist = candidate.artist.strip()
+    album = candidate.album.strip()
+    if not title or not artist:
         return None
-    return best_match
+    if not normalize_text(title) or not normalize_text(artist):
+        return None
+
+    combined_lower = f"{title} {artist} {album}".lower()
+    if "http://" in combined_lower or "https://" in combined_lower:
+        return None
+
+    if is_rejected_radio_variant(title):
+        return None
+
+    if candidate.duration_ms is None:
+        resolved_duration = default_duration_ms
+    else:
+        resolved_duration = int(candidate.duration_ms)
+        if resolved_duration < min_duration_ms or resolved_duration > max_duration_ms:
+            return None
+
+    if not candidate.channels or not candidate.dayparts:
+        return None
+
+    return resolved_duration
 
 
-def score_audius_candidate_match(
-    candidate: CandidateTrack,
-    matched: CandidateTrack,
-    raw_row: dict[str, Any],
-) -> int:
-    candidate_title_key = normalize_text(candidate.title)
-    candidate_artist_key = normalize_text(candidate.artist)
-    matched_title_key = normalize_text(matched.title)
-    matched_artist_key = normalize_text(matched.artist)
-    raw_title_key = normalize_text(str(raw_row.get("title", "")))
-    uploader_key = normalize_text(extract_audius_uploader_name(raw_row))
-
-    score = 0
-    score += string_match_score(candidate_title_key, matched_title_key, exact=60, partial=28)
-    if score < 24:
-        score += string_match_score(candidate_title_key, raw_title_key, exact=40, partial=18)
-
-    score += max(
-        string_match_score(candidate_artist_key, matched_artist_key, exact=44, partial=18),
-        string_match_score(candidate_artist_key, uploader_key, exact=18, partial=8),
-    )
-
-    if candidate.duration_ms > 0 and matched.duration_ms > 0:
-        delta_seconds = abs(candidate.duration_ms - matched.duration_ms) / 1000
-        if delta_seconds <= 2:
-            score += 18
-        elif delta_seconds <= 5:
-            score += 12
-        elif delta_seconds <= 10:
-            score += 6
-
-    if not bool(raw_row.get("is_streamable", True)):
-        score -= 1000
-    if not bool(raw_row.get("is_available", True)):
-        score -= 1000
-
-    score -= variant_penalty(
-        source_title=str(raw_row.get("title", "")),
-        requested_title=candidate.title,
-    )
-    return score
+def is_rejected_radio_variant(title: str) -> bool:
+    """Return True if a track title matches non-radio junk variants."""
+    if REJECTED_TITLE_RE.search(title):
+        return True
+    if REJECTED_LIVE_TAG_RE.search(title):
+        return True
+    lowered = title.lower()
+    return any(token in lowered for token in REJECTED_CJK_TOKENS)
 
 
-def rank_candidates(candidates: Any) -> list[CandidateTrack]:
-    return sorted(
-        list(candidates),
-        key=lambda item: (-item.score, normalize_text(item.artist), normalize_text(item.title)),
-    )
+def build_live_track_id(region: str, title: str, artist: str) -> str:
+    """Deterministic lowercase ASCII track ID: live-{region}-{sha1_8}."""
+    region_slug = sanitize_slug(region) or "global"
+    identity = title_artist_identity(title, artist)
+    sha1_8 = hashlib.sha1(identity.encode("utf-8")).hexdigest()[:8]
+    return f"live-{region_slug}-{sha1_8}"
 
 
-def select_schedule_candidates(
-    station: dict[str, Any],
-    ranked_candidates: list[CandidateTrack],
-) -> tuple[list[CandidateTrack], dict[str, Any]]:
-    schedule_cfg = station["schedule"]
-    prefer_playable = bool(schedule_cfg.get("prefer_playable_candidates", True))
-    min_playable_pool_size = int(schedule_cfg.get("min_playable_pool_size", 96))
+def generate_prism_radio_schedule(
+    catalog: dict[str, Any],
+    channel_id: str,
+    edition_date: date | str,
+    *,
+    utc_day_aligned: bool = False,
+) -> list[dict[str, Any]]:
+    """Generate a deterministic 24-hour broadcast schedule using prism-radio-v1.
 
-    playable = [item for item in ranked_candidates if item.audio_url]
-    if prefer_playable and len(playable) >= min_playable_pool_size:
-        return playable, {
-            "source": "schedule_pool",
-            "status": "playable_only",
-            "candidate_count": len(playable),
-            "playable_count": len(playable),
-        }
+    When utc_day_aligned=False (default), timestamps and daypart minutes follow
+    PRISM-RADIO-V1-SPEC.md §3 verbatim (Beijing 00:00..24:00+08:00), producing
+    bit-exact output across Swift, Kotlin, and C#.
 
-    if playable:
-        mixed = playable + [item for item in ranked_candidates if not item.audio_url]
-        return mixed, {
-            "source": "schedule_pool",
-            "status": "mixed_priority",
-            "candidate_count": len(mixed),
-            "playable_count": len(playable),
-        }
+    When utc_day_aligned=True, timestamps span 00:00:00Z..24:00:00Z UTC for the
+    edition_date (for 24/7 UTC schedules/YYYY-MM-DD.json) while still selecting
+    curated-fm dayparts from the Beijing local minute of each UTC slot instant.
+    """
+    date_obj = edition_date if isinstance(edition_date, date) else date.fromisoformat(edition_date)
+    date_str = date_obj.isoformat()
 
-    return ranked_candidates, {
-        "source": "schedule_pool",
-        "status": "no_playable_candidates",
-        "candidate_count": len(ranked_candidates),
-        "playable_count": 0,
-    }
+    channels = catalog.get("channels", [])
+    channel = next((ch for ch in channels if ch.get("id") == channel_id), None)
+    if channel is None:
+        channel = next((ch for ch in channels if ch.get("id") == DEFAULT_CHANNEL_ID), None)
+    if channel is None and channels:
+        channel = channels[0]
+    if channel is None:
+        return []
+
+    resolved_channel_id = str(channel["id"])
+    uses_dayparts = bool(channel.get("uses_dayparts", False))
+
+    channel_pool = [
+        track
+        for track in catalog.get("tracks", [])
+        if resolved_channel_id in track.get("channels", [])
+    ]
+    if not channel_pool:
+        return []
+
+    daypart_pools: dict[str, list[dict[str, Any]]] = {}
+    for dp in VALID_DAYPARTS:
+        filtered = [track for track in channel_pool if dp in track.get("dayparts", [])]
+        daypart_pools[dp] = filtered if filtered else channel_pool
+
+    rng = SplitMix64(fnv1a_64(f"{resolved_channel_id}:{date_str}"))
+    queues: dict[str, list[dict[str, Any]]] = {}
+    recent_artists: list[str] = []
+    last_track_id: str | None = None
+
+    if utc_day_aligned:
+        day_start_utc = datetime(date_obj.year, date_obj.month, date_obj.day, 0, 0, 0, tzinfo=UTC)
+    else:
+        day_start_utc = datetime(date_obj.year, date_obj.month, date_obj.day, 0, 0, 0, tzinfo=BEIJING).astimezone(UTC)
+
+    programs: list[dict[str, Any]] = []
+    cursor_ms = 0
+    slot = 0
+
+    while cursor_ms < DAY_MS:
+        slot += 1
+        if utc_day_aligned:
+            beijing_dt = (day_start_utc + timedelta(milliseconds=cursor_ms)).astimezone(BEIJING)
+            minute_of_day = beijing_dt.hour * 60 + beijing_dt.minute
+        else:
+            minute_of_day = cursor_ms // 60_000
+
+        dp = daypart_for_beijing_minute(minute_of_day)
+        pool_key = dp if uses_dayparts else "all"
+        pool = daypart_pools[dp] if uses_dayparts else channel_pool
+
+        queue = queues.get(pool_key)
+        if queue is None:
+            queue = fisher_yates(pool, rng)
+            queues[pool_key] = queue
+
+        track = pick_next_prism_track(
+            queue=queue,
+            pool=pool,
+            rng=rng,
+            recent_artists=recent_artists,
+            last_track_id=last_track_id,
+        )
+
+        slot_duration_ms = max(int(track["duration_ms"]), MIN_SLOT_DURATION_MS)
+        end_ms = min(cursor_ms + slot_duration_ms, DAY_MS)
+        start_at = day_start_utc + timedelta(milliseconds=cursor_ms)
+        end_at = day_start_utc + timedelta(milliseconds=end_ms)
+
+        programs.append(
+            {
+                "slot": slot,
+                "station_track_id": f"{resolved_channel_id}:{date_str}:{slot:03d}:{track['id']}",
+                "channel_id": resolved_channel_id,
+                "window": dp if uses_dayparts else "all-day",
+                "start_at": start_at,
+                "end_at": end_at,
+                "duration_ms": end_ms - cursor_ms,
+                "slot_duration_ms": slot_duration_ms,
+                "track": track,
+            }
+        )
+
+        recent_artists.append(normalize_radio_artist(track["artist"]))
+        if len(recent_artists) > ARTIST_SPACING_WINDOW:
+            recent_artists.pop(0)
+
+        last_track_id = str(track["id"])
+        cursor_ms = end_ms
+
+    return programs
 
 
-def fetch_json(base_url: str, params: dict[str, str]) -> dict[str, Any]:
-    query = urlencode(params)
-    request = Request(
-        f"{base_url}?{query}" if query else base_url,
-        headers={
-            "User-Agent": GENERATOR_VERSION,
-            "Accept": "application/json",
-        },
-    )
-    with urlopen(request, timeout=15) as response:
-        return json.loads(response.read().decode("utf-8"))
+def pick_next_prism_track(
+    *,
+    queue: list[dict[str, Any]],
+    pool: list[dict[str, Any]],
+    rng: SplitMix64,
+    recent_artists: list[str],
+    last_track_id: str | None,
+) -> dict[str, Any]:
+    """Select next track from queue enforcing strict 3-track artist spacing."""
+    if not queue:
+        queue.extend(fisher_yates(pool, rng))
+
+    def find_match(window_len: int) -> int | None:
+        blocked = recent_artists[-window_len:] if window_len > 0 else []
+        for idx, candidate in enumerate(queue):
+            if candidate["id"] == last_track_id:
+                continue
+            artist_key = normalize_radio_artist(candidate["artist"])
+            if artist_key not in blocked:
+                return idx
+        return None
+
+    match = find_match(ARTIST_SPACING_WINDOW)
+    if match is None and len(queue) < len(pool):
+        queue.extend(fisher_yates(pool, rng))
+        match = find_match(ARTIST_SPACING_WINDOW)
+
+    if match is not None:
+        return queue.pop(match)
+
+    for fallback_window in range(ARTIST_SPACING_WINDOW - 1, -1, -1):
+        match = find_match(fallback_window)
+        if match is not None:
+            return queue.pop(match)
+
+    return queue.pop(0)
 
 
 def build_schedule(
+    *,
     station: dict[str, Any],
+    catalog: dict[str, Any],
+    track_meta: dict[str, dict[str, Any]],
     edition_date: date,
     generated_at: datetime,
     service_windows: list[tuple[datetime, datetime, str]],
     off_air_windows: list[tuple[datetime, datetime, str]],
-    ranked_candidates: list[CandidateTrack],
     source_snapshot: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    schedule_cfg = station["schedule"]
-    repeat_track_gap_slots = int(schedule_cfg["repeat_track_gap_slots"])
-    repeat_artist_gap_slots = int(schedule_cfg["repeat_artist_gap_slots"])
-    min_tail_fill_ms = int(schedule_cfg["min_tail_fill_ms"])
-    reserve_track_count = int(schedule_cfg["reserve_track_count"])
-    lyrics_order = station["lyrics"]["preferred_order"]
+    """Assemble backward-compatible daily_schedule.schema.json payload."""
+    default_channel = str(station.get("default_channel_id", DEFAULT_CHANNEL_ID))
+    lyrics_order = list(station.get("lyrics", {}).get("preferred_order", ["qqmusic", "lrclib"]))
+    reserve_track_count = int(station.get("schedule", {}).get("reserve_track_count", 12))
 
-    last_track_slot: dict[str, int] = {}
-    last_artist_slot: dict[str, int] = {}
-    tracks: list[dict[str, Any]] = []
-    slot = 1
+    programs = generate_prism_radio_schedule(
+        catalog=catalog,
+        channel_id=default_channel,
+        edition_date=edition_date,
+        utc_day_aligned=True,
+    )
 
-    for window_start, window_end, window_label in service_windows:
-        cursor = window_start
-        while cursor < window_end:
-            remaining_ms = int((window_end - cursor).total_seconds() * 1000)
-            if remaining_ms < min_tail_fill_ms:
-                break
+    tracks_payload: list[dict[str, Any]] = []
+    for program in programs:
+        track = program["track"]
+        track_id = str(track["id"])
+        meta = track_meta.get(track_id, {})
+        tracks_payload.append(
+            {
+                "slot": program["slot"],
+                "station_track_id": program["station_track_id"],
+                "channel_id": program["channel_id"],
+                "window": program["window"],
+                "start_at": iso_z(program["start_at"]),
+                "end_at": iso_z(program["end_at"]),
+                "duration_ms": int(program["duration_ms"]),
+                "title": str(track["title"]),
+                "artist": str(track["artist"]),
+                "album": str(track.get("album", "")),
+                "audio_url": None,
+                "audio_provider": AUDIO_PROVIDER_ID,
+                "provider_track_id": track_id,
+                "isrc": None,
+                "cover_url": meta.get("cover_url"),
+                "score": round(float(meta.get("score", 1.0)), 6),
+                "source_tags": sorted(set(meta.get("source_tags", ["radio_curated_seed"]))),
+                "rank_signals": dict(meta.get("rank_signals", {})),
+                "search_hints": {
+                    "query": f"{track['title']} {track['artist']}".strip(),
+                    "title_variants": [str(track["title"])],
+                    "artist_variants": [str(track["artist"])],
+                },
+                "lyrics_hints": {
+                    "preferred_order": lyrics_order,
+                },
+            }
+        )
 
-            candidate = pick_next_candidate(
-                ranked_candidates=ranked_candidates,
-                remaining_ms=remaining_ms,
-                slot=slot,
-                last_track_slot=last_track_slot,
-                last_artist_slot=last_artist_slot,
-                repeat_track_gap_slots=repeat_track_gap_slots,
-                repeat_artist_gap_slots=repeat_artist_gap_slots,
-            )
-            if candidate is None:
-                break
-
-            start_at = cursor
-            end_at = start_at + timedelta(milliseconds=candidate.duration_ms)
-            if end_at > window_end:
-                break
-
-            track_key = track_identity(candidate)
-            artist_key = normalize_text(candidate.artist)
-            last_track_slot[track_key] = slot
-            last_artist_slot[artist_key] = slot
-
-            tracks.append(
-                {
-                    "slot": slot,
-                    "station_track_id": f"{edition_date.isoformat()}-{slot:04d}",
-                    "window": window_label,
-                    "start_at": iso_z(start_at),
-                    "end_at": iso_z(end_at),
-                    "duration_ms": candidate.duration_ms,
-                    "title": candidate.title,
-                    "artist": candidate.artist,
-                    "album": candidate.album,
-                    "audio_url": candidate.audio_url,
-                    "audio_provider": candidate.audio_provider,
-                    "provider_track_id": candidate.provider_track_id,
-                    "isrc": candidate.isrc,
-                    "cover_url": candidate.cover_url,
-                    "score": round(candidate.score, 6),
-                    "source_tags": sorted(candidate.source_tags),
-                    "rank_signals": candidate.rank_signals,
-                    "search_hints": {
-                        "query": build_search_query(candidate),
-                        "title_variants": sorted(candidate.title_variants),
-                        "artist_variants": sorted(candidate.artist_variants),
-                    },
-                    "lyrics_hints": {
-                        "preferred_order": lyrics_order,
-                    },
-                }
-            )
-            slot += 1
-            cursor = end_at
-
-    reserve_tracks = [
-        {
-            "title": item.title,
-            "artist": item.artist,
-            "album": item.album,
-            "duration_ms": item.duration_ms,
-            "audio_url": item.audio_url,
-            "audio_provider": item.audio_provider,
-            "provider_track_id": item.provider_track_id,
-            "cover_url": item.cover_url,
-            "score": round(item.score, 6),
-        }
-        for item in ranked_candidates[:reserve_track_count]
+    curated_pool = [
+        track
+        for track in catalog.get("tracks", [])
+        if default_channel in track.get("channels", [])
     ]
-
-    generation_mode = resolve_generation_mode(ranked_candidates)
+    reserve_rng = SplitMix64(fnv1a_64(f"reserve:{default_channel}:{edition_date.isoformat()}"))
+    shuffled_reserve = fisher_yates(curated_pool, reserve_rng)
+    reserve_tracks: list[dict[str, Any]] = []
+    seen_reserve_artists: set[str] = set()
+    for item in shuffled_reserve:
+        if len(reserve_tracks) >= reserve_track_count:
+            break
+        artist_key = normalize_radio_artist(item["artist"])
+        if artist_key in seen_reserve_artists:
+            continue
+        seen_reserve_artists.add(artist_key)
+        meta = track_meta.get(item["id"], {})
+        reserve_tracks.append(
+            {
+                "title": str(item["title"]),
+                "artist": str(item["artist"]),
+                "album": str(item.get("album", "")),
+                "duration_ms": int(item["duration_ms"]),
+                "audio_url": None,
+                "audio_provider": AUDIO_PROVIDER_ID,
+                "provider_track_id": str(item["id"]),
+                "cover_url": meta.get("cover_url"),
+                "score": round(float(meta.get("score", 1.0)), 6),
+            }
+        )
 
     return {
-        "schema_version": station["schema_version"],
-        "station_id": station["station_id"],
+        "schema_version": int(station["schema_version"]),
+        "station_id": str(station["station_id"]),
         "edition_date": edition_date.isoformat(),
-        "timezone": station["timezone"],
+        "timezone": str(station["timezone"]),
         "generated_at": iso_z(generated_at),
         "generator_version": GENERATOR_VERSION,
-        "generation_mode": generation_mode,
+        "generation_mode": GENERATION_MODE,
+        "schedule_algorithm": SCHEDULE_ALGORITHM,
+        "channel_id": default_channel,
         "play_policy": {
             "mode": "strict",
             "join_mid_track": True,
@@ -1549,106 +1065,98 @@ def build_schedule(
         "service_windows": format_windows(service_windows),
         "off_air_windows": format_windows(off_air_windows),
         "source_snapshot": source_snapshot,
-        "tracks": tracks,
+        "tracks": tracks_payload,
         "reserve_tracks": reserve_tracks,
-        "playable_track_count": count_playable_tracks(tracks),
-        "playable_candidate_count": count_candidate_audio(ranked_candidates),
+        "playable_track_count": count_playable_tracks(tracks_payload),
+        "playable_candidate_count": 0,
     }
 
 
-def resolve_generation_mode(ranked_candidates: list[CandidateTrack]) -> str:
-    has_lastfm = any(
-        tag.startswith("lastfm_")
-        for track in ranked_candidates
-        for tag in track.source_tags
-    )
-    has_streaming = any(
-        tag in track.source_tags
-        for track in ranked_candidates
-        for tag in ("audius", "deezer", "itunes")
-    )
-    playable_count = count_candidate_audio(ranked_candidates)
+def validate_radio_catalog(catalog: dict[str, Any]) -> None:
+    """Enforce strict prism-radio-v1 schema invariants before publishing."""
+    if catalog.get("schema_version") != 1:
+        raise ValueError(f"Invalid schema_version: {catalog.get('schema_version')!r}")
+    if catalog.get("schedule_algorithm") != SCHEDULE_ALGORITHM:
+        raise ValueError(f"Invalid schedule_algorithm: {catalog.get('schedule_algorithm')!r}")
+    if catalog.get("timezone") != CATALOG_TIMEZONE:
+        raise ValueError(f"Invalid timezone: {catalog.get('timezone')!r}")
 
-    if has_lastfm and has_streaming and playable_count > 0:
-        return "lastfm_plus_streaming_playable"
-    if has_streaming and playable_count > 0:
-        return "streaming_playable_only"
-    if has_lastfm:
-        return "lastfm_metadata_only"
-    return "bootstrap_seed_only"
+    channels = catalog.get("channels", [])
+    channel_ids = [ch.get("id") for ch in channels]
+    if tuple(channel_ids) != EXPECTED_CHANNEL_IDS:
+        raise ValueError(f"Expected channels {EXPECTED_CHANNEL_IDS}, got {channel_ids}")
+
+    tracks = catalog.get("tracks", [])
+    if len(tracks) < 50:
+        raise ValueError(f"Catalog must have >= 50 tracks (got {len(tracks)})")
+
+    seen_ids: set[str] = set()
+    seen_identities: set[str] = set()
+    expected_track_keys = {"id", "title", "artist", "album", "duration_ms", "channels", "dayparts"}
+    for track in tracks:
+        if set(track.keys()) != expected_track_keys:
+            raise ValueError(f"Unexpected track keys for {track.get('id')!r}: {sorted(track.keys())}")
+        tid = str(track["id"])
+        if not VALID_TRACK_ID_RE.match(tid):
+            raise ValueError(f"Invalid track id slug: {tid!r}")
+        if tid in seen_ids:
+            raise ValueError(f"Duplicate track id: {tid!r}")
+        seen_ids.add(tid)
+
+        identity = title_artist_identity(str(track["title"]), str(track["artist"]))
+        if identity in seen_identities:
+            raise ValueError(f"Duplicate (title, artist) identity: {identity!r}")
+        seen_identities.add(identity)
+
+        duration_ms = int(track["duration_ms"])
+        if duration_ms < MIN_DURATION_MS or duration_ms > MAX_DURATION_MS:
+            raise ValueError(f"Duration out of bounds for {tid}: {duration_ms}")
+
+        if not track["channels"] or any(ch not in EXPECTED_CHANNEL_IDS for ch in track["channels"]):
+            raise ValueError(f"Invalid channels for {tid}: {track['channels']}")
+        if not track["dayparts"] or any(dp not in VALID_DAYPARTS for dp in track["dayparts"]):
+            raise ValueError(f"Invalid dayparts for {tid}: {track['dayparts']}")
+
+    for ch_id in EXPECTED_CHANNEL_IDS:
+        count = sum(1 for t in tracks if ch_id in t["channels"])
+        if count < 50:
+            raise ValueError(f"Channel {ch_id} has fewer than 50 tracks ({count})")
+
+    curated_tracks = [t for t in tracks if DEFAULT_CHANNEL_ID in t["channels"]]
+    for dp in VALID_DAYPARTS:
+        count = sum(1 for t in curated_tracks if dp in t["dayparts"])
+        if count < 30:
+            raise ValueError(f"curated-fm daypart {dp} has fewer than 30 tracks ({count})")
+
+    serialized = json.dumps(catalog, ensure_ascii=False)
+    lowered = serialized.lower()
+    if "http://" in lowered or "https://" in lowered:
+        raise ValueError("radio-catalog-v1.json must not contain embedded HTTP(S) URLs.")
 
 
-def pick_next_candidate(
-    ranked_candidates: list[CandidateTrack],
-    remaining_ms: int,
-    slot: int,
-    last_track_slot: dict[str, int],
-    last_artist_slot: dict[str, int],
-    repeat_track_gap_slots: int,
-    repeat_artist_gap_slots: int,
-) -> CandidateTrack | None:
-    candidate = scan_candidate_pool(
-        ranked_candidates=ranked_candidates,
-        remaining_ms=remaining_ms,
-        slot=slot,
-        last_track_slot=last_track_slot,
-        last_artist_slot=last_artist_slot,
-        repeat_track_gap_slots=repeat_track_gap_slots,
-        repeat_artist_gap_slots=repeat_artist_gap_slots,
-    )
-    if candidate is not None:
-        return candidate
-
-    return scan_candidate_pool(
-        ranked_candidates=ranked_candidates,
-        remaining_ms=remaining_ms,
-        slot=slot,
-        last_track_slot=last_track_slot,
-        last_artist_slot=last_artist_slot,
-        repeat_track_gap_slots=max(12, repeat_track_gap_slots // 2),
-        repeat_artist_gap_slots=max(6, repeat_artist_gap_slots // 2),
-    )
+def normalize_channel_entry(row: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": str(row["id"]).strip(),
+        "name_zh_hans": str(row["name_zh_hans"]).strip(),
+        "name_zh_hant": str(row["name_zh_hant"]).strip(),
+        "name_en": str(row["name_en"]).strip(),
+        "tagline_zh_hans": str(row["tagline_zh_hans"]).strip(),
+        "tagline_zh_hant": str(row["tagline_zh_hant"]).strip(),
+        "tagline_en": str(row["tagline_en"]).strip(),
+        "uses_dayparts": bool(row["uses_dayparts"]),
+    }
 
 
-def scan_candidate_pool(
-    ranked_candidates: list[CandidateTrack],
-    remaining_ms: int,
-    slot: int,
-    last_track_slot: dict[str, int],
-    last_artist_slot: dict[str, int],
-    repeat_track_gap_slots: int,
-    repeat_artist_gap_slots: int,
-) -> CandidateTrack | None:
-    eligible: list[CandidateTrack] = []
-    fallback: CandidateTrack | None = None
-
-    for candidate in ranked_candidates:
-        if candidate.duration_ms > remaining_ms:
-            continue
-        if fallback is None:
-            fallback = candidate
-
-        track_key = track_identity(candidate)
-        artist_key = normalize_text(candidate.artist)
-        track_gap = slot - last_track_slot.get(track_key, -999999)
-        artist_gap = slot - last_artist_slot.get(artist_key, -999999)
-
-        if track_gap < repeat_track_gap_slots:
-            continue
-        if artist_gap < repeat_artist_gap_slots:
-            continue
-        eligible.append(candidate)
-        if len(eligible) >= 80:
-            break
-
-    if not eligible:
-        return fallback
-
-    if len(eligible) == 1:
-        return eligible[0]
-
-    weights = [max(c.score, 0.001) for c in eligible]
-    return random.choices(eligible, weights=weights, k=1)[0]
+def normalize_catalog_track(row: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": str(row["id"]).strip(),
+        "title": str(row["title"]).strip(),
+        "artist": str(row["artist"]).strip(),
+        "album": str(row.get("album", "")).strip(),
+        "duration_ms": int(row["duration_ms"]),
+        "channels": [str(ch).strip() for ch in row.get("channels", []) if str(ch).strip()],
+        "dayparts": [str(dp).strip() for dp in row.get("dayparts", []) if str(dp).strip()],
+    }
 
 
 def build_daily_windows(
@@ -1685,44 +1193,51 @@ def build_daily_windows(
     return service_windows, off_air_windows
 
 
-def merge_candidates(
-    merged: dict[str, CandidateTrack],
-    incoming: list[CandidateTrack],
-) -> None:
-    for candidate in incoming:
-        key = track_identity(candidate)
-        existing = merged.get(key)
-        if existing is None:
-            merged[key] = candidate
-            continue
+def fetch_json(
+    base_url: str,
+    params: dict[str, str] | None = None,
+    *,
+    timeout: float = DEFAULT_REQUEST_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
+    query = urlencode(params) if params else ""
+    url = f"{base_url}?{query}" if query else base_url
+    request = Request(
+        url,
+        headers={
+            "User-Agent": GENERATOR_VERSION,
+            "Accept": "application/json",
+        },
+    )
+    with urlopen(request, timeout=timeout) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"Expected JSON object from {base_url}")
+    return payload
 
-        existing.score += candidate.score
-        existing.source_tags.update(candidate.source_tags)
-        existing.title_variants.update(candidate.title_variants)
-        existing.artist_variants.update(candidate.artist_variants)
-        existing.rank_signals.update(candidate.rank_signals)
 
-        if not existing.album and candidate.album:
-            existing.album = candidate.album
-        if existing.duration_ms == 210000 and candidate.duration_ms != 210000:
-            existing.duration_ms = candidate.duration_ms
-        if not existing.audio_url and candidate.audio_url:
-            existing.audio_url = candidate.audio_url
-        if not existing.audio_provider and candidate.audio_provider:
-            existing.audio_provider = candidate.audio_provider
-        if not existing.provider_track_id and candidate.provider_track_id:
-            existing.provider_track_id = candidate.provider_track_id
-        if not existing.cover_url and candidate.cover_url:
-            existing.cover_url = candidate.cover_url
-        if not existing.isrc and candidate.isrc:
-            existing.isrc = candidate.isrc
+def extract_itunes_label(value: Any) -> str:
+    if isinstance(value, dict):
+        return str(value.get("label", "")).strip()
+    return str(value).strip() if value else ""
+
+
+def upgrade_itunes_cover_url(url: str) -> str:
+    return re.sub(r"/\d+x\d+bb\.", "/600x600bb.", url)
 
 
 def resolve_target_date(station: dict[str, Any]) -> date:
     target_date = os.environ.get("TARGET_DATE", "").strip()
     if target_date:
         return date.fromisoformat(target_date)
-    return (now_utc() + timedelta(days=int(station["default_target_offset_days"]))).date()
+    offset_days = int(station.get("default_target_offset_days", 1))
+    return (now_utc() + timedelta(days=offset_days)).date()
+
+
+def resolve_repo_path(relative_or_none: str | None, default_path: Path) -> Path:
+    if not relative_or_none:
+        return default_path
+    candidate = Path(relative_or_none)
+    return candidate if candidate.is_absolute() else ROOT / candidate
 
 
 def load_json(path: Path) -> Any:
@@ -1730,11 +1245,21 @@ def load_json(path: Path) -> Any:
 
 
 def write_json(path: Path, payload: Any) -> None:
+    """Atomically write UTF-8 (no BOM, LF line endings) JSON to disk."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    try:
+        with tmp_path.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(serialized)
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+        raise
 
 
 def now_utc() -> datetime:
@@ -1768,13 +1293,17 @@ def format_windows(
     ]
 
 
-def rank_score(rank: int, limit: int) -> float:
-    normalized = (limit - rank + 1) / max(limit, 1)
-    return normalized ** 1.35
+def sanitize_slug(value: str) -> str:
+    lowered = re.sub(r"[^a-z0-9]+", "-", value.strip().lower()).strip("-")
+    return lowered
+
+
+def title_artist_identity(title: str, artist: str) -> str:
+    return f"{normalize_text(title)}::{normalize_text(artist)}"
 
 
 def track_identity(candidate: CandidateTrack) -> str:
-    return f"{normalize_text(candidate.title)}::{normalize_text(candidate.artist)}"
+    return title_artist_identity(candidate.title, candidate.artist)
 
 
 def normalize_text(value: str) -> str:
@@ -1787,62 +1316,11 @@ def normalize_text(value: str) -> str:
     return " ".join(simplified.split())
 
 
-def string_match_score(
-    left: str,
-    right: str,
-    *,
-    exact: int,
-    partial: int,
-) -> int:
-    if not left or not right:
-        return 0
-    if left == right:
-        return exact
-    if left in right or right in left:
-        return partial
-    return token_overlap_score(left, right)
-
-
-def token_overlap_score(left: str, right: str) -> int:
-    left_tokens = set(left.split())
-    right_tokens = set(right.split())
-    if not left_tokens or not right_tokens:
-        return 0
-    overlap = len(left_tokens & right_tokens) / max(len(left_tokens), len(right_tokens))
-    if overlap >= 0.8:
-        return 14
-    if overlap >= 0.55:
-        return 8
-    return 0
-
-
-def variant_penalty(source_title: str, requested_title: str) -> int:
-    source_variants = detect_variant_keywords(source_title)
-    requested_variants = detect_variant_keywords(requested_title)
-    extra = source_variants - requested_variants
-    if not extra:
-        return 0
-    if len(extra) == 1:
-        return 28
-    return 40
-
-
-def detect_variant_keywords(value: str) -> set[str]:
-    normalized = normalize_text(value)
-    detected: set[str] = set()
-    for keyword in AUDIO_VARIANT_KEYWORDS:
-        keyword_key = normalize_text(keyword)
-        if keyword_key and keyword_key in normalized:
-            detected.add(keyword_key)
-    return detected
-
-
-def build_search_query(candidate: CandidateTrack) -> str:
-    return " ".join(
-        item
-        for item in [candidate.title.strip(), candidate.artist.strip()]
-        if item
-    ).strip()
+def rank_candidates(candidates: Any) -> list[CandidateTrack]:
+    return sorted(
+        list(candidates),
+        key=lambda item: (-item.score, normalize_text(item.artist), normalize_text(item.title)),
+    )
 
 
 def safe_int(value: Any) -> int:
@@ -1853,70 +1331,21 @@ def safe_int(value: Any) -> int:
 
 
 def clamp_duration_ms(value: int) -> int:
-    return min(max(value, 120000), 420000)
-
-
-def extract_lastfm_image(rows: Any) -> str | None:
-    if not isinstance(rows, list):
-        return None
-    for row in reversed(rows):
-        if isinstance(row, dict):
-            text = str(row.get("#text", "")).strip()
-            if text:
-                return text
-    return None
-
-
-def extract_audius_uploader_name(row: dict[str, Any]) -> str:
-    user = row.get("user", {})
-    if isinstance(user, dict):
-        return str(user.get("name", "")).strip()
-    return ""
-
-
-def infer_audius_title_artist(raw_title: str, uploader: str) -> tuple[str, str]:
-    title = raw_title.strip()
-    artist = uploader.strip()
-    if " - " not in title:
-        return title, artist or "Unknown Artist"
-
-    left, right = [part.strip() for part in title.split(" - ", maxsplit=1)]
-    uploader_key = normalize_text(uploader)
-    left_key = normalize_text(left)
-
-    should_split = False
-    if uploader_key and (uploader_key in left_key or left_key in uploader_key):
-        should_split = True
-    if "," in left or "&" in left:
-        should_split = True
-
-    if should_split and left and right:
-        return right, left
-    return title, artist or "Unknown Artist"
-
-
-def extract_audius_artwork_url(value: Any) -> str | None:
-    if not isinstance(value, dict):
-        return None
-    for key in ("1000x1000", "480x480", "150x150"):
-        text = str(value.get(key, "")).strip()
-        if text:
-            return text
-    return None
-
-
-def audius_stream_endpoint(track_id: str) -> str:
-    return f"{AUDIUS_API_BASE}/tracks/{quote(track_id, safe='')}/stream"
-
-
-def count_candidate_audio(candidates: Any) -> int:
-    return sum(1 for candidate in candidates if getattr(candidate, "audio_url", None))
+    return min(max(value, MIN_DURATION_MS), MAX_DURATION_MS)
 
 
 def count_playable_tracks(tracks: list[dict[str, Any]]) -> int:
     return sum(1 for item in tracks if str(item.get("audio_url") or "").strip())
 
 
+def __getattr__(name: str) -> Any:
+    """Delegate untouched home-only legacy chart helpers to scripts/_home_chart_sources.py."""
+    import _home_chart_sources
+
+    if hasattr(_home_chart_sources, name):
+        return getattr(_home_chart_sources, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 if __name__ == "__main__":
     main()
-

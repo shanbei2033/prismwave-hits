@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "station_id": "hits-global",
+  "timezone": "UTC",
+  "repository": {
+    "owner": "shanbei2033",
+    "name": "prismwave-hits",
+    "branch": "main"
+  },
+  "generation_time_utc": "23:30",
+  "default_target_offset_days": 1,
+  "off_air_windows": [
+    {
+      "start": "20:00",
+      "end": "00:00",
+      "label": "overnight_maintenance"
+    }
+  ],
+  "lastfm": {
+    "global_limit": 200,
+    "region_limit": 120,
+    "tag_limit": 80,
+    "tags": ["electronic", "hip-hop", "pop", "rock", "indie", "ambient", "rnb", "jazz", "folk"]
+  },
+  "audius": {
+    "trending_limit": 180,
+    "trending_monthly_limit": 100,
+    "genre_limits": {
+      "Electronic": 80,
+      "Hip-Hop/Rap": 60,
+      "Pop": 60,
+      "R&B/Soul": 40,
+      "Alternative": 40,
+      "Rock": 40,
+      "Ambient": 30,
+      "Jazz": 30
+    },
+    "search_limit": 8,
+    "candidate_resolution_limit": 400,
+    "resolution_min_score": 82
+  },
+  "deezer": {
+    "chart_limit": 100,
+    "genre_ids": {
+      "Pop": 132,
+      "Rock": 152,
+      "Hip-Hop": 116,
+      "Electronic": 113,
+      "R&B": 165,
+      "Alternative": 85,
+      "Jazz": 129
+    }
+  },
+  "itunes": {
+    "rss_limit": 200
+  },
+  "spotify": {
+    "trending_limit": 200,
+    "region": "global"
+  },
+  "youtube": {
+    "trending_limit": 150,
+    "category": "music"
+  },
+  "soundcloud": {
+    "rising_limit": 100,
+    "genre": "all"
+  },
+  "itunes_multi_country": {
+    "country_limit": 100,
+    "countries": ["gb", "jp", "kr", "de", "br"]
+  },
+  "schedule": {
+    "default_track_duration_ms": 210000,
+    "repeat_track_gap_slots": 42,
+    "repeat_artist_gap_slots": 16,
+    "min_tail_fill_ms": 120000,
+    "reserve_track_count": 12,
+    "prefer_playable_candidates": true,
+    "min_playable_pool_size": 96
+  },
+  "source_weights": {
+    "lastfm_global": 0.18,
+    "lastfm_tag": 0.10,
+    "audius_trending": 0.20,
+    "audius_trending_monthly": 0.10,
+    "audius_genre": 0.08,
+    "deezer_chart": 0.10,
+    "itunes_rss": 0.08,
+    "bootstrap_seed": 0.08,
+    "spotify_trending": 0.12,
+    "youtube_trending": 0.08,
+    "soundcloud_rising": 0.06,
+    "itunes_multi_country": 0.10
+  },
+  "lyrics": {
+    "preferred_order": [
+      "qqmusic",
+      "lrclib"
+    ]
+  }
+}

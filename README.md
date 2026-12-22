@@ -30,87 +30,38 @@ Use `python -m unittest discover -s tests -v` for offline tests.
 
 ## HITS radio
 
-The radio schedule works without a custom server. Editing either workflow or the
-home generator does not publish a radio edition; radio input changes and the
-existing schedule/manual entry points still can.
+The radio generator runs daily via GitHub Actions with zero custom servers and zero API keys required. Editing either workflow or the home generator does not publish a radio edition; radio input changes and the scheduled/manual entry points publish fresh radio manifests.
 
-- GitHub Actions builds the next UTC edition every day at `23:30 UTC`
-- That build time equals `07:30` in Beijing (`Asia/Shanghai`), which is 30 minutes before the daily `08:00` HITS resume time
-- The generated manifests are committed back to this repository
-- PrismWave reads the public JSON files directly from GitHub Raw
+- GitHub Actions builds the next UTC edition every day at `23:30 UTC` (`07:30 Asia/Shanghai`)
+- Combines the canonical 206-track 4-channel curated backbone (`data/radio_curated_seed.json`) with best-effort daily live charts (Apple Music / iTunes RSS `cn`/`hk`/`tw`/`us`/`gb`/`jp`, Deezer Pop/Rock/R&B/Jazz charts, and optional NetEase playlists)
+- Filters out non-radio junk variants (remixes, nightcore, sped up, slowed, karaoke, instrumental, demos, skits, etc.), deduplicates strictly by normalized `(title, artist)`, and caps fresh live additions (~25% fresh rotation over the ~75% curated backbone)
+- Runs the deterministic `prism-radio-v1` (FNV-1a-64 + SplitMix64 + 3-track artist spacing) algorithm to publish 24/7 continuous radio (`off_air_windows: []`)
+- All tracks use `audio_provider: "prism-fm"` (`audio_url: null`, `provider_track_id: <track.id>`) so Windows, iOS, and Android clients resolve fast HQ streams locally on demand
 
 ## Published files
 
+- `radio/radio-catalog-v1.json`
+  - canonical `prism-radio-v1` 4-channel cloud catalog (`curated-fm`, `cpop-fm`, `western-fm`, `night-citypop-fm`) consumed by PrismWave Windows, PrismFlow iOS, and PrismFlow Android
 - `latest.json`
-  - small entry manifest that points PrismWave to the active edition
+  - entry manifest pointing clients to both the active daily schedule and `radio/radio-catalog-v1.json`
 - `schedules/YYYY-MM-DD.json`
-  - the full daily schedule for one UTC edition
-  - each track can optionally include `audio_url` and `cover_url`
-
-## Current generator scope
-
-The current generator now focuses on:
-
-- daily manifest generation
-- UTC schedule windows
-- overnight off-air gaps
-- optional Last.fm ingestion when `LASTFM_API_KEY` is configured
-- a real playable fallback pool from Audius trending tracks
-- best-effort Audius search matching for unresolved chart candidates
-- stable `audio_url` playback endpoints for tracks that can be streamed directly
-
-Planned next steps:
-
-- add more legal playback providers
-- improve track scoring and diversity rules
-- improve lyric-availability prioritisation
-- enrich tracks with more metadata and better artwork hints
-- publish richer station status fields for the PrismWave client
+  - full 24-hour continuous schedule for one UTC edition (`curated-fm` pool, `off_air_windows: []`, optional HD `cover_url` hints)
 
 ## Raw endpoints
 
-PrismWave should read:
+PrismWave / PrismFlow clients read:
 
+- [radio/radio-catalog-v1.json](https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/radio/radio-catalog-v1.json)
 - [latest.json](https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/latest.json)
 - `https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/<UTC-date>.json`
 
-## Secrets
-
-Optional:
-
-- `LASTFM_API_KEY`
-
-If no API key is configured, the generator still tries to build a playable schedule from Audius.
-`data/demo_tracks.json` remains only as the final local fallback when remote catalog fetches fail.
-
-## Local build
+## Local build & tests
 
 ```bash
 python scripts/build_hits.py
+python -m unittest discover -s tests -v
 ```
 
-Optional environment variables:
+Optional environment variable:
 
-- `TARGET_DATE=2026-04-13`
-- `LASTFM_API_KEY=...`
-
-## Schedule model
-
-The current default station model is:
-
-- edition timezone: `UTC`
-- manifest build time: `23:30 UTC` (`07:30` Beijing time)
-- overnight off-air window: `20:00-00:00 UTC` (`04:00-08:00` Beijing time)
-
-That means the generated daily schedule intentionally contains a gap during the overnight maintenance window.
-
-## Playback notes
-
-- When a track is streamable, the schedule carries:
-  - `audio_url`
-  - `audio_provider`
-  - `provider_track_id`
-- For Audius, `audio_url` is stored as a stable API endpoint like `/v1/tracks/<id>/stream`
-  instead of a short-lived signed CDN URL.
-- This lets the PrismWave client fetch a fresh redirect at playback time, which is more reliable
-  for all-day HITS scheduling.
+- `TARGET_DATE=2026-12-22`
