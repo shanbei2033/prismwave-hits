@@ -2,19 +2,19 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-12-22T03:35:30Z",
+  "generated_at": "2026-12-22T03:36:11Z",
   "generator_version": "prismwave-hits/1.0.0",
   "generation_mode": "curated_fm_hybrid",
-  "active_edition_date": "2026-12-22",
-  "schedule_path": "schedules/2026-12-22.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-22.json",
+  "active_edition_date": "2026-12-23",
+  "schedule_path": "schedules/2026-12-23.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-23.json",
   "radio_catalog_path": "radio/radio-catalog-v1.json",
   "radio_catalog_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/radio/radio-catalog-v1.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-22T00:00:00Z",
-      "end_at": "2026-12-23T00:00:00Z"
+      "start_at": "2026-12-23T00:00:00Z",
+      "end_at": "2026-12-24T00:00:00Z"
     }
   ],
   "off_air_windows": [],
@@ -92,43 +92,43 @@
       "source": "deezer_chart",
       "scope": "pop",
       "bucket": "western",
-      "status": "empty",
-      "candidate_count": 0
+      "status": "ok",
+      "candidate_count": 80
     },
     {
       "source": "deezer_chart",
       "scope": "rock",
       "bucket": "western",
-      "status": "empty",
-      "candidate_count": 0
+      "status": "ok",
+      "candidate_count": 80
     },
     {
       "source": "deezer_chart",
       "scope": "alternative",
       "bucket": "western",
-      "status": "empty",
-      "candidate_count": 0
+      "status": "ok",
+      "candidate_count": 80
     },
     {
       "source": "deezer_chart",
       "scope": "rnb",
       "bucket": "night",
-      "status": "empty",
-      "candidate_count": 0
+      "status": "ok",
+      "candidate_count": 80
     },
     {
       "source": "deezer_chart",
       "scope": "jazz",
       "bucket": "night",
-      "status": "empty",
-      "candidate_count": 0
+      "status": "ok",
+      "candidate_count": 80
     },
     {
       "source": "deezer_chart",
       "scope": "electronic",
       "bucket": "night",
-      "status": "empty",
-      "candidate_count": 0
+      "status": "ok",
+      "candidate_count": 16
     },
     {
       "source": "netease_playlist",
@@ -154,7 +154,7 @@
     {
       "source": "live_chart_merge",
       "status": "ok",
-      "candidate_count": 910,
+      "candidate_count": 1326,
       "accepted_count": 206,
       "bucket_counts": {
         "cpop": 78,
@@ -163,7 +163,7 @@
       }
     }
   ],
-  "track_count": 374,
+  "track_count": 366,
   "catalog_track_count": 412,
   "playable_track_count": 0,
   "reserve_track_count": 12
