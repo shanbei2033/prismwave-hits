@@ -2,19 +2,19 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-12-22T03:19:02Z",
+  "generated_at": "2026-12-22T03:33:30Z",
   "generator_version": "prismwave-hits/1.0.0",
   "generation_mode": "curated_fm_hybrid",
-  "active_edition_date": "2026-12-23",
-  "schedule_path": "schedules/2026-12-23.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-23.json",
+  "active_edition_date": "2026-12-22",
+  "schedule_path": "schedules/2026-12-22.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-22.json",
   "radio_catalog_path": "radio/radio-catalog-v1.json",
   "radio_catalog_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/radio/radio-catalog-v1.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-23T00:00:00Z",
-      "end_at": "2026-12-24T00:00:00Z"
+      "start_at": "2026-12-22T00:00:00Z",
+      "end_at": "2026-12-23T00:00:00Z"
     }
   ],
   "off_air_windows": [],
@@ -37,92 +37,134 @@
       "scope": "hk",
       "bucket": "cpop",
       "status": "ok",
-      "candidate_count": 40
+      "candidate_count": 100
     },
     {
       "source": "itunes_rss",
       "scope": "tw",
       "bucket": "cpop",
       "status": "ok",
-      "candidate_count": 40
+      "candidate_count": 95
     },
     {
       "source": "itunes_rss",
       "scope": "us",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 40
+      "candidate_count": 95
     },
     {
       "source": "itunes_rss",
       "scope": "gb",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 40
+      "candidate_count": 94
+    },
+    {
+      "source": "itunes_rss",
+      "scope": "au",
+      "bucket": "western",
+      "status": "ok",
+      "candidate_count": 93
+    },
+    {
+      "source": "itunes_rss",
+      "scope": "ca",
+      "bucket": "western",
+      "status": "ok",
+      "candidate_count": 95
     },
     {
       "source": "itunes_rss",
       "scope": "jp",
       "bucket": "night",
       "status": "ok",
-      "candidate_count": 40
+      "candidate_count": 98
+    },
+    {
+      "source": "itunes_rss",
+      "scope": "kr",
+      "bucket": "night",
+      "status": "empty",
+      "candidate_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "pop",
       "bucket": "western",
-      "status": "ok",
-      "candidate_count": 40
+      "status": "empty",
+      "candidate_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "rock",
       "bucket": "western",
-      "status": "ok",
-      "candidate_count": 40
+      "status": "empty",
+      "candidate_count": 0
+    },
+    {
+      "source": "deezer_chart",
+      "scope": "alternative",
+      "bucket": "western",
+      "status": "empty",
+      "candidate_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "rnb",
       "bucket": "night",
-      "status": "ok",
-      "candidate_count": 40
+      "status": "empty",
+      "candidate_count": 0
     },
     {
       "source": "deezer_chart",
       "scope": "jazz",
       "bucket": "night",
-      "status": "ok",
-      "candidate_count": 40
+      "status": "empty",
+      "candidate_count": 0
+    },
+    {
+      "source": "deezer_chart",
+      "scope": "electronic",
+      "bucket": "night",
+      "status": "empty",
+      "candidate_count": 0
     },
     {
       "source": "netease_playlist",
       "scope": "hot",
       "bucket": "cpop",
       "status": "ok",
-      "candidate_count": 40
+      "candidate_count": 80
     },
     {
       "source": "netease_playlist",
       "scope": "soaring",
       "bucket": "cpop",
       "status": "ok",
-      "candidate_count": 40
+      "candidate_count": 80
+    },
+    {
+      "source": "netease_playlist",
+      "scope": "new",
+      "bucket": "cpop",
+      "status": "ok",
+      "candidate_count": 80
     },
     {
       "source": "live_chart_merge",
       "status": "ok",
-      "candidate_count": 440,
-      "accepted_count": 66,
+      "candidate_count": 910,
+      "accepted_count": 206,
       "bucket_counts": {
-        "cpop": 24,
-        "western": 24,
-        "night": 18
+        "cpop": 78,
+        "western": 72,
+        "night": 56
       }
     }
   ],
-  "track_count": 356,
-  "catalog_track_count": 272,
+  "track_count": 375,
+  "catalog_track_count": 412,
   "playable_track_count": 0,
   "reserve_track_count": 12
 }

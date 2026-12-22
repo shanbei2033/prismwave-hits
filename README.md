@@ -33,8 +33,8 @@ Use `python -m unittest discover -s tests -v` for offline tests.
 The radio generator runs daily via GitHub Actions with zero custom servers and zero API keys required. Editing either workflow or the home generator does not publish a radio edition; radio input changes and the scheduled/manual entry points publish fresh radio manifests.
 
 - GitHub Actions builds the next UTC edition every day at `23:30 UTC` (`07:30 Asia/Shanghai`)
-- Combines the canonical 206-track 4-channel curated backbone (`data/radio_curated_seed.json`) with best-effort daily live charts (Apple Music / iTunes RSS `cn`/`hk`/`tw`/`us`/`gb`/`jp`, Deezer Pop/Rock/R&B/Jazz charts, and optional NetEase playlists)
-- Filters out non-radio junk variants (remixes, nightcore, sped up, slowed, karaoke, instrumental, demos, skits, etc.), deduplicates strictly by normalized `(title, artist)`, and caps fresh live additions (~25% fresh rotation over the ~75% curated backbone)
+- Combines the canonical 206-track 4-channel curated backbone (`data/radio_curated_seed.json`) with best-effort daily live charts (Apple Music / iTunes RSS `cn`/`hk`/`tw`/`us`/`gb`/`au`/`ca`/`jp`/`kr`, Deezer Pop/Rock/Alternative/R&B/Jazz/Electronic charts, and optional NetEase Hot/Soaring/New playlists)
+- Filters out non-radio junk variants (remixes, nightcore, sped up, slowed, karaoke, instrumental, demos, skits, etc.), deduplicates strictly by normalized `(title, artist)`, and targets a **50% curated classics / 50% daily live hits** mix (`206` curated + up to `206` fresh live hits: `78` C-Pop, `72` Western, `56` Night/JP/R&B)
 - Runs the deterministic `prism-radio-v1` (FNV-1a-64 + SplitMix64 + 3-track artist spacing) algorithm to publish 24/7 continuous radio (`off_air_windows: []`)
 - All tracks use `audio_provider: "prism-fm"` (`audio_url: null`, `provider_track_id: <track.id>`) so Windows, iOS, and Android clients resolve fast HQ streams locally on demand
 

@@ -309,11 +309,11 @@ class BuildHitsRadioTest(unittest.TestCase):
             ("", "周深", "Missing Title"),
             ("Missing Artist", "", "Album"),
             *((t, f"Junk CPop {i}", "Junk") for i, t in enumerate(junk_titles[:11])),
-            *((f"粤语新歌 {i:02d}", f"港乐歌手 {i:02d}", "新专") for i in range(30)),
+            *((f"粤语新歌 {i:02d}", f"港乐歌手 {i:02d}", "新专") for i in range(45)),
         ]
         cpop_tw = [
             ("粤语新歌 00", "港乐歌手 00", "新专"),  # Cross-source duplicate -> skipped!
-            *((f"华语热歌 {i:02d}", f"华语歌手 {i:02d}", "热专") for i in range(20)),
+            *((f"华语热歌 {i:02d}", f"华语歌手 {i:02d}", "热专") for i in range(45)),
         ]
         netease_hot = [
             ("短曲", "测试歌手", "单曲", 45_000),   # Too short -> rejected!
@@ -322,25 +322,44 @@ class BuildHitsRadioTest(unittest.TestCase):
             ("网易热歌 01", "网易歌手 01", "专辑", 232_000),
             ("网易热歌 02", "网易歌手 02", "专辑", None),  # Omitted duration -> defaults 210_000
         ]
+        netease_new = [
+            *((f"网易新歌 {i:02d}", f"新歌歌手 {i:02d}", "新专", 215_000) for i in range(25)),
+        ]
         western_us = [
             ("Blinding Lights", "The Weeknd", "After Hours"),  # Curated seed dup -> skipped!
             ("Demons", "Imagine Dragons", "Night Visions"),    # Legit title containing 'demo' -> MUST PASS!
             ("Introvert", "Little Simz", "Sometimes I Might Be Introvert"),  # Legit 'intro' prefix -> MUST PASS!
             ("Stayin' Alive", "Bee Gees", "Saturday Night Fever"),           # Legit 'live' -> MUST PASS!
             *((t, f"Junk West {i}", "Junk") for i, t in enumerate(junk_titles[11:])),
-            *((f"US Chart Hit {i:02d}", f"US Artist {i:02d}", "US Album") for i in range(30)),
+            *((f"US Chart Hit {i:02d}", f"US Artist {i:02d}", "US Album") for i in range(40)),
+        ]
+        western_au = [
+            *((f"AU Chart Hit {i:02d}", f"AU Artist {i:02d}", "AU Album") for i in range(30)),
+        ]
+        western_ca = [
+            *((f"CA Chart Hit {i:02d}", f"CA Artist {i:02d}", "CA Album") for i in range(25)),
         ]
         deezer_pop = [
             ("Short Skit", "DZ Artist", "Album", 95),         # 95s < 120s -> rejected!
             ("Marathon Set", "DZ Artist 2", "Album", 480),    # 480s > 420s -> rejected!
             ("Valid Pop Hit", "Pop Star", "Pop Album", 205),  # 205s -> accepted!
         ]
+        deezer_alt = [
+            *((f"Alt Hit {i:02d}", f"Alt Band {i:02d}", "Alt Album", 220) for i in range(20)),
+        ]
         night_jp = [
             ("Plastic Love", "竹内まりや", "VARIETY"),  # Curated seed dup -> skipped!
-            *((f"Tokyo Night {i:02d}", f"JP Artist {i:02d}", "Night Album") for i in range(25)),
+            *((f"Tokyo Night {i:02d}", f"JP Artist {i:02d}", "Night Album") for i in range(35)),
+        ]
+        night_kr = [
+            *((f"Seoul Midnight {i:02d}", f"KR Artist {i:02d}", "KR Album") for i in range(25)),
         ]
         deezer_rnb = [
             ("Velvet Midnight", "Soul Vocalist", "Velvet", 240),
+            *((f"RnB Groove {i:02d}", f"RnB Singer {i:02d}", "Groove", 230) for i in range(20)),
+        ]
+        deezer_electro = [
+            *((f"Electro Pulse {i:02d}", f"Electro Act {i:02d}", "Pulse", 210) for i in range(20)),
         ]
 
         def fake_fetch_json(base_url: str, params: dict | None = None, *, timeout: float = 8.0) -> dict:
@@ -354,19 +373,32 @@ class BuildHitsRadioTest(unittest.TestCase):
                 return make_itunes_entries(western_us)
             if "/gb/rss/" in base_url:
                 raise URLError("simulated gb outage")
+            if "/au/rss/" in base_url:
+                return make_itunes_entries(western_au)
+            if "/ca/rss/" in base_url:
+                return make_itunes_entries(western_ca)
             if "/jp/rss/" in base_url:
                 return make_itunes_entries(night_jp)
+            if "/kr/rss/" in base_url:
+                return make_itunes_entries(night_kr)
             if "/chart/132/" in base_url:
                 return make_deezer_rows(deezer_pop)
             if "/chart/152/" in base_url:
                 return {"data": []}
+            if "/chart/85/" in base_url:
+                return make_deezer_rows(deezer_alt)
             if "/chart/165/" in base_url:
                 return make_deezer_rows(deezer_rnb)
             if "/chart/129/" in base_url:
                 return {"data": []}
+            if "/chart/113/" in base_url:
+                return make_deezer_rows(deezer_electro)
             if "playlist/detail" in base_url:
-                if (params or {}).get("id") == "3778678":
+                pid = (params or {}).get("id")
+                if pid == "3778678":
                     return make_netease_rows(netease_hot)
+                if pid == "3779629":
+                    return make_netease_rows(netease_new)
                 raise TimeoutError("simulated soaring timeout")
             raise AssertionError(f"Unexpected URL: {base_url}")
 
@@ -380,14 +412,16 @@ class BuildHitsRadioTest(unittest.TestCase):
         seed_count = len(seed["tracks"])
         live_tracks = catalog["tracks"][seed_count:]
 
-        # Exact caps: 24 cpop + 24 western + 18 night = 66 fresh live tracks -> 272 total
+        # Exact 50/50 caps: 78 cpop + 72 western + 56 night = 206 fresh live tracks -> 412 total
         cpop_live = [t for t in live_tracks if "cpop-fm" in t["channels"]]
         western_live = [t for t in live_tracks if "western-fm" in t["channels"]]
         night_live = [t for t in live_tracks if "night-citypop-fm" in t["channels"]]
-        self.assertEqual(len(cpop_live), 24)
-        self.assertEqual(len(western_live), 24)
-        self.assertEqual(len(night_live), 18)
-        self.assertEqual(len(catalog["tracks"]), seed_count + 66)
+        self.assertEqual(len(cpop_live), 78)
+        self.assertEqual(len(western_live), 72)
+        self.assertEqual(len(night_live), 56)
+        self.assertEqual(len(live_tracks), 206)
+        self.assertEqual(len(catalog["tracks"]), seed_count + 206)
+        self.assertLess(len(json.dumps(catalog, ensure_ascii=False).encode("utf-8")), 512_000)
 
         live_titles = {t["title"] for t in live_tracks}
         for junk in junk_titles:

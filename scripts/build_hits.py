@@ -280,7 +280,7 @@ def build_radio_catalog(
     min_duration_ms = int(catalog_cfg.get("min_duration_ms", MIN_DURATION_MS))
     max_duration_ms = int(catalog_cfg.get("max_duration_ms", MAX_DURATION_MS))
     max_live_per_artist = int(catalog_cfg.get("max_live_tracks_per_artist", 2))
-    live_caps = catalog_cfg.get("live_caps", {"cpop": 24, "western": 24, "night": 18})
+    live_caps = catalog_cfg.get("live_caps", {"cpop": 78, "western": 72, "night": 56})
 
     tracks: list[dict[str, Any]] = []
     track_meta: dict[str, dict[str, Any]] = {}
@@ -412,17 +412,23 @@ def fetch_live_chart_candidates(
 
     # 2. Deezer Public Charts (free public JSON, no API key)
     deezer_cfg = catalog_cfg.get("deezer_charts", {})
-    deezer_limit = int(deezer_cfg.get("limit", 40))
+    deezer_limit = int(deezer_cfg.get("limit", 80))
     for bucket_name, spec in deezer_cfg.get("buckets", {}).items():
         channels = tuple(spec.get("channels", []))
         dayparts = tuple(spec.get("dayparts", []))
-        for genre_name, genre_id in spec.get("genres", {}).items():
+        for genre_name, genre_spec in spec.get("genres", {}).items():
             genre_slug = sanitize_slug(str(genre_name))
+            if isinstance(genre_spec, dict):
+                genre_id = int(genre_spec["id"])
+                genre_limit = int(genre_spec.get("limit", deezer_limit))
+            else:
+                genre_id = int(genre_spec)
+                genre_limit = deezer_limit
             try:
                 rows = fetch_deezer_genre_chart(
-                    genre_id=int(genre_id),
+                    genre_id=genre_id,
                     genre_slug=genre_slug,
-                    limit=deezer_limit,
+                    limit=genre_limit,
                     bucket=bucket_name,
                     channels=channels,
                     dayparts=dayparts,
