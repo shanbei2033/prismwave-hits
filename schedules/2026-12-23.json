@@ -3,7 +3,7 @@
   "station_id": "hits-global",
   "edition_date": "2026-12-23",
   "timezone": "UTC",
-  "generated_at": "2026-12-22T03:36:11Z",
+  "generated_at": "2026-12-22T04:04:41Z",
   "generator_version": "prismwave-hits/1.0.0",
   "generation_mode": "curated_fm_hybrid",
   "schedule_algorithm": "prism-radio-v1",
@@ -490,7 +490,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-535d4618",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/9bVOooAY6U6EJLzpv1Fikw==/109951169682871673.jpg",
+      "cover_url": "https://p2.music.126.net/9bVOooAY6U6EJLzpv1Fikw==/109951169682871673.jpg",
       "score": 0.79,
       "source_tags": [
         "live_cpop",
@@ -1121,7 +1121,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-78f77988",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/qQzg5t51Hqbv_oiyNcGT9Q==/109951174317388290.jpg",
+      "cover_url": "https://p1.music.126.net/qQzg5t51Hqbv_oiyNcGT9Q==/109951174317388290.jpg",
       "score": 0.82,
       "source_tags": [
         "live_cpop",
@@ -1201,7 +1201,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-733c284d",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/jTLjykNmGO4NqVUaC-i-Eg==/109951174498623279.jpg",
+      "cover_url": "https://p2.music.126.net/jTLjykNmGO4NqVUaC-i-Eg==/109951174498623279.jpg",
       "score": 0.955,
       "source_tags": [
         "live_cpop",
@@ -1281,7 +1281,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-9e7df3c7",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/8aAHcHcdLO3HqH3KYbqb7A==/109951174441275940.jpg",
+      "cover_url": "https://p2.music.126.net/8aAHcHcdLO3HqH3KYbqb7A==/109951174441275940.jpg",
       "score": 0.805,
       "source_tags": [
         "live_cpop",
@@ -1669,7 +1669,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-4d2494cd",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/ODlrxB8b_86bDZTuCXGK1w==/109951172153456358.jpg",
+      "cover_url": "https://p1.music.126.net/ODlrxB8b_86bDZTuCXGK1w==/109951172153456358.jpg",
       "score": 0.835,
       "source_tags": [
         "live_cpop",
@@ -1946,7 +1946,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-c001e985",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/MSKoQP60up7v3y1P1d3JIQ==/109951173234747322.jpg",
+      "cover_url": "https://p1.music.126.net/MSKoQP60up7v3y1P1d3JIQ==/109951173234747322.jpg",
       "score": 0.76,
       "source_tags": [
         "live_cpop",
@@ -2217,7 +2217,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-01396bc6",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/H9iDvukTit_jx-fmhhvXUQ==/109951173482378749.jpg",
+      "cover_url": "https://p1.music.126.net/H9iDvukTit_jx-fmhhvXUQ==/109951173482378749.jpg",
       "score": 0.745,
       "source_tags": [
         "live_cpop",
@@ -3215,7 +3215,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-78f77988",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/qQzg5t51Hqbv_oiyNcGT9Q==/109951174317388290.jpg",
+      "cover_url": "https://p1.music.126.net/qQzg5t51Hqbv_oiyNcGT9Q==/109951174317388290.jpg",
       "score": 0.82,
       "source_tags": [
         "live_cpop",
@@ -3255,7 +3255,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-4d2494cd",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/ODlrxB8b_86bDZTuCXGK1w==/109951172153456358.jpg",
+      "cover_url": "https://p1.music.126.net/ODlrxB8b_86bDZTuCXGK1w==/109951172153456358.jpg",
       "score": 0.835,
       "source_tags": [
         "live_cpop",
@@ -3834,7 +3834,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-c001e985",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/MSKoQP60up7v3y1P1d3JIQ==/109951173234747322.jpg",
+      "cover_url": "https://p1.music.126.net/MSKoQP60up7v3y1P1d3JIQ==/109951173234747322.jpg",
       "score": 0.76,
       "source_tags": [
         "live_cpop",
@@ -4025,7 +4025,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-c0f1244d",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/yN1ke1xYMJ718FiHaDWtYQ==/109951165076380471.jpg",
+      "cover_url": "https://p1.music.126.net/yN1ke1xYMJ718FiHaDWtYQ==/109951165076380471.jpg",
       "score": 0.805,
       "source_tags": [
         "live_cpop",
@@ -4866,7 +4866,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-c024b9d3",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/-xMsNLpquZTmMZlIztTgHg==/109951165953469081.jpg",
+      "cover_url": "https://p1.music.126.net/-xMsNLpquZTmMZlIztTgHg==/109951165953469081.jpg",
       "score": 0.925,
       "source_tags": [
         "live_cpop",
@@ -5171,7 +5171,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-946df5ac",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/6Y7tdO1ltV0khSYWLFHODQ==/109951173146696212.jpg",
+      "cover_url": "https://p1.music.126.net/6Y7tdO1ltV0khSYWLFHODQ==/109951173146696212.jpg",
       "score": 0.7,
       "source_tags": [
         "live_cpop",
@@ -7006,7 +7006,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-9e7df3c7",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/8aAHcHcdLO3HqH3KYbqb7A==/109951174441275940.jpg",
+      "cover_url": "https://p2.music.126.net/8aAHcHcdLO3HqH3KYbqb7A==/109951174441275940.jpg",
       "score": 0.805,
       "source_tags": [
         "live_cpop",
@@ -7206,7 +7206,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-98ae7a20",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/2rg9i2wjNWT9-PgY8h6XNA==/109951174418881304.jpg",
+      "cover_url": "https://p2.music.126.net/2rg9i2wjNWT9-PgY8h6XNA==/109951174418881304.jpg",
       "score": 0.835,
       "source_tags": [
         "live_cpop",
@@ -7640,7 +7640,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-849bf777",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/BVhjhHKuZNeD_U779ZzcWw==/109951174421585476.jpg",
+      "cover_url": "https://p2.music.126.net/BVhjhHKuZNeD_U779ZzcWw==/109951174421585476.jpg",
       "score": 0.67,
       "source_tags": [
         "live_cpop",
@@ -7757,7 +7757,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-c024b9d3",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/-xMsNLpquZTmMZlIztTgHg==/109951165953469081.jpg",
+      "cover_url": "https://p1.music.126.net/-xMsNLpquZTmMZlIztTgHg==/109951165953469081.jpg",
       "score": 0.925,
       "source_tags": [
         "live_cpop",
@@ -8724,7 +8724,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-733c284d",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/jTLjykNmGO4NqVUaC-i-Eg==/109951174498623279.jpg",
+      "cover_url": "https://p2.music.126.net/jTLjykNmGO4NqVUaC-i-Eg==/109951174498623279.jpg",
       "score": 0.955,
       "source_tags": [
         "live_cpop",
@@ -13517,7 +13517,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-e92da757",
       "isrc": null,
-      "cover_url": "https://p2.music.126.net/KEyTobXu64eE_5XKe1Wtsw==/109951174306188045.jpg",
+      "cover_url": "https://p1.music.126.net/KEyTobXu64eE_5XKe1Wtsw==/109951174306188045.jpg",
       "score": 0.955,
       "source_tags": [
         "live_cpop",
@@ -14139,7 +14139,7 @@
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-soaring-b9544f18",
       "isrc": null,
-      "cover_url": "https://p1.music.126.net/oVzAwLO_rt1dpg0PVJGeKg==/109951174257598135.jpg",
+      "cover_url": "https://p2.music.126.net/oVzAwLO_rt1dpg0PVJGeKg==/109951174257598135.jpg",
       "score": 0.82,
       "source_tags": [
         "live_cpop",
@@ -14336,7 +14336,7 @@
       "audio_url": null,
       "audio_provider": "prism-fm",
       "provider_track_id": "live-ne-hot-01396bc6",
-      "cover_url": "https://p2.music.126.net/H9iDvukTit_jx-fmhhvXUQ==/109951173482378749.jpg",
+      "cover_url": "https://p1.music.126.net/H9iDvukTit_jx-fmhhvXUQ==/109951173482378749.jpg",
       "score": 0.745
     },
     {
