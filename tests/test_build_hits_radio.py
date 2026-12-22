@@ -317,10 +317,12 @@ class BuildHitsRadioTest(unittest.TestCase):
         ]
         netease_hot = [
             ("短曲", "测试歌手", "单曲", 45_000),   # Too short -> rejected!
+            ("边界短曲", "测试歌手3", "单曲", 169_999),  # < 170_000ms -> rejected per PRISM-RADIO-V1-SPEC!
             ("超长混音", "测试歌手2", "单曲", 500_000),  # Too long -> rejected!
             ("十年", "陈奕迅", "黑白灰", 205_000),  # Duplicate of curated seed -> skipped!
             ("网易热歌 01", "网易歌手 01", "专辑", 232_000),
             ("网易热歌 02", "网易歌手 02", "专辑", None),  # Omitted duration -> defaults 210_000
+            ("边界合规曲", "测试歌手4", "单曲", 170_000),  # Exactly 170_000ms -> accepted!
         ]
         netease_new = [
             *((f"网易新歌 {i:02d}", f"新歌歌手 {i:02d}", "新专", 215_000) for i in range(25)),
@@ -340,7 +342,8 @@ class BuildHitsRadioTest(unittest.TestCase):
             *((f"CA Chart Hit {i:02d}", f"CA Artist {i:02d}", "CA Album") for i in range(25)),
         ]
         deezer_pop = [
-            ("Short Skit", "DZ Artist", "Album", 95),         # 95s < 120s -> rejected!
+            ("Short Skit", "DZ Artist", "Album", 95),         # 95s < 170s -> rejected!
+            ("Too Short Track", "DZ Artist 3", "Album", 160), # 160s < 170s -> rejected!
             ("Marathon Set", "DZ Artist 2", "Album", 480),    # 480s > 420s -> rejected!
             ("Valid Pop Hit", "Pop Star", "Pop Album", 205),  # 205s -> accepted!
         ]
@@ -427,9 +430,14 @@ class BuildHitsRadioTest(unittest.TestCase):
         for junk in junk_titles:
             self.assertNotIn(junk, live_titles, f"Junk title leaked into catalog: {junk}")
         self.assertNotIn("Short Skit", live_titles)
+        self.assertNotIn("Too Short Track", live_titles)
         self.assertNotIn("Marathon Set", live_titles)
         self.assertNotIn("短曲", live_titles)
+        self.assertNotIn("边界短曲", live_titles)
         self.assertNotIn("超长混音", live_titles)
+        for track in catalog["tracks"]:
+            self.assertGreaterEqual(track["duration_ms"], 170_000)
+            self.assertLessEqual(track["duration_ms"], 420_000)
 
         # Legitimate non-junk tracks MUST survive
         self.assertIn("Demons", live_titles)
@@ -491,9 +499,14 @@ class BuildHitsRadioTest(unittest.TestCase):
             hits.validate_radio_catalog(bad_url)
 
         bad_dur = json.loads(json.dumps(seed))
-        bad_dur["tracks"][0]["duration_ms"] = 60_000
+        bad_dur["tracks"][0]["duration_ms"] = 169_999
         with self.assertRaises(ValueError):
             hits.validate_radio_catalog(bad_dur)
+
+        bad_provider = json.loads(json.dumps(seed))
+        bad_provider["tracks"][0]["album"] = "Audius Exclusives"
+        with self.assertRaises(ValueError):
+            hits.validate_radio_catalog(bad_provider)
 
     def test_home_module_imports_remain_intact(self) -> None:
         """Untouched scripts/build_home.py must keep importing legacy helpers cleanly."""

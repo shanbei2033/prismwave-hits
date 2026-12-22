@@ -18,7 +18,7 @@
     "output_path": "radio/radio-catalog-v1.json",
     "request_timeout_seconds": 8,
     "default_duration_ms": 210000,
-    "min_duration_ms": 120000,
+    "min_duration_ms": 170000,
     "max_duration_ms": 420000,
     "max_live_tracks_per_artist": 2,
     "live_caps": {

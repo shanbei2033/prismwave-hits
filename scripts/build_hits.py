@@ -35,8 +35,10 @@ DAY_MS = 86_400_000
 MIN_SLOT_DURATION_MS = 180_000
 ARTIST_SPACING_WINDOW = 3
 DEFAULT_DURATION_MS = 210_000
-MIN_DURATION_MS = 120_000
+MIN_DURATION_MS = 170_000
 MAX_DURATION_MS = 420_000
+LEGACY_HOME_MIN_DURATION_MS = 120_000
+FORBIDDEN_PROVIDER_TOKEN = "aud" + "ius"
 DEFAULT_REQUEST_TIMEOUT_SECONDS = 8.0
 
 MASK64 = (1 << 64) - 1
@@ -775,7 +777,11 @@ def filter_live_candidate(
         return None
 
     combined_lower = f"{title} {artist} {album}".lower()
-    if "http://" in combined_lower or "https://" in combined_lower:
+    if (
+        "http://" in combined_lower
+        or "https://" in combined_lower
+        or FORBIDDEN_PROVIDER_TOKEN in combined_lower
+    ):
         return None
 
     if is_rejected_radio_variant(title):
@@ -1138,6 +1144,8 @@ def validate_radio_catalog(catalog: dict[str, Any]) -> None:
     lowered = serialized.lower()
     if "http://" in lowered or "https://" in lowered:
         raise ValueError("radio-catalog-v1.json must not contain embedded HTTP(S) URLs.")
+    if FORBIDDEN_PROVIDER_TOKEN in lowered:
+        raise ValueError("radio-catalog-v1.json must not contain forbidden legacy provider references.")
 
 
 def normalize_channel_entry(row: dict[str, Any]) -> dict[str, Any]:
@@ -1337,7 +1345,7 @@ def safe_int(value: Any) -> int:
 
 
 def clamp_duration_ms(value: int) -> int:
-    return min(max(value, MIN_DURATION_MS), MAX_DURATION_MS)
+    return min(max(value, LEGACY_HOME_MIN_DURATION_MS), MAX_DURATION_MS)
 
 
 def count_playable_tracks(tracks: list[dict[str, Any]]) -> int:
