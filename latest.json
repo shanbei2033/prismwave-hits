@@ -2,19 +2,19 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-12-22T04:04:41Z",
+  "generated_at": "2026-12-23T03:32:57Z",
   "generator_version": "prismwave-hits/1.0.0",
   "generation_mode": "curated_fm_hybrid",
-  "active_edition_date": "2026-12-23",
-  "schedule_path": "schedules/2026-12-23.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-23.json",
+  "active_edition_date": "2026-12-24",
+  "schedule_path": "schedules/2026-12-24.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-24.json",
   "radio_catalog_path": "radio/radio-catalog-v1.json",
   "radio_catalog_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/radio/radio-catalog-v1.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-23T00:00:00Z",
-      "end_at": "2026-12-24T00:00:00Z"
+      "start_at": "2026-12-24T00:00:00Z",
+      "end_at": "2026-12-25T00:00:00Z"
     }
   ],
   "off_air_windows": [],
@@ -37,21 +37,21 @@
       "scope": "hk",
       "bucket": "cpop",
       "status": "ok",
-      "candidate_count": 100
+      "candidate_count": 99
     },
     {
       "source": "itunes_rss",
       "scope": "tw",
       "bucket": "cpop",
       "status": "ok",
-      "candidate_count": 95
+      "candidate_count": 96
     },
     {
       "source": "itunes_rss",
       "scope": "us",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 95
+      "candidate_count": 93
     },
     {
       "source": "itunes_rss",
@@ -65,21 +65,21 @@
       "scope": "au",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 93
+      "candidate_count": 91
     },
     {
       "source": "itunes_rss",
       "scope": "ca",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 95
+      "candidate_count": 90
     },
     {
       "source": "itunes_rss",
       "scope": "jp",
       "bucket": "night",
       "status": "ok",
-      "candidate_count": 98
+      "candidate_count": 99
     },
     {
       "source": "itunes_rss",
@@ -154,7 +154,7 @@
     {
       "source": "live_chart_merge",
       "status": "ok",
-      "candidate_count": 1326,
+      "candidate_count": 1318,
       "accepted_count": 206,
       "bucket_counts": {
         "cpop": 78,
@@ -163,7 +163,7 @@
       }
     }
   ],
-  "track_count": 366,
+  "track_count": 359,
   "catalog_track_count": 412,
   "playable_track_count": 0,
   "reserve_track_count": 12
