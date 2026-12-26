@@ -3122,8 +3122,8 @@
       ]
     },
     {
-      "id": "live-hk-0284ce06",
-      "title": "Enough",
+      "id": "live-hk-9446f0de",
+      "title": "Edge of the Knife",
       "artist": "周深",
       "album": "SHEN - Single",
       "duration_ms": 210000,
@@ -3154,11 +3154,11 @@
       ]
     },
     {
-      "id": "live-ne-soaring-40df19f7",
-      "title": "All I Want for Christmas Is You",
-      "artist": "Mariah Carey",
-      "album": "Merry Christmas",
-      "duration_ms": 241562,
+      "id": "live-ne-soaring-6f4ddb6c",
+      "title": "笨拙的冬",
+      "artist": "沙一汀EL / 周翊然",
+      "album": "笨拙的冬",
+      "duration_ms": 189224,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -3170,10 +3170,10 @@
       ]
     },
     {
-      "id": "live-hk-0d46c45b",
-      "title": "The End Of The World (From “Avengers: Doomsday”)",
-      "artist": "SIENNA SPIRO",
-      "album": "The End Of The World (From “Avengers: Doomsday”) - Single",
+      "id": "live-hk-0284ce06",
+      "title": "Enough",
+      "artist": "周深",
+      "album": "SHEN - Single",
       "duration_ms": 210000,
       "channels": [
         "cpop-fm",
@@ -3218,11 +3218,11 @@
       ]
     },
     {
-      "id": "live-ne-soaring-50e260f8",
-      "title": "冬叶",
-      "artist": "刘思鉴",
-      "album": "冬叶",
-      "duration_ms": 183750,
+      "id": "live-ne-soaring-2e007e80",
+      "title": "圣诞结",
+      "artist": "陈奕迅",
+      "album": "你的陈奕迅 国语精选",
+      "duration_ms": 281321,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -3234,11 +3234,11 @@
       ]
     },
     {
-      "id": "live-ne-new-2ffa8fee",
-      "title": "农民与土地",
-      "artist": "薛之谦",
-      "album": "农民与土地",
-      "duration_ms": 292661,
+      "id": "live-ne-new-d3adb9a9",
+      "title": "失控",
+      "artist": "井迪",
+      "album": "失控",
+      "duration_ms": 255000,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -3250,10 +3250,10 @@
       ]
     },
     {
-      "id": "live-tw-2923e8e7",
-      "title": "春が灯り - When Spring Glows",
-      "artist": "米津玄師",
-      "album": "春が灯り - When Spring Glows - Single",
+      "id": "live-hk-0d46c45b",
+      "title": "The End Of The World (From “Avengers: Doomsday”)",
+      "artist": "SIENNA SPIRO",
+      "album": "The End Of The World (From “Avengers: Doomsday”) - Single",
       "duration_ms": 210000,
       "channels": [
         "cpop-fm",
@@ -3266,11 +3266,11 @@
       ]
     },
     {
-      "id": "live-ne-hot-bee9d4c5",
-      "title": "于是",
-      "artist": "郑润泽",
-      "album": "于是",
-      "duration_ms": 232835,
+      "id": "live-tw-b7f177e3",
+      "title": "Good Goodbye",
+      "artist": "HWASA",
+      "album": "Good Goodbye - Single",
+      "duration_ms": 210000,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -3282,11 +3282,27 @@
       ]
     },
     {
-      "id": "live-ne-soaring-36ee47a5",
-      "title": "Birthday",
-      "artist": "MISTERK",
-      "album": "Birthday(Prod.MISTERK)",
-      "duration_ms": 174000,
+      "id": "live-ne-hot-f155fdb1",
+      "title": "忘不掉的你",
+      "artist": "h3R3",
+      "album": "忘不掉的你",
+      "duration_ms": 172173,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-5772cf8e",
+      "title": "当此刻听见你我",
+      "artist": "知晏 / Zenn白景",
+      "album": "总有一首歌，是为了此刻",
+      "duration_ms": 183160,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -3314,10 +3330,10 @@
       ]
     },
     {
-      "id": "live-hk-3448ecaa",
-      "title": "看了一齣令我流淚的愛情電影",
-      "artist": "容祖兒",
-      "album": "看了一齣令我流淚的愛情電影 - Single",
+      "id": "live-hk-1dafcf71",
+      "title": "白日夢醒",
+      "artist": "周太初",
+      "album": "白日夢醒 - Single",
       "duration_ms": 210000,
       "channels": [
         "cpop-fm",
@@ -3346,11 +3362,43 @@
       ]
     },
     {
-      "id": "live-ne-soaring-2e007e80",
-      "title": "圣诞结",
-      "artist": "陈奕迅",
-      "album": "你的陈奕迅 国语精选",
-      "duration_ms": 281321,
+      "id": "live-tw-2923e8e7",
+      "title": "春が灯り - When Spring Glows",
+      "artist": "米津玄師",
+      "album": "春が灯り - When Spring Glows - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-4dc889b9",
+      "title": "海屿你",
+      "artist": "马也_Crabbit",
+      "album": "海屿你",
+      "duration_ms": 295940,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-9eece9a0",
+      "title": "小白",
+      "artist": "郑润泽 / 罗言",
+      "album": "小白",
+      "duration_ms": 231722,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -3394,826 +3442,10 @@
       ]
     },
     {
-      "id": "live-tw-b44faa0e",
-      "title": "後來的我們",
-      "artist": "A-Lin",
-      "album": "女也 2 - EP",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-4dc889b9",
-      "title": "海屿你",
-      "artist": "马也_Crabbit",
-      "album": "海屿你",
-      "duration_ms": 295940,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-d3adb9a9",
-      "title": "失控",
-      "artist": "井迪",
-      "album": "失控",
-      "duration_ms": 255000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-c9da34ff",
-      "title": "至少做一件離譜的事",
-      "artist": "Kiri T",
-      "album": "至少做一件離譜的事 - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-8a790083",
-      "title": "Santa Tell Me",
-      "artist": "Ariana Grande",
-      "album": "Santa Tell Me",
-      "duration_ms": 204093,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-5ec43704",
-      "title": "25°C",
-      "artist": "万妮达Vinida Weng",
-      "album": "25°C",
-      "duration_ms": 186901,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-2f9549dd",
-      "title": "Baby 你有所不知 (feat. JACE 陳凱詠)",
-      "artist": "Anson Kong 江𤒹生",
-      "album": "Baby 你有所不知 (feat. JACE 陳凱詠) - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-6bf3ddaf",
-      "title": "失去你懷念你",
-      "artist": "李佳薇",
-      "album": "失去你懷念你 - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-8acb266d",
-      "title": "愿与愁",
-      "artist": "林俊杰",
-      "album": "愿与愁",
-      "duration_ms": 231586,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-2d05e0b8",
-      "title": "心动一半",
-      "artist": "Gareth.T",
-      "album": "心动一半",
-      "duration_ms": 233374,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-42065fdd",
-      "title": "Dynamite",
-      "artist": "防彈少年團",
-      "album": "BE",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-7ce02446",
-      "title": "我不难过",
-      "artist": "孙燕姿",
-      "album": "未完成",
-      "duration_ms": 320400,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-2b24857a",
-      "title": "不奉陪",
-      "artist": "华晨宇",
-      "album": "不奉陪",
-      "duration_ms": 219298,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-e915226c",
-      "title": "You’re Under Arrest",
-      "artist": "ILLIT",
-      "album": "BREAK EVEN - EP",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-4eac49c5",
-      "title": "99",
-      "artist": "TizzyT",
-      "album": "99",
-      "duration_ms": 282188,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-aa203afe",
-      "title": "Mistletoe",
-      "artist": "Justin Bieber",
-      "album": "Mistletoe",
-      "duration_ms": 183135,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-65f0c776",
-      "title": "甲乙丙丁Strangers",
-      "artist": "李佳薇",
-      "album": "甲乙丙丁Strangers - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-4d2494cd",
-      "title": "左转灯 (1000 Times +1)",
-      "artist": "派伟俊 / mac ova seas",
-      "album": "左转灯 (1000 Times +1)",
-      "duration_ms": 197384,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-38c9213f",
-      "title": "Lonely Christmas",
-      "artist": "陈奕迅",
-      "album": "4 A Change & Hits",
-      "duration_ms": 280211,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-d8c2438f",
-      "title": "大夢歸",
-      "artist": "周深",
-      "album": "大夢歸(電視劇《蘭香如故》主題曲) - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-160da027",
-      "title": "STRANGER THAN HEAVEN",
-      "artist": "Snoop Dogg, Tori Kelly, Satoshi Fujihara & Ado",
-      "album": "STRANGER THAN HEAVEN - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-ce6099be",
-      "title": "Hopeless",
-      "artist": "容祖兒",
-      "album": "Hopeless - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-643d98ff",
-      "title": "我很瘋也可以鬧",
-      "artist": "A-Lin",
-      "album": "你",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-789c0e71",
-      "title": "恋人",
-      "artist": "李荣浩",
-      "album": "黑马",
-      "duration_ms": 275912,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-ed251189",
-      "title": "Last Christmas",
-      "artist": "Taylor Swift",
-      "album": "The Taylor Swift Holiday Collection",
-      "duration_ms": 208253,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-e0de6a54",
-      "title": "归兮归兮（恨天地）",
-      "artist": "倪浩毅 / 姜洄",
-      "album": "归兮归兮",
-      "duration_ms": 170981,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-1dafcf71",
-      "title": "白日夢醒",
-      "artist": "周太初",
-      "album": "白日夢醒 - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-5ccef60d",
-      "title": "DEMON'S SHOT",
-      "artist": "Aiobahn +81 & DEMONDICE",
-      "album": "DEMON'S SHOT - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-b9544f18",
-      "title": "小熊",
-      "artist": "金志文",
-      "album": "男人局",
-      "duration_ms": 229473,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-29e1a094",
-      "title": "10000小时",
-      "artist": "TizzyT",
-      "album": "10000小时",
-      "duration_ms": 246146,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-80791ef2",
-      "title": "Hong Kong (feat. 王菲季候風)",
-      "artist": "The Weeknd",
-      "album": "Hong Kong (feat. 王菲季候風) - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-f155fdb1",
-      "title": "忘不掉的你",
-      "artist": "h3R3",
-      "album": "忘不掉的你",
-      "duration_ms": 172173,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-e4a54eeb",
-      "title": "笔架山公园舞厅",
-      "artist": "蒋先贵（Giogio）",
-      "album": "玫瑰花剑客被谋杀",
-      "duration_ms": 331154,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-4a3b6816",
-      "title": "鸟群散场了",
-      "artist": "Nothing",
-      "album": "“鸟群散场了” ｜ Violin x Melodic Type Beat \"Scatter\"",
-      "duration_ms": 170082,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-d2494098",
-      "title": "無情力",
-      "artist": "Winka 陳泳伽",
-      "album": "無情力 - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-a01e8962",
-      "title": "嗜好",
-      "artist": "颜人中",
-      "album": "嗜好",
-      "duration_ms": 284113,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-fe8096ef",
-      "title": "Christmas Came Early",
-      "artist": "LISA",
-      "album": "Christmas Came Early - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-3a8dde67",
-      "title": "天龙八部之宿敌",
-      "artist": "许嵩",
-      "album": "天龙八部之宿敌",
-      "duration_ms": 263340,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-ad2553c7",
-      "title": "想和你结婚圣诞夜里",
-      "artist": "KWOK",
-      "album": "想和你结婚圣诞夜里",
-      "duration_ms": 189090,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-696be1a3",
-      "title": "無人駕駛",
-      "artist": "彭羚",
-      "album": "要多美麗有多美麗",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-c0f1244d",
-      "title": "罗生门（Follow）",
-      "artist": "梨冻紧 / Wiz_H张子豪",
-      "album": "罗生门（Follow）",
-      "duration_ms": 243754,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-2cd12bdc",
-      "title": "haze",
-      "artist": "Lilas Ikuta",
-      "album": "haze - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-b51e837d",
-      "title": "BAD",
-      "artist": "ATEEZ",
-      "album": "GOLDEN HOUR : Part.5 - EP",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-78f77988",
-      "title": "연애의 조건 (LOVE OPTIONS)",
-      "artist": "BESTie",
-      "album": "연애의 조건 (Love Options)",
-      "duration_ms": 194118,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-5024f40f",
-      "title": "Merry Christmas",
-      "artist": "Ed Sheeran / Elton John",
-      "album": "Merry Christmas",
-      "duration_ms": 208546,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-56de8d80",
-      "title": "JANE DOE",
-      "artist": "米津玄師 & 宇多田光",
-      "album": "JANE DOE - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-68895b17",
-      "title": "IRIS OUT",
-      "artist": "米津玄師",
-      "album": "IRIS OUT - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-c001e985",
-      "title": "玻璃",
-      "artist": "Gareth.T",
-      "album": "玻璃",
-      "duration_ms": 185040,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-soaring-844c8743",
-      "title": "慢冷",
-      "artist": "梁静茹",
-      "album": "我好吗？－太阳如常升起",
-      "duration_ms": 289604,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-9e7df3c7",
-      "title": "losingmyself（在爱里弄丢自己）",
-      "artist": "Herme4 / Zy",
-      "album": "losingmyself（在爱里弄丢自己）",
-      "duration_ms": 198362,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-575698ac",
-      "title": "Flower In A Hurricane",
-      "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
-      "album": "Grand Theft Auto VI: The Album",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-f3191714",
-      "title": "就讓風吹啊吹",
-      "artist": "ZT",
-      "album": "就讓風吹啊吹 - Single",
+      "id": "live-tw-40df19f7",
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "album": "祝福",
       "duration_ms": 210000,
       "channels": [
         "cpop-fm",
@@ -4242,6 +3474,838 @@
       ]
     },
     {
+      "id": "live-ne-new-2ffa8fee",
+      "title": "农民与土地",
+      "artist": "薛之谦",
+      "album": "农民与土地",
+      "duration_ms": 292661,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-80791ef2",
+      "title": "Hong Kong (feat. 王菲季候風)",
+      "artist": "The Weeknd",
+      "album": "Hong Kong (feat. 王菲季候風) - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-8acb266d",
+      "title": "愿与愁",
+      "artist": "林俊杰",
+      "album": "愿与愁",
+      "duration_ms": 231586,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-4a3b6816",
+      "title": "鸟群散场了",
+      "artist": "Nothing",
+      "album": "“鸟群散场了” ｜ Violin x Melodic Type Beat \"Scatter\"",
+      "duration_ms": 170082,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-new-5ec43704",
+      "title": "25°C",
+      "artist": "万妮达Vinida Weng",
+      "album": "25°C",
+      "duration_ms": 186901,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-b44faa0e",
+      "title": "後來的我們",
+      "artist": "A-Lin",
+      "album": "女也 2 - EP",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-4eac49c5",
+      "title": "99",
+      "artist": "TizzyT",
+      "album": "99",
+      "duration_ms": 282188,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-new-2d05e0b8",
+      "title": "心动一半",
+      "artist": "Gareth.T",
+      "album": "心动一半",
+      "duration_ms": 233374,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-d3fc51a6",
+      "title": "The End of the World",
+      "artist": "Skeeter Davis",
+      "album": "The Essential Skeeter Davis",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-ff7923ca",
+      "title": "始終年輕",
+      "artist": "Patti蔡宥綺",
+      "album": "始終年輕 - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-7ce02446",
+      "title": "我不难过",
+      "artist": "孙燕姿",
+      "album": "未完成",
+      "duration_ms": 320400,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-38c9213f",
+      "title": "Lonely Christmas",
+      "artist": "陈奕迅",
+      "album": "4 A Change & Hits",
+      "duration_ms": 280211,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-dc3f0304",
+      "title": "Christmas List",
+      "artist": "Anson Seabra",
+      "album": "Christmas List",
+      "duration_ms": 201251,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-b51e837d",
+      "title": "BAD",
+      "artist": "ATEEZ",
+      "album": "GOLDEN HOUR : Part.5 - EP",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-new-e0de6a54",
+      "title": "归兮归兮（恨天地）",
+      "artist": "倪浩毅 / 姜洄",
+      "album": "归兮归兮",
+      "duration_ms": 170981,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-8cd5c250",
+      "title": "BOOM BOOM BAK",
+      "artist": "容祖兒",
+      "album": "BOOM BOOM BAK - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-643d98ff",
+      "title": "我很瘋也可以鬧",
+      "artist": "A-Lin",
+      "album": "你",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-4d2494cd",
+      "title": "左转灯 (1000 Times +1)",
+      "artist": "派伟俊 / mac ova seas",
+      "album": "左转灯 (1000 Times +1)",
+      "duration_ms": 197384,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-new-29e1a094",
+      "title": "10000小时",
+      "artist": "TizzyT",
+      "album": "10000小时",
+      "duration_ms": 246146,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-40d1473f",
+      "title": "GiiiRIP",
+      "artist": "BIGBANG",
+      "album": "GiiiRIP - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-65f0c776",
+      "title": "甲乙丙丁Strangers",
+      "artist": "李佳薇",
+      "album": "甲乙丙丁Strangers - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-789c0e71",
+      "title": "恋人",
+      "artist": "李荣浩",
+      "album": "黑马",
+      "duration_ms": 275912,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-8a790083",
+      "title": "Santa Tell Me",
+      "artist": "Ariana Grande",
+      "album": "Santa Tell Me",
+      "duration_ms": 204093,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-new-2b24857a",
+      "title": "不奉陪",
+      "artist": "华晨宇",
+      "album": "不奉陪",
+      "duration_ms": 219298,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-3a8dde67",
+      "title": "天龙八部之宿敌",
+      "artist": "许嵩",
+      "album": "天龙八部之宿敌",
+      "duration_ms": 263340,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-ce6099be",
+      "title": "Hopeless",
+      "artist": "容祖兒",
+      "album": "Hopeless - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-e915226c",
+      "title": "You’re Under Arrest",
+      "artist": "ILLIT",
+      "album": "BREAK EVEN - EP",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-c6a092d6",
+      "title": "你永远是我的宝贝，宝贝",
+      "artist": "康姆士COM'Z / 蒙牛",
+      "album": "你永远是我的宝贝，宝贝",
+      "duration_ms": 308842,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-83fd072d",
+      "title": "作戲",
+      "artist": "黑居易",
+      "album": "作戲 - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-160da027",
+      "title": "STRANGER THAN HEAVEN",
+      "artist": "Snoop Dogg, Tori Kelly, Satoshi Fujihara & Ado",
+      "album": "STRANGER THAN HEAVEN - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-c001e985",
+      "title": "玻璃",
+      "artist": "Gareth.T",
+      "album": "玻璃",
+      "duration_ms": 185040,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-368f1453",
+      "title": "La La La Love Song (with NAOMI CAMPBELL)",
+      "artist": "久保田利伸",
+      "album": "LA·LA·LA LOVE THANG",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-18ae02b2",
+      "title": "海嶼你",
+      "artist": "馬也_Crabbit & Cole先生",
+      "album": "海嶼你 - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-c0f1244d",
+      "title": "罗生门（Follow）",
+      "artist": "梨冻紧 / Wiz_H张子豪",
+      "album": "罗生门（Follow）",
+      "duration_ms": 243754,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-ad2553c7",
+      "title": "想和你结婚圣诞夜里",
+      "artist": "KWOK",
+      "album": "想和你结婚圣诞夜里",
+      "duration_ms": 189090,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-new-50e260f8",
+      "title": "冬叶",
+      "artist": "刘思鉴",
+      "album": "冬叶",
+      "duration_ms": 183750,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-0a5fdeb3",
+      "title": "季候風",
+      "artist": "王菲",
+      "album": "王菲 89-97 32精選",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-65e87a1e",
+      "title": "JANE DOE",
+      "artist": "米津玄師 & Hikaru Utada",
+      "album": "JANE DOE - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-78f77988",
+      "title": "연애의 조건 (LOVE OPTIONS)",
+      "artist": "BESTie",
+      "album": "연애의 조건 (Love Options)",
+      "duration_ms": 194118,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-163fae09",
+      "title": "Some more",
+      "artist": "ONER岳岳",
+      "album": "Some more",
+      "duration_ms": 177428,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-71cdd046",
+      "title": "Lonely Christmas",
+      "artist": "陳奕迅",
+      "album": "我的最好時代",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-def0b326",
+      "title": "Merry Christmas Mr. Lawrence (Version for Piano Trio)",
+      "artist": "坂本龍一, 賈克・莫倫蘭鮑姆 & Everton Nelson",
+      "album": "1996",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-bee9d4c5",
+      "title": "于是",
+      "artist": "郑润泽",
+      "album": "于是",
+      "duration_ms": 232835,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-c9da34ff",
+      "title": "至少做一件離譜的事",
+      "artist": "Kiri T",
+      "album": "至少做一件離譜的事 - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-2cd12bdc",
+      "title": "haze",
+      "artist": "Lilas Ikuta",
+      "album": "haze - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-26fd61d1",
+      "title": "Love is Blind",
+      "artist": "CODE KUNST & Jung Kook",
+      "album": "Prankstar",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-hot-b9544f18",
+      "title": "小熊",
+      "artist": "金志文",
+      "album": "男人局",
+      "duration_ms": 229473,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-165435df",
+      "title": "白日夢醒",
+      "artist": "陳小春",
+      "album": "白日夢醒 - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-tw-439bcdcd",
+      "title": "Bad Day",
+      "artist": "Daniel Powter",
+      "album": "Best of Me",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-soaring-444df110",
+      "title": "且行",
+      "artist": "袁娅维TIA RAY / 燕云十六声",
+      "album": "且行",
+      "duration_ms": 221181,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ne-new-9e7df3c7",
+      "title": "losingmyself（在爱里弄丢自己）",
+      "artist": "Herme4 / Zy",
+      "album": "losingmyself（在爱里弄丢自己）",
+      "duration_ms": 198362,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-hk-2f9549dd",
+      "title": "Baby 你有所不知 (feat. JACE 陳凱詠)",
+      "artist": "Anson Kong 江𤒹生",
+      "album": "Baby 你有所不知 (feat. JACE 陳凱詠) - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "cpop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
       "id": "live-ne-soaring-8309b6e8",
       "title": "クリスマスソング",
       "artist": "back number",
@@ -4258,10 +4322,10 @@
       ]
     },
     {
-      "id": "live-tw-d2929340",
-      "title": "淚海",
-      "artist": "徐暐翔",
-      "album": "淚海 - Single",
+      "id": "live-hk-575698ac",
+      "title": "Flower In A Hurricane",
+      "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+      "album": "Grand Theft Auto VI: The Album",
       "duration_ms": 210000,
       "channels": [
         "cpop-fm",
@@ -4274,11 +4338,11 @@
       ]
     },
     {
-      "id": "live-ne-soaring-64c48ca2",
-      "title": "红",
-      "artist": "ONER",
-      "album": "Sweet Punch",
-      "duration_ms": 227190,
+      "id": "live-ne-hot-01396bc6",
+      "title": "甲乙丙丁 (你我怎么两清)",
+      "artist": "李佳薇",
+      "album": "甲乙丙丁",
+      "duration_ms": 210461,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -4290,75 +4354,11 @@
       ]
     },
     {
-      "id": "live-hk-8fbdcb67",
-      "title": "友路",
-      "artist": "Arvin曾傲棐 & Serrini",
-      "album": "友路 - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-tw-6b660a04",
-      "title": "囚籠",
-      "artist": "Ashe",
-      "album": "囚籠 - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-hot-946df5ac",
-      "title": "雨过后的风景",
-      "artist": "Dizzy Dizzo (蔡诗芸)",
-      "album": "黑色彩虹",
-      "duration_ms": 243182,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ne-new-98ae7a20",
-      "title": "虞美人",
-      "artist": "文玖言",
-      "album": "虞美人",
-      "duration_ms": 238269,
-      "channels": [
-        "cpop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-hk-c0e282a8",
-      "title": "雨愛",
-      "artist": "楊丞琳",
-      "album": "雨愛",
-      "duration_ms": 210000,
+      "id": "live-ne-new-63809e05",
+      "title": "该怎么写我",
+      "artist": "程响",
+      "album": "该怎么写我",
+      "duration_ms": 229328,
       "channels": [
         "cpop-fm",
         "curated-fm"
@@ -4386,43 +4386,11 @@
       ]
     },
     {
-      "id": "live-dz-rock-66830cc2",
-      "title": "Happy Xmas (War Is Over) (Ultimate Mix)",
-      "artist": "John Lennon",
-      "album": "Imagine (The Ultimate Collection)",
-      "duration_ms": 215000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-alternative-234fa9c1",
+      "id": "live-dz-rock-234fa9c1",
       "title": "Little Drummer Boy",
       "artist": "Low",
       "album": "Christmas",
       "duration_ms": 292000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-us-94ee5fab",
-      "title": "Rockin' Around the Christmas Tree (Single)",
-      "artist": "Brenda Lee",
-      "album": "Rockin' Around the Christmas Tree",
-      "duration_ms": 210000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -4450,138 +4418,10 @@
       ]
     },
     {
-      "id": "live-ca-64004eab",
-      "title": "Snowman",
-      "artist": "Sia",
-      "album": "Everyday Is Christmas (Deluxe)",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-pop-6ae61b89",
-      "title": "Underneath the Tree",
-      "artist": "Kelly Clarkson",
-      "album": "Wrapped In Red (Deluxe Version)",
-      "duration_ms": 229000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-gb-f2e26721",
-      "title": "Merry Guffmas (feat. Majestic)",
-      "artist": "Jamie O'Hara & Jason Cundy",
-      "album": "Merry Guffmas (feat. Majestic) - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-au-f189e36f",
-      "title": "Jingle Bell Rock",
-      "artist": "Bobby Helms",
-      "album": "Jingle Bell Rock / Captain Santa Claus (And His Reindeer Space Patrol) - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-e3f9c6ae",
+      "id": "live-au-e3f9c6ae",
       "title": "Babydoll",
       "artist": "Jamie Miller",
       "album": "Babydoll - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-pop-46d2e1b9",
-      "title": "take me home (4 christmas)",
-      "artist": "Olivia Rodrigo",
-      "album": "take me home (4 christmas)",
-      "duration_ms": 177000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-us-a72d5183",
-      "title": "Tell me, how is Heaven",
-      "artist": "May the Lord Studio",
-      "album": "Tell me, how is Heaven - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-gb-0db05e67",
-      "title": "Let's Raise a Glass",
-      "artist": "The Hawkstone Farmers Choir",
-      "album": "Let's Raise a Glass - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-au-43293174",
-      "title": "Feliz Navidad",
-      "artist": "José Feliciano",
-      "album": "Feliz Navidad",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -4610,11 +4450,11 @@
       ]
     },
     {
-      "id": "live-dz-pop-647eadfd",
-      "title": "One More Sleep",
-      "artist": "Leona Lewis",
-      "album": "Christmas, With Love",
-      "duration_ms": 241000,
+      "id": "live-dz-pop-6ae61b89",
+      "title": "Underneath the Tree",
+      "artist": "Kelly Clarkson",
+      "album": "Wrapped In Red (Deluxe Version)",
+      "duration_ms": 229000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -4658,10 +4498,10 @@
       ]
     },
     {
-      "id": "live-gb-d59e6b21",
-      "title": "A Little cat, A Lot of Love",
-      "artist": "Sven T.",
-      "album": "A Little cat, A Lot of Love - Single",
+      "id": "live-us-94ee5fab",
+      "title": "Rockin' Around the Christmas Tree (Single)",
+      "artist": "Brenda Lee",
+      "album": "Rockin' Around the Christmas Tree",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -4674,10 +4514,26 @@
       ]
     },
     {
-      "id": "live-ca-d9865a5b",
-      "title": "Fairytale of New York (feat. Kirsty MacColl)",
-      "artist": "The Pogues",
-      "album": "The Ultimate Collection",
+      "id": "live-au-f189e36f",
+      "title": "Jingle Bell Rock",
+      "artist": "Bobby Helms",
+      "album": "Jingle Bell Rock / Captain Santa Claus (And His Reindeer Space Patrol) - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ca-64004eab",
+      "title": "Snowman",
+      "artist": "Sia",
+      "album": "Everyday Is Christmas (Deluxe)",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -4706,6 +4562,70 @@
       ]
     },
     {
+      "id": "live-dz-rock-66830cc2",
+      "title": "Happy Xmas (War Is Over) (Ultimate Mix)",
+      "artist": "John Lennon",
+      "album": "Imagine (The Ultimate Collection)",
+      "duration_ms": 215000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-gb-f2e26721",
+      "title": "Merry Guffmas (feat. Majestic)",
+      "artist": "Jamie O'Hara & Jason Cundy",
+      "album": "Merry Guffmas (feat. Majestic) - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ca-d9865a5b",
+      "title": "Fairytale of New York (feat. Kirsty MacColl)",
+      "artist": "The Pogues",
+      "album": "The Ultimate Collection",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-pop-46d2e1b9",
+      "title": "take me home (4 christmas)",
+      "artist": "Olivia Rodrigo",
+      "album": "take me home (4 christmas)",
+      "duration_ms": 177000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
       "id": "live-dz-rock-45c607c5",
       "title": "Please Come Home for Christmas (2013 Remaster)",
       "artist": "Eagles",
@@ -4722,26 +4642,10 @@
       ]
     },
     {
-      "id": "live-dz-alternative-b0f4326d",
-      "title": "Winter Wonderland",
-      "artist": "beabadoobee",
-      "album": "Winter Wonderland",
-      "duration_ms": 182000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-f152a978",
-      "title": "Flower In A Hurricane",
-      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
-      "album": "Grand Theft Auto VI: Original Score",
+      "id": "live-gb-0db05e67",
+      "title": "Let's Raise a Glass",
+      "artist": "The Hawkstone Farmers Choir",
+      "album": "Let's Raise a Glass - Single",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -4754,186 +4658,10 @@
       ]
     },
     {
-      "id": "live-dz-pop-3ff6b02b",
-      "title": "Merry Christmas, Happy Holidays",
-      "artist": "*NSYNC",
-      "album": "The Winter Album",
-      "duration_ms": 252000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-0a3b6662",
-      "title": "I Wish It Could Be Christmas Every Day",
-      "artist": "Cheap Trick",
-      "album": "Christmas Christmas",
-      "duration_ms": 215000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-us-284149e5",
-      "title": "Who Is Your God",
-      "artist": "Bismark music",
-      "album": "Who Is Your God - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-gb-200cefef",
-      "title": "This is England",
-      "artist": "Danny Bones",
-      "album": "This is England - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-ec754f23",
-      "title": "Do They Know It's Christmas? (Original 1984 Version)",
-      "artist": "Band Aid",
-      "album": "Do They Know It's Christmas? (2004 Version) - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-5cd5edce",
-      "title": "Just Like Christmas",
-      "artist": "Low",
-      "album": "Christmas",
-      "duration_ms": 188000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-au-1dbaa96a",
-      "title": "It's Beginning To Look a Lot Like Christmas",
-      "artist": "Michael Bublé",
-      "album": "Christmas",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-584380d0",
-      "title": "Racin' to the Grave",
-      "artist": "Hunter Root",
-      "album": "Racin' to the Grave - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-pop-eea52107",
-      "title": "My Only Wish (This Year)",
-      "artist": "Britney Spears",
-      "album": "My Only Wish (This Year)",
-      "duration_ms": 255000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-bb05c994",
-      "title": "Come on Christmas",
-      "artist": "Dwight Yoakam",
-      "album": "Come On Christmas",
-      "duration_ms": 204000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-gb-86700b82",
-      "title": "Stop The Wedding!",
-      "artist": "Ashe",
-      "album": "Stop The Wedding! - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-13dbd7df",
-      "title": "Don't Let the Old Man In",
-      "artist": "Toby Keith",
-      "album": "Don't Let the Old Man In - Single",
+      "id": "live-au-43293174",
+      "title": "Feliz Navidad",
+      "artist": "José Feliciano",
+      "album": "Feliz Navidad",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -4962,11 +4690,11 @@
       ]
     },
     {
-      "id": "live-dz-rock-7359169e",
-      "title": "Should I Stay or Should I Go (Remastered)",
-      "artist": "The Clash",
-      "album": "Hits Back",
-      "duration_ms": 186000,
+      "id": "live-dz-rock-0a3b6662",
+      "title": "I Wish It Could Be Christmas Every Day",
+      "artist": "Cheap Trick",
+      "album": "Christmas Christmas",
+      "duration_ms": 215000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -4978,10 +4706,10 @@
       ]
     },
     {
-      "id": "live-ca-65a4d1c9",
-      "title": "Lies (feat. Lana Del Rey)",
-      "artist": "Zach Bryan & Lana Del Rey",
-      "album": "Young Manhood and Other Donatable Organs",
+      "id": "live-gb-200cefef",
+      "title": "This is England",
+      "artist": "Danny Bones",
+      "album": "This is England - Single",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -4994,187 +4722,91 @@
       ]
     },
     {
-      "id": "live-dz-rock-e39240aa",
-      "title": "Santa Can't Stay",
+      "id": "live-au-5024f40f",
+      "title": "Merry Christmas",
+      "artist": "Ed Sheeran & Elton John",
+      "album": "Merry Christmas - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-pop-3ff6b02b",
+      "title": "Merry Christmas, Happy Holidays",
+      "artist": "*NSYNC",
+      "album": "The Winter Album",
+      "duration_ms": 252000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-alternative-5cd5edce",
+      "title": "Just Like Christmas",
+      "artist": "Low",
+      "album": "Christmas",
+      "duration_ms": 188000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-gb-86700b82",
+      "title": "Stop The Wedding!",
+      "artist": "Ashe",
+      "album": "Stop The Wedding! - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ca-f152a978",
+      "title": "Flower In A Hurricane",
+      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
+      "album": "Grand Theft Auto VI: Original Score",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-rock-bb05c994",
+      "title": "Come on Christmas",
       "artist": "Dwight Yoakam",
       "album": "Come On Christmas",
-      "duration_ms": 208000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-us-1868c784",
-      "title": "The Christmas Song (Merry Christmas to You)",
-      "artist": "Nat \"King\" Cole",
-      "album": "The Christmas Song (Expanded Edition)",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-3f25f7b8",
-      "title": "Sweet Child O' Mine",
-      "artist": "Guns N' Roses",
-      "album": "Appetite For Destruction (Super Deluxe Edition)",
-      "duration_ms": 355000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-6b1e2b78",
-      "title": "BAD TIMES",
-      "artist": "Imael Angel & Cali Bee",
-      "album": "BAD TIMES - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-pop-f8ff7960",
-      "title": "2000 Miles (2007 Remaster)",
-      "artist": "Pretenders",
-      "album": "Learning to Crawl (Expanded & Remastered)",
-      "duration_ms": 220000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-b9d121ca",
-      "title": "Presents for Christmas",
-      "artist": "Solomon Burke",
-      "album": "King Solomon",
-      "duration_ms": 190000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-alternative-f5ec57d6",
-      "title": "No One Noticed",
-      "artist": "The Marías",
-      "album": "If Only + No One Noticed",
-      "duration_ms": 236000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-gb-6fe2dd94",
-      "title": "Driving Home for Christmas",
-      "artist": "Chris Rea",
-      "album": "The Works",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-b5b863f8",
-      "title": "23 Décembre",
-      "artist": "Beau Dommage",
-      "album": "Beau Dommage (édition 30e anniversaire) [remastered 2004]",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-5bb474b8",
-      "title": "Dancing In the Dark",
-      "artist": "Bruce Springsteen",
-      "album": "Born In The U.S.A.",
-      "duration_ms": 241000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-alternative-fc77f300",
-      "title": "Where Is My Mind?",
-      "artist": "Pixies",
-      "album": "Death to the Pixies",
-      "duration_ms": 229000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-pop-04059511",
-      "title": "It's Christmas Time Again",
-      "artist": "Jessica Simpson",
-      "album": "ReJoyce The Christmas Album",
-      "duration_ms": 188000,
+      "duration_ms": 204000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -5202,10 +4834,10 @@
       ]
     },
     {
-      "id": "live-ca-250ec724",
-      "title": "That Daughter",
-      "artist": "Elinda Owens",
-      "album": "That Daughter - Single",
+      "id": "live-us-1868c784",
+      "title": "The Christmas Song (Merry Christmas to You)",
+      "artist": "Nat \"King\" Cole",
+      "album": "The Christmas Song (Expanded Edition)",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -5218,11 +4850,203 @@
       ]
     },
     {
-      "id": "live-dz-pop-ef326bdd",
-      "title": "Merry Christmas Everyone",
-      "artist": "Shakin' Stevens",
-      "album": "Merry Christmas Everyone",
-      "duration_ms": 220000,
+      "id": "live-gb-d59e6b21",
+      "title": "A Little cat, A Lot of Love",
+      "artist": "Sven T.",
+      "album": "A Little cat, A Lot of Love - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-us-a72d5183",
+      "title": "Tell me, how is Heaven",
+      "artist": "May the Lord Studio",
+      "album": "Tell me, how is Heaven - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ca-584380d0",
+      "title": "Racin' to the Grave",
+      "artist": "Hunter Root",
+      "album": "Racin' to the Grave - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-pop-647eadfd",
+      "title": "One More Sleep",
+      "artist": "Leona Lewis",
+      "album": "Christmas, With Love",
+      "duration_ms": 241000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-rock-fbe1c154",
+      "title": "Father Christmas",
+      "artist": "The Kinks",
+      "album": "Come Dancing with the Kinks (The Best of the Kinks 1977-1986)",
+      "duration_ms": 222000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-alternative-9405bd48",
+      "title": "Juna",
+      "artist": "Clairo",
+      "album": "Charm",
+      "duration_ms": 195000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ca-80e1f203",
+      "title": "Edge of the Knife",
+      "artist": "Zhou Shen",
+      "album": "SHEN - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-pop-eea52107",
+      "title": "My Only Wish (This Year)",
+      "artist": "Britney Spears",
+      "album": "My Only Wish (This Year)",
+      "duration_ms": 255000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-rock-cccf91db",
+      "title": "Livin' On A Prayer",
+      "artist": "Bon Jovi",
+      "album": "Slippery When Wet",
+      "duration_ms": 249000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-alternative-68b7cb9f",
+      "title": "Stick Season",
+      "artist": "Noah Kahan",
+      "album": "Stick Season (We'll All Be Here Forever)",
+      "duration_ms": 182000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-au-6fe2dd94",
+      "title": "Driving Home for Christmas",
+      "artist": "Chris Rea",
+      "album": "The Very Best of Chris Rea",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ca-ec754f23",
+      "title": "Do They Know It's Christmas? (Original 1984 Version)",
+      "artist": "Band Aid",
+      "album": "Do They Know It's Christmas? (2004 Version) - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-rock-e39240aa",
+      "title": "Santa Can't Stay",
+      "artist": "Dwight Yoakam",
+      "album": "Come On Christmas",
+      "duration_ms": 208000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -5266,58 +5090,10 @@
       ]
     },
     {
-      "id": "live-dz-pop-de51c21b",
-      "title": "DJ Play A Christmas Song",
-      "artist": "Cher",
-      "album": "Christmas",
-      "duration_ms": 209000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-cccf91db",
-      "title": "Livin' On A Prayer",
-      "artist": "Bon Jovi",
-      "album": "Slippery When Wet",
-      "duration_ms": 249000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-alternative-23384211",
-      "title": "Last Christmas",
-      "artist": "Future Islands",
-      "album": "Last Christmas",
-      "duration_ms": 280000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-us-1f0054de",
-      "title": "December, 1963 (Oh, What a Night)",
-      "artist": "The Four Seasons",
-      "album": "The Very Best of Frankie Valli and the Four Seasons",
+      "id": "live-ca-5df3c068",
+      "title": "Patient Zero",
+      "artist": "Taylor Swift",
+      "album": "The Life of a Showgirl: The Encore",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -5330,11 +5106,11 @@
       ]
     },
     {
-      "id": "live-dz-rock-fbe1c154",
-      "title": "Father Christmas",
-      "artist": "The Kinks",
-      "album": "Come Dancing with the Kinks (The Best of the Kinks 1977-1986)",
-      "duration_ms": 222000,
+      "id": "live-dz-pop-3b11639b",
+      "title": "One Wish (For Christmas)",
+      "artist": "Whitney Houston",
+      "album": "One Wish / The Holiday Album",
+      "duration_ms": 252000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -5346,90 +5122,58 @@
       ]
     },
     {
-      "id": "live-dz-alternative-df1eca74",
-      "title": "Rein Me In",
-      "artist": "Sam Fender",
-      "album": "Rein Me In",
-      "duration_ms": 339000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-au-cf7ac7d2",
-      "title": "Movin' To The Sun",
-      "artist": "HUGEL, Imael Angel & Ultra Naté",
-      "album": "Movin' To The Sun - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-rock-39e0faff",
-      "title": "Rebel Yell",
-      "artist": "Billy Idol",
-      "album": "Rebel Yell",
-      "duration_ms": 285000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-dz-alternative-9a2be18b",
-      "title": "Hell N Back (feat. Summer Walker)",
-      "artist": "Bakar",
-      "album": "Halo",
-      "duration_ms": 195000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-au-6d3ac36f",
-      "title": "How To Make Gravy",
-      "artist": "Paul Kelly",
-      "album": "Paul Kelly's Christmas Train (2023 Edition)",
-      "duration_ms": 210000,
-      "channels": [
-        "western-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "morning",
-        "afternoon",
-        "evening"
-      ]
-    },
-    {
-      "id": "live-ca-368691dc",
-      "title": "My Body Isn't Ready",
+      "id": "live-dz-alternative-30088466",
+      "title": "12 to 12",
       "artist": "sombr",
-      "album": "My Body Isn't Ready - Single",
+      "album": "12 to 12",
+      "duration_ms": 242000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-pop-7e6a9dc5",
+      "title": "I Saw Mommy Kissing Santa Claus",
+      "artist": "Jessica Simpson",
+      "album": "ReJoyce The Christmas Album",
+      "duration_ms": 187000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-alternative-4e226cd2",
+      "title": "Thank God It's Not Christmas",
+      "artist": "Sparks",
+      "album": "Kimono My House",
+      "duration_ms": 306000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-us-284149e5",
+      "title": "Who Is Your God",
+      "artist": "Bismark music",
+      "album": "Who Is Your God - Single",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -5442,11 +5186,11 @@
       ]
     },
     {
-      "id": "live-dz-pop-b51624f5",
-      "title": "I Wish it Could Be Christmas Everyday",
-      "artist": "Leona Lewis",
-      "album": "Christmas, With Love",
-      "duration_ms": 233000,
+      "id": "live-dz-pop-743a9db1",
+      "title": "Merry Christmas Darling (Single Version)",
+      "artist": "Carpenters",
+      "album": "The Essential Collection (1965-1997)",
+      "duration_ms": 185000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -5458,11 +5202,11 @@
       ]
     },
     {
-      "id": "live-dz-alternative-c3ae354c",
-      "title": "oh yeah?",
-      "artist": "Steve Lacy",
-      "album": "Oh yeah?",
-      "duration_ms": 170000,
+      "id": "live-dz-rock-b9d121ca",
+      "title": "Presents for Christmas",
+      "artist": "Solomon Burke",
+      "album": "King Solomon",
+      "duration_ms": 190000,
       "channels": [
         "western-fm",
         "curated-fm"
@@ -5490,10 +5234,234 @@
       ]
     },
     {
-      "id": "live-au-d48cdb85",
-      "title": "Kingdom of Fear",
-      "artist": "Cameron Whitcomb",
-      "album": "Deep Water - EP",
+      "id": "live-au-cf7ac7d2",
+      "title": "Movin' To The Sun",
+      "artist": "HUGEL, Imael Angel & Ultra Naté",
+      "album": "Movin' To The Sun - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-pop-de51c21b",
+      "title": "DJ Play A Christmas Song",
+      "artist": "Cher",
+      "album": "Christmas",
+      "duration_ms": 209000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-rock-3f25f7b8",
+      "title": "Sweet Child O' Mine",
+      "artist": "Guns N' Roses",
+      "album": "Appetite For Destruction (Super Deluxe Edition)",
+      "duration_ms": 355000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-alternative-b29577f9",
+      "title": "Stargazing",
+      "artist": "Myles Smith",
+      "album": "Stargazing",
+      "duration_ms": 172000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-us-0cdbe785",
+      "title": "A Holly Jolly Christmas (Single Version)",
+      "artist": "Burl Ives",
+      "album": "Have a Holly Jolly Christmas",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-ca-c4bc4ca3",
+      "title": "Golden",
+      "artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast",
+      "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-pop-f8ff7960",
+      "title": "2000 Miles (2007 Remaster)",
+      "artist": "Pretenders",
+      "album": "Learning to Crawl (Expanded & Remastered)",
+      "duration_ms": 220000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-alternative-7359169e",
+      "title": "Should I Stay or Should I Go (Remastered)",
+      "artist": "The Clash",
+      "album": "Hits Back",
+      "duration_ms": 186000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-us-93bc5a81",
+      "title": "Run Rudolph Run",
+      "artist": "Chuck Berry",
+      "album": "Rock 'n Roll Rarities",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-au-1dbaa96a",
+      "title": "It's Beginning To Look a Lot Like Christmas",
+      "artist": "Michael Bublé",
+      "album": "Christmas",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-rock-4d00dcde",
+      "title": "Call Me",
+      "artist": "Blondie",
+      "album": "Call Me",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-alternative-fc77f300",
+      "title": "Where Is My Mind?",
+      "artist": "Pixies",
+      "album": "Death to the Pixies",
+      "duration_ms": 229000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-us-5d3dcf28",
+      "title": "Christmas In Hollis",
+      "artist": "Run-DMC",
+      "album": "Greatest Hits",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-gb-ef326bdd",
+      "title": "Merry Christmas Everyone",
+      "artist": "Shakin' Stevens",
+      "album": "Merry Christmas Everyone",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-au-6d3ac36f",
+      "title": "How To Make Gravy",
+      "artist": "Paul Kelly",
+      "album": "Paul Kelly's Christmas Train (2023 Edition)",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -5510,6 +5478,38 @@
       "title": "Boston",
       "artist": "STELLA LEFTY",
       "album": "Boston - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-dz-rock-291de00e",
+      "title": "Pour Some Sugar On Me",
+      "artist": "Def Leppard",
+      "album": "Hysteria",
+      "duration_ms": 265000,
+      "channels": [
+        "western-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "morning",
+        "afternoon",
+        "evening"
+      ]
+    },
+    {
+      "id": "live-us-de53f906",
+      "title": "Last Thing You Need",
+      "artist": "Morgan Wallen",
+      "album": "Grand Theft Auto VI: The Album",
       "duration_ms": 210000,
       "channels": [
         "western-fm",
@@ -5552,111 +5552,6 @@
       ]
     },
     {
-      "id": "live-jp-6b90f281",
-      "title": "METRO",
-      "artist": "ROIROM",
-      "album": "METRO - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-rnb-830018f7",
-      "title": "The Mistletoe And Me",
-      "artist": "Isaac Hayes",
-      "album": "The Spirit Of Memphis (1962-1976)",
-      "duration_ms": 240000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-electronic-6b7d3db5",
-      "title": "I Wanna Dance with Somebody (Who Loves Me)",
-      "artist": "Whitney Houston",
-      "album": "I Wanna Dance With Somebody (The Movie: Whitney New, Classic and Reimagined)",
-      "duration_ms": 293000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-jp-e1103096",
-      "title": "P.S. RED I",
-      "artist": "稲葉浩志",
-      "album": "P.S. RED I - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-jazz-3d073afe",
-      "title": "Silent Night (take two)",
-      "artist": "Dr. John",
-      "album": "Silent Night",
-      "duration_ms": 255000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-electronic-0ea2d46a",
-      "title": "Danceteria Afterhours",
-      "artist": "Madonna",
-      "album": "Danceteria Afterhours",
-      "duration_ms": 230000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-jp-c642646f",
-      "title": "hurry back again",
-      "artist": "ちゃんみな, HANA, ふみの & TAKARA",
-      "album": "hurry back again - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
       "id": "live-dz-rnb-5a8b2130",
       "title": "Every Year, Every Christmas",
       "artist": "Luther Vandross",
@@ -5672,11 +5567,11 @@
       ]
     },
     {
-      "id": "live-dz-jazz-d3799db0",
-      "title": "Go Tell It on the Mountain",
-      "artist": "Colossus Brass Band",
-      "album": "A Very Colossus Christmas...and a little Hanukkah, too!",
-      "duration_ms": 206000,
+      "id": "live-dz-jazz-3854f787",
+      "title": "Santa Baby",
+      "artist": "Laufey",
+      "album": "A Very Laufey Holiday",
+      "duration_ms": 182000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5717,11 +5612,11 @@
       ]
     },
     {
-      "id": "live-dz-rnb-1c9a0b1d",
-      "title": "Have Yourself a Merry Little Christmas",
-      "artist": "Luther Vandross",
-      "album": "The Classic Christmas Album",
-      "duration_ms": 304000,
+      "id": "live-dz-rnb-830018f7",
+      "title": "The Mistletoe And Me",
+      "artist": "Isaac Hayes",
+      "album": "The Spirit Of Memphis (1962-1976)",
+      "duration_ms": 240000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5732,11 +5627,26 @@
       ]
     },
     {
-      "id": "live-dz-jazz-77c1412a",
-      "title": "It's the Most Wonderful Time of the Year",
-      "artist": "Harry Connick Jr.",
-      "album": "What A Night! A Christmas Album",
-      "duration_ms": 205000,
+      "id": "live-jp-6b90f281",
+      "title": "METRO",
+      "artist": "ROIROM",
+      "album": "METRO - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-5d3bfe41",
+      "title": "Come All Ye Faithful",
+      "artist": "Chet Baker",
+      "album": "Silent Nights",
+      "duration_ms": 273000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5792,26 +5702,11 @@
       ]
     },
     {
-      "id": "live-dz-jazz-c6bf9fdf",
-      "title": "Carol Of The Bells",
-      "artist": "Wynton Marsalis",
-      "album": "Crescent City Christmas Card",
-      "duration_ms": 292000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-electronic-799cf96b",
-      "title": "Loser",
-      "artist": "Tame Impala",
-      "album": "Deadbeat",
-      "duration_ms": 223000,
+      "id": "live-dz-electronic-6b7d3db5",
+      "title": "I Wanna Dance with Somebody (Who Loves Me)",
+      "artist": "Whitney Houston",
+      "album": "I Wanna Dance With Somebody (The Movie: Whitney New, Classic and Reimagined)",
+      "duration_ms": 293000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5837,11 +5732,11 @@
       ]
     },
     {
-      "id": "live-dz-rnb-8a13417c",
-      "title": "Folded",
-      "artist": "Kehlani",
-      "album": "Folded",
-      "duration_ms": 238000,
+      "id": "live-dz-jazz-b9bdd1ea",
+      "title": "This Christmas",
+      "artist": "Jazz At Lincoln Center Orchestra",
+      "album": "Big Band Holidays III",
+      "duration_ms": 410000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5852,10 +5747,25 @@
       ]
     },
     {
-      "id": "live-jp-ebef3579",
-      "title": "KIZUNA",
-      "artist": "CHIMIRO",
-      "album": "KIZUNA - Single",
+      "id": "live-dz-electronic-0ea2d46a",
+      "title": "Danceteria Afterhours",
+      "artist": "Madonna",
+      "album": "Danceteria Afterhours",
+      "duration_ms": 230000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-c642646f",
+      "title": "hurry back again",
+      "artist": "ちゃんみな, HANA, ふみの & TAKARA",
+      "album": "hurry back again - Single",
       "duration_ms": 210000,
       "channels": [
         "night-citypop-fm",
@@ -5867,11 +5777,11 @@
       ]
     },
     {
-      "id": "live-dz-jazz-65c8f6db",
-      "title": "Danse of the Floreadores (Waltz of the Flowers) (Album Version)",
-      "artist": "Duke Ellington",
-      "album": "Three Suites",
-      "duration_ms": 244000,
+      "id": "live-dz-rnb-1c9a0b1d",
+      "title": "Have Yourself a Merry Little Christmas",
+      "artist": "Luther Vandross",
+      "album": "The Classic Christmas Album",
+      "duration_ms": 304000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5882,11 +5792,11 @@
       ]
     },
     {
-      "id": "live-dz-electronic-87d134a1",
-      "title": "Te Estoy Correteando",
-      "artist": "Latin Mafia",
-      "album": "9 months & 50 hours",
-      "duration_ms": 193000,
+      "id": "live-dz-jazz-d3799db0",
+      "title": "Go Tell It on the Mountain",
+      "artist": "Colossus Brass Band",
+      "album": "A Very Colossus Christmas...and a little Hanukkah, too!",
+      "duration_ms": 206000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5897,71 +5807,11 @@
       ]
     },
     {
-      "id": "live-dz-rnb-f292e4ef",
-      "title": "Love Me Not",
-      "artist": "Ravyn Lenae",
-      "album": "Love Me Not / Love Is Blind",
-      "duration_ms": 213000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-electronic-02e1cda9",
-      "title": "Talk To You (ft. 54 Ultra)",
-      "artist": "ANOTR",
-      "album": "Talk To You (ft. 54 Ultra)",
-      "duration_ms": 191000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-jp-68b46819",
-      "title": "It's Me",
-      "artist": "ILLIT",
-      "album": "MAMIHLAPINATAPAI - EP",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-jazz-f8bc925d",
-      "title": "Dear Mister Santa Claus",
-      "artist": "Hank Jones",
-      "album": "Here's Love",
-      "duration_ms": 190000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-electronic-2a0ce1ee",
-      "title": "This Is What You Came For",
-      "artist": "Calvin Harris",
-      "album": "This Is What You Came For",
-      "duration_ms": 222000,
+      "id": "live-dz-electronic-799cf96b",
+      "title": "Loser",
+      "artist": "Tame Impala",
+      "album": "Deadbeat",
+      "duration_ms": 223000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -5976,246 +5826,6 @@
       "title": "結び",
       "artist": "Ayumu Imazu",
       "album": "結び - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-rnb-5fcdf794",
-      "title": "So Good",
-      "artist": "Jhené Aiko",
-      "album": "Westside Whimsy",
-      "duration_ms": 237000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-jazz-7d529f8d",
-      "title": "Marche Touche",
-      "artist": "The Classical Jazz Quartet",
-      "album": "Christmas",
-      "duration_ms": 289000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-jp-97b89eeb",
-      "title": "STRANGER THAN HEAVEN",
-      "artist": "スヌープ・ドッグ, トリー・ケリー, 藤原聡 & Ado",
-      "album": "STRANGER THAN HEAVEN - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-rnb-f30eca67",
-      "title": "Upside Down",
-      "artist": "Diana Ross",
-      "album": "Diana",
-      "duration_ms": 244000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-jazz-1447d2f9",
-      "title": "It's The Most Wonderful Time Of The Year",
-      "artist": "Beegie Adair",
-      "album": "Mistletoe And Holly: Peaceful Holiday Piano",
-      "duration_ms": 263000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-electronic-dc932558",
-      "title": "New Religion",
-      "artist": "Bebe Rexha",
-      "album": "New Religion",
-      "duration_ms": 174000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-jp-8bf62810",
-      "title": "All I Want for Christmas Is You",
-      "artist": "マライア・キャリー",
-      "album": "Merry Christmas",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-rnb-2d6bb01a",
-      "title": "MUTT",
-      "artist": "Leon Thomas",
-      "album": "MUTT",
-      "duration_ms": 193000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-jazz-3d732423",
-      "title": "Swingle Jingle",
-      "artist": "Lionel Hampton",
-      "album": "You Better Know It!!!",
-      "duration_ms": 174000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-electronic-48537310",
-      "title": "Dirty Cash (Money Talks)",
-      "artist": "PAWSA",
-      "album": "Dirty Cash (Money Talks)",
-      "duration_ms": 221000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-rnb-628e243e",
-      "title": "Santa's Got a Bag of Soul",
-      "artist": "The Poets Of Rhythm",
-      "album": "The Anthology 1992-2003",
-      "duration_ms": 201000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-jazz-3b9c0813",
-      "title": "Carol of the Bells",
-      "artist": "Warren Wolf",
-      "album": "Christmas Vibes (Deluxe Edition)",
-      "duration_ms": 267000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-jp-892520f9",
-      "title": "夕日のひと滴",
-      "artist": "浜田省吾",
-      "album": "夕日のひと滴 / Under the Blue Sky ～短い手紙のような歌 - Single",
-      "duration_ms": 210000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-rnb-c3444074",
-      "title": "NOBLE",
-      "artist": "F3miii",
-      "album": "NOBLE (Slowed Down)",
-      "duration_ms": 186000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-dz-jazz-b8304084",
-      "title": "Christmas Time Is Here",
-      "artist": "The Jerry Granelli Trio",
-      "album": "The Jerry Granelli Trio Plays Vince Guaraldi and Mose Allison",
-      "duration_ms": 267000,
-      "channels": [
-        "night-citypop-fm",
-        "curated-fm"
-      ],
-      "dayparts": [
-        "evening",
-        "latenight"
-      ]
-    },
-    {
-      "id": "live-jp-192c7def",
-      "title": "雪の星",
-      "artist": "NEXZ",
-      "album": "雪の星 - Single",
       "duration_ms": 210000,
       "channels": [
         "night-citypop-fm",
@@ -6242,10 +5852,25 @@
       ]
     },
     {
-      "id": "live-jp-3b87307e",
-      "title": "神々の襷(たすき)",
-      "artist": "桑田佳祐",
-      "album": "神々の襷(たすき) - Single",
+      "id": "live-dz-jazz-a05f4b29",
+      "title": "Someone To Watch Over Me",
+      "artist": "Keith Jarrett",
+      "album": "The Melody At Night, With You",
+      "duration_ms": 305000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-c3abfcf4",
+      "title": "4Eva song",
+      "artist": "RADWIMPS",
+      "album": "4Eva song - Single",
       "duration_ms": 210000,
       "channels": [
         "night-citypop-fm",
@@ -6257,11 +5882,116 @@
       ]
     },
     {
-      "id": "live-dz-jazz-d61af687",
-      "title": "Groove of the Sugar Plum Fairy",
-      "artist": "The Classical Jazz Quartet",
-      "album": "Christmas",
-      "duration_ms": 414000,
+      "id": "live-dz-rnb-8a13417c",
+      "title": "Folded",
+      "artist": "Kehlani",
+      "album": "Folded",
+      "duration_ms": 238000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-81fa160c",
+      "title": "Holiday Flight (Remastered 2025)",
+      "artist": "Art Pepper",
+      "album": "Surf Ride (Remastered 2025)",
+      "duration_ms": 191000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-electronic-87d134a1",
+      "title": "Te Estoy Correteando",
+      "artist": "Latin Mafia",
+      "album": "9 months & 50 hours",
+      "duration_ms": 193000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-e1103096",
+      "title": "P.S. RED I",
+      "artist": "稲葉浩志",
+      "album": "P.S. RED I - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-7335ca41",
+      "title": "Christmas Is Coming (2022 Mix)",
+      "artist": "Vince Guaraldi Trio",
+      "album": "Christmas Is Coming (2022 Stereo Mix)",
+      "duration_ms": 207000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-68b46819",
+      "title": "It's Me",
+      "artist": "ILLIT",
+      "album": "MAMIHLAPINATAPAI - EP",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-rnb-2d6bb01a",
+      "title": "MUTT",
+      "artist": "Leon Thomas",
+      "album": "MUTT",
+      "duration_ms": 193000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-ab5e486c",
+      "title": "Santa Digs Me",
+      "artist": "Jeff Coffin",
+      "album": "Santa Digs Me",
+      "duration_ms": 227000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -6287,11 +6017,71 @@
       ]
     },
     {
-      "id": "live-dz-jazz-d8a2bb87",
-      "title": "Linus & Lucy",
-      "artist": "Wynton Marsalis",
-      "album": "Joe Cool's Blues",
-      "duration_ms": 280000,
+      "id": "live-dz-jazz-f1c921be",
+      "title": "We Three Kings",
+      "artist": "George Burton",
+      "album": "The Yule Log",
+      "duration_ms": 336000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-electronic-02e1cda9",
+      "title": "Talk To You (ft. 54 Ultra)",
+      "artist": "ANOTR",
+      "album": "Talk To You (ft. 54 Ultra)",
+      "duration_ms": 191000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-be2ea1bd",
+      "title": "Merry Go Home",
+      "artist": "hololive 0th Generation",
+      "album": "Merry Go Home - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-rnb-f30eca67",
+      "title": "Upside Down",
+      "artist": "Diana Ross",
+      "album": "Diana",
+      "duration_ms": 244000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-a3504713",
+      "title": "Christmas in New York",
+      "artist": "José James",
+      "album": "Merry Christmas from José James",
+      "duration_ms": 178000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -6317,11 +6107,11 @@
       ]
     },
     {
-      "id": "live-dz-rnb-265401f6",
-      "title": "Residuals",
-      "artist": "Chris Brown",
-      "album": "11:11 (Deluxe)",
-      "duration_ms": 215000,
+      "id": "live-dz-rnb-a74b44dc",
+      "title": "Jingle Bell Rock",
+      "artist": "Earth, Wind & Fire",
+      "album": "Holiday",
+      "duration_ms": 189000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -6332,11 +6122,86 @@
       ]
     },
     {
-      "id": "live-dz-jazz-06c090d7",
-      "title": "Blue Christmas",
-      "artist": "Dave Stryker",
-      "album": "Eight Track Christmas",
-      "duration_ms": 368000,
+      "id": "live-dz-jazz-a39a7a79",
+      "title": "It’s the Most Wonderful Time of the Year",
+      "artist": "Jazz At Lincoln Center Orchestra",
+      "album": "Big Band Holidays II",
+      "duration_ms": 340000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-electronic-dc932558",
+      "title": "New Religion",
+      "artist": "Bebe Rexha",
+      "album": "New Religion",
+      "duration_ms": 174000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-97b89eeb",
+      "title": "STRANGER THAN HEAVEN",
+      "artist": "スヌープ・ドッグ, トリー・ケリー, 藤原聡 & Ado",
+      "album": "STRANGER THAN HEAVEN - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-rnb-5fcdf794",
+      "title": "So Good",
+      "artist": "Jhené Aiko",
+      "album": "Westside Whimsy",
+      "duration_ms": 237000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-b8304084",
+      "title": "Christmas Time Is Here",
+      "artist": "The Jerry Granelli Trio",
+      "album": "The Jerry Granelli Trio Plays Vince Guaraldi and Mose Allison",
+      "duration_ms": 267000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-electronic-094f3ad0",
+      "title": "Feel It All Around",
+      "artist": "Washed Out",
+      "album": "Life of Leisure",
+      "duration_ms": 192000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
@@ -6352,6 +6217,141 @@
       "artist": "Aretha Franklin",
       "album": "Young, Gifted and Black",
       "duration_ms": 244000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-2d27a0f9",
+      "title": "You're a Mean One, Mr. Grinch",
+      "artist": "Warren Wolf",
+      "album": "Christmas Vibes",
+      "duration_ms": 234000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-rnb-f292e4ef",
+      "title": "Love Me Not",
+      "artist": "Ravyn Lenae",
+      "album": "Love Me Not / Love Is Blind",
+      "duration_ms": 213000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-56219250",
+      "title": "Peanut Brittle Brigade (March) (Album Version)",
+      "artist": "Duke Ellington",
+      "album": "Three Suites",
+      "duration_ms": 277000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-8bf62810",
+      "title": "All I Want for Christmas Is You",
+      "artist": "マライア・キャリー",
+      "album": "Merry Christmas",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-rnb-628e243e",
+      "title": "Santa's Got a Bag of Soul",
+      "artist": "The Poets Of Rhythm",
+      "album": "The Anthology 1992-2003",
+      "duration_ms": 201000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-jazz-c6bf9fdf",
+      "title": "Carol Of The Bells",
+      "artist": "Wynton Marsalis",
+      "album": "Crescent City Christmas Card",
+      "duration_ms": 292000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-f2f913d4",
+      "title": "Brand New",
+      "artist": "Mrs. GREEN APPLE",
+      "album": "Brand New - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-jp-5ccef60d",
+      "title": "DEMON'S SHOT",
+      "artist": "Aiobahn +81 & DEMONDICE",
+      "album": "DEMON'S SHOT - Single",
+      "duration_ms": 210000,
+      "channels": [
+        "night-citypop-fm",
+        "curated-fm"
+      ],
+      "dayparts": [
+        "evening",
+        "latenight"
+      ]
+    },
+    {
+      "id": "live-dz-rnb-30c34781",
+      "title": "Saturn",
+      "artist": "SZA",
+      "album": "Saturn",
+      "duration_ms": 181000,
       "channels": [
         "night-citypop-fm",
         "curated-fm"
