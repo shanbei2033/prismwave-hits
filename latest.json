@@ -2,19 +2,19 @@
   "schema_version": 1,
   "station_id": "hits-global",
   "timezone": "UTC",
-  "generated_at": "2026-12-28T03:09:13Z",
+  "generated_at": "2026-12-29T04:49:29Z",
   "generator_version": "prismwave-hits/1.0.0",
   "generation_mode": "curated_fm_hybrid",
-  "active_edition_date": "2026-12-29",
-  "schedule_path": "schedules/2026-12-29.json",
-  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-29.json",
+  "active_edition_date": "2026-12-30",
+  "schedule_path": "schedules/2026-12-30.json",
+  "schedule_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/schedules/2026-12-30.json",
   "radio_catalog_path": "radio/radio-catalog-v1.json",
   "radio_catalog_url": "https://raw.githubusercontent.com/shanbei2033/prismwave-hits/main/radio/radio-catalog-v1.json",
   "service_windows": [
     {
       "label": "on_air",
-      "start_at": "2026-12-29T00:00:00Z",
-      "end_at": "2026-12-30T00:00:00Z"
+      "start_at": "2026-12-30T00:00:00Z",
+      "end_at": "2026-12-31T00:00:00Z"
     }
   ],
   "off_air_windows": [],
@@ -37,7 +37,7 @@
       "scope": "hk",
       "bucket": "cpop",
       "status": "ok",
-      "candidate_count": 99
+      "candidate_count": 98
     },
     {
       "source": "itunes_rss",
@@ -58,21 +58,21 @@
       "scope": "gb",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 94
+      "candidate_count": 93
     },
     {
       "source": "itunes_rss",
       "scope": "au",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 89
+      "candidate_count": 85
     },
     {
       "source": "itunes_rss",
       "scope": "ca",
       "bucket": "western",
       "status": "ok",
-      "candidate_count": 86
+      "candidate_count": 89
     },
     {
       "source": "itunes_rss",
@@ -154,7 +154,7 @@
     {
       "source": "live_chart_merge",
       "status": "ok",
-      "candidate_count": 1311,
+      "candidate_count": 1308,
       "accepted_count": 206,
       "bucket_counts": {
         "cpop": 78,
@@ -163,7 +163,7 @@
       }
     }
   ],
-  "track_count": 364,
+  "track_count": 362,
   "catalog_track_count": 412,
   "playable_track_count": 0,
   "reserve_track_count": 12
